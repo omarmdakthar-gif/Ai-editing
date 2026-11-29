@@ -23,13 +23,15 @@ Work from the project root. Creator details: Omar Akthar, @omarakthar.in, "(Duba
 ## Workflow
 1. **Brief.** Collect the topic, the materials (brochure PDFs: use `pdftotext -layout`, `pdfimages -list` and `pdfimages -j` to pull text and renders), the slide plan, the CTA keyword and the style.
 2. **Draft** the slide text (unless given), then **fact-check**.
-3. **Build.** Create `projects/<name>-carousel/`, copy `render.js` from any past carousel and the closest template from `templates/carousels/` as `build.py`, copy the profile photo to `img/avatar.png`, and put images in `img/` (crop away other people's watermarks, labels and UI with PIL; never use AI-generated "real" photos). Map slides: render a still with the Remotion `ShowcaseReel` composition (see the `dubai-map-footage` skill) and overlay labels in HTML, positioned by projecting lon/lat onto the crop.
+3. **Build.** Create `projects/<name>-carousel/`, copy `render.js` from any past carousel and the closest past carousel's `build.py` (see the table below), copy the profile photo to `img/avatar.png`, and put images in `img/` (crop away other people's watermarks, labels and UI with PIL; never use AI-generated "real" photos). Map slides: render a still with the Remotion `ShowcaseReel` composition (see the `dubai-map-footage` skill) and overlay labels in HTML, positioned by projecting lon/lat onto the crop.
 4. **Render and look.** `python3 build.py && node render.js`, then downscale: `Image.open(f'out/raw/s{i}.png').resize((1080,1350), Image.LANCZOS)` to `out/<name>-slide-<i>.png`. Make a contact sheet and actually look at every slide. Fix overlaps, cut-off labels, awkward line breaks and empty space before showing the user.
 5. **Deliver.** Publish a private download page (copy an earlier one) (Artifact with the `downloads` capability; set `const N`, titles and file names) and also send the PNGs. **Rename the published image files on every update** (v1, v2...) and null out the old ones, or the app shows cached old slides.
 6. **Caption.** When asked, write the caption (hook line that matches slide 1, emoji bullet points, CTA with keyword and WhatsApp, a short "subject to change" line) and about 10 hashtags. Save everything to `post.md` with sources and open points.
 7. **Commit and push** after each change.
 
-## Styles in templates/carousels (copy one, then change it)
+## Styles (copy one, then change it)
+In this repo the templates are the past carousels: `tweet-card-photo` = `projects/lyra-carousel` (also nakheel, palm-springs), `graveyard-sunrise-map` = `binghatti-carousel`, `car-brochure-dark` = `innova-carousel`, `editorial-magazine` = `render-reality-carousel/build.py`, `native-instagram` = `render-reality-carousel/build_b.py`, `render-or-real-quiz` = `iman-quiz-carousel`, `gold-icons-reveal` = `golden-visa-carousel`, `cartoon-vector` = `wish-carousel`. A clean copy of all of them is in `share/content-studio-starter.zip`.
+
 | Template | Look | Good for |
 |---|---|---|
 | `tweet-card-photo.py` | Big photo on top, white tweet-style card with name and tick | Project launches, explainers |
