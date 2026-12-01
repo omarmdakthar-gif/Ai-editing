@@ -14,3 +14,6 @@ Slides 1-2 game-show (unchanged). Slides 3-4 in a calmer flat invitation style: 
 ## Two final options
 - Version A, glow (build_glow.py -> out_glow/): slides 1-2 game-show, slide 3 = the FREE/Chennai glow slide Omar approved, slide 4 = what you get + venue + big WhatsApp in the same stage background.
 - Version B, natural (build_nature.py -> out_nature/): real photo backgrounds (Unsplash licence): pastel clouds (hook), sky above the clouds (maths), a South Indian temple at dusk (Chennai slide; not labelled as a specific temple), Burj Khalifa with palms (invite). Frosted white cards, dark text.
+
+## 5-slide version (build_final5.py -> out_final5/), answer held to the end
+1. Quiz hook. 2. Teaser: options with blurred "₹ ?? Cr", "The answer is on the last slide". 3. "It comes from assets, like Dubai real estate" + FREE consultation in Chennai. 4. What you get + venue + WhatsApp. 5. The answer: coin stacks, winner ₹1,500 an hour, "See you in Chennai".
