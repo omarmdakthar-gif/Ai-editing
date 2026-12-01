@@ -7,3 +7,6 @@ v2 (build.py): own 'game-show night' design: midnight stage, spotlights, glowing
 4. Ticket: Lyka Realty × Sobha Realty, 5 & 6 December, ITC Grand Chola, Chennai; register on WhatsApp +971 56 837 6676.
 
 Edits to Omar's text: "₹3 crore now ... If it just sits, it stays ₹3 crore" (otherwise commenters will say it could be invested); "Maximum ROI and ROE" dropped (vague, unprovable); yields labelled "average gross".
+
+## v4 (current build.py)
+Slides 1-2 game-show (unchanged). Slides 3-4 in a calmer flat invitation style: slide 3 = small "Why Dubai" chips, huge "Chennai", ITC Grand Chola + dates, gold FREE consultation band; slide 4 = what you get (where/what/how to buy, exclusive projects incl. "easiest payment plan of 2026", wording from the company poster), dates, venue, big WhatsApp registration. Previous glow version in build_v2_glow.py.

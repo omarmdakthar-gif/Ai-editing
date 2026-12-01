@@ -83,50 +83,41 @@ def g2():
 
 
 def g3():
-    chip = lambda ic, h, p: f'<div class="mini"><i>{ic}</i><div><b>{h}</b><span>{p}</span></div></div>'
     return f"""
-<section class="slide night">
-  {stage(7)}
-  <div class="pill">🌍 Where does money work every hour?</div>
-  <h2 class="h3">In <em>Dubai</em>, your property<br>never clocks out.</h2>
-  <div class="minis">
-    {chip('🪪', 'Golden Visa', 'with AED 2M+ property')}
-    {chip('0%', '0% tax', 'on rent &amp; capital gains')}
-    {chip('📈', '6–8% yields', 'average gross rental')}
-    {chip('✈️', 'Global exposure', 'a dirham asset')}
+<section class="slide flat">
+  <div class="why">
+    <span>Why Dubai?</span>
+    <div class="whyrow"><em>Golden Visa</em><em>0% tax on rent &amp; gains</em><em>6–8% avg. yields</em><em>Global exposure</em></div>
   </div>
-  <div class="bang" style="background-image:url('img/skyline.jpg')">
-    <div class="bangshade"></div>
-    <div class="bangtx">
-      <div class="bk">We're coming to you</div>
-      <div class="free">FREE</div>
-      <div class="bt">Dubai real estate consultation</div>
-      <div class="city">in Chennai</div>
-      <div class="bwhere"><span>📅 5 &amp; 6 December</span><span>📍 ITC Grand Chola</span></div>
-      <div class="bq">Where, why &amp; how to invest in Dubai, answered in person.</div>
-    </div>
+  <div class="coming">We're coming to</div>
+  <div class="chennai">Chennai</div>
+  <div class="venue">
+    <div class="vimg" style="background-image:url('img/itc.jpg')"></div>
+    <div class="vtx"><b>ITC Grand Chola</b><span>5 &amp; 6 December</span></div>
   </div>
+  <div class="freeband"><b>FREE</b><span>Dubai real estate consultation</span></div>
+  <p class="fbsub">Where, why and how to invest in Dubai,<br>answered in person by our experts.</p>
   {foot()}
 </section>"""
 
 
 def g4():
+    li = lambda t, d: f'<li><b>{t}</b><span>{d}</span></li>'
     return f"""
-<section class="slide night">
-  {stage(9)}
-  {coin(950, 50, 0.65, 20)}
-  <div class="pill">🎟 You're invited</div>
-  <h2>Free Dubai property<br><em>consultation in Chennai</em></h2>
-  <div class="tk">
-    <div class="tkimg" style="background-image:url('img/itc.jpg')"><span>ITC Grand Chola, Chennai</span></div>
-    <div class="tkrow">
-      <div class="date"><b>5 &amp; 6</b><span>December</span></div>
-      <div class="ask"><span>Ask us anything</span><b>Where to buy?<br>What to buy?<br>How to buy?</b></div>
-    </div>
-    <div class="tkcut"></div>
-    <div class="tkreg"><span>Register free on WhatsApp</span><b>{WA}{PHONE}</b></div>
-    <div class="tkby">Lyka Realty &times; Sobha Realty</div>
+<section class="slide flat">
+  <div class="k4">Lyka Realty &times; Sobha Realty &middot; Dubai property roadshow</div>
+  <h2 class="h4">What you get at the<br><em>free consultation</em></h2>
+  <ul class="gets">
+    {li('Where to buy', 'the right Dubai area for your budget and goals')}
+    {li('What to buy', 'apartment, villa, off-plan or ready: what fits you')}
+    {li('How to buy', 'payment plans, the process and the Golden Visa route')}
+    {li('Exclusive projects', 'including apartments on the easiest payment plan of 2026')}
+  </ul>
+  <div class="when">
+    <div><span>Dates</span><b>5 &amp; 6 December</b></div>
+    <div><span>Venue</span><b>ITC Grand Chola, Chennai</b></div>
   </div>
+  <div class="regbig"><span>To register, WhatsApp</span><b>{WA}{PHONE}</b></div>
   {foot()}
 </section>"""
 
@@ -205,6 +196,34 @@ h2 {{ margin-top: 22px; font-size: 72px; font-weight: 800; line-height: 1.02; le
 .tkreg {{ display: flex; justify-content: space-between; align-items: center; padding: 0 34px 22px; }}
 .tkreg span {{ font-size: 28px; color: #BFD2FF; font-weight: 600; }} .tkreg b {{ display: flex; align-items: center; gap: 10px; font-size: 40px; font-weight: 800; color: #FFD45E; }} .tkreg .wa {{ width: 40px; height: 40px; }}
 .tkby {{ text-align: center; padding: 14px; background: rgba(255,255,255,0.06); font-size: 24px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #A9C8FF; }}
+.flat {{ background: #0B1236; }}
+.flat .foot {{ background: transparent; border: none; border-top: 2px solid rgba(255,201,64,0.45); border-radius: 0; padding: 16px 0 0; backdrop-filter: none; }}
+.why {{ border-bottom: 2px solid rgba(255,255,255,0.15); padding-bottom: 22px; }}
+.why span {{ font-size: 24px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8FA3D8; }}
+.whyrow {{ margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }}
+.whyrow em {{ font-style: normal; font-size: 25px; font-weight: 600; color: #DCE8FF; border: 1.5px solid rgba(220,232,255,0.35); border-radius: 30px; padding: 6px 16px; }}
+.coming {{ margin-top: 80px; font-size: 52px; font-weight: 600; color: #FFC940; }}
+.chennai {{ font-size: 236px; font-weight: 800; line-height: 0.88; letter-spacing: -0.04em; color: #FFF6E5; margin-left: -8px; }}
+.venue {{ margin-top: 50px; display: grid; grid-template-columns: 440px 1fr; gap: 30px; align-items: center; }}
+.vimg {{ height: 240px; border-radius: 18px; background-size: cover; background-position: center; }}
+.vtx b {{ display: block; font-size: 64px; font-weight: 800; line-height: 1.0; color: #FFF6E5; }}
+.vtx span {{ display: block; margin-top: 12px; font-size: 44px; font-weight: 700; color: #FFC940; }}
+.freeband {{ margin: 64px -60px 0; background: #FFC940; color: #0B1236; padding: 26px 60px; display: flex; align-items: baseline; gap: 22px; }}
+.freeband b {{ font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }}
+.freeband span {{ font-size: 46px; font-weight: 700; line-height: 1.1; }}
+.fbsub {{ margin-top: 26px; font-size: 32px; line-height: 1.35; color: #DCE8FF; }}
+.k4 {{ margin-top: 10px; font-size: 24px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8FA3D8; }}
+.h4 {{ margin-top: 16px; font-size: 76px; color: #FFF6E5; }}
+.h4 em {{ background: none; -webkit-background-clip: initial; color: #FFC940; }}
+.gets {{ list-style: none; margin-top: 40px; }}
+.gets li {{ padding: 26px 0; border-bottom: 1.5px solid rgba(255,255,255,0.14); display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: baseline; }}
+.gets b {{ font-size: 38px; font-weight: 800; color: #FFF6E5; }} .gets span {{ font-size: 29px; line-height: 1.3; color: #BFD2FF; }}
+.when {{ margin-top: 40px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }}
+.when div {{ background: rgba(255,255,255,0.07); border-radius: 18px; padding: 18px 24px; }}
+.when span {{ display: block; font-size: 22px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8FA3D8; }} .when b {{ display: block; margin-top: 4px; font-size: 38px; font-weight: 800; color: #FFF6E5; }}
+.regbig {{ margin: 40px -60px 0; background: #FFC940; color: #0B1236; padding: 24px 60px; }}
+.regbig span {{ display: block; font-size: 32px; font-weight: 700; }}
+.regbig b {{ display: flex; align-items: center; gap: 16px; margin-top: 4px; font-size: 78px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }} .regbig .wa {{ width: 72px; height: 72px; }}
 .foot {{ position: absolute; left: 60px; right: 60px; bottom: 36px; z-index: 3; display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 20px; background: rgba(255,255,255,0.08); border: 2px solid rgba(127,178,255,0.35); backdrop-filter: blur(8px); }}
 .foot img {{ width: 68px; height: 68px; border-radius: 50%; border: 3px solid #FFC940; }}
 .fn {{ display: flex; align-items: center; gap: 8px; font-size: 28px; }} .fn .tick {{ width: 26px; height: 26px; }} .fn span {{ font-weight: 800; color: #FFC940; }}
