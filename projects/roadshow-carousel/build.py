@@ -83,21 +83,28 @@ def g2():
 
 
 def g3():
-    chip = lambda ic, h, p: f'<div class="chip"><i>{ic}</i><div><b>{h}</b><span>{p}</span></div></div>'
+    chip = lambda ic, h, p: f'<div class="mini"><i>{ic}</i><div><b>{h}</b><span>{p}</span></div></div>'
     return f"""
 <section class="slide night">
   {stage(7)}
-  <div class="pill">🌍 So where does money work every hour?</div>
-  <h2>In <em>Dubai</em>, your property<br>never clocks out.</h2>
-  <div class="chips">
-    {chip('🪪', 'Golden Visa', '10-year residency with property worth AED 2M+')}
-    {chip('0%', '0% tax', 'on rental income and capital gains for individuals')}
-    {chip('📈', '6–8% average yields', 'gross rental yields across Dubai')}
-    {chip('✈️', 'Global exposure', 'a dirham asset in a fast-growing global city')}
+  <div class="pill">🌍 Where does money work every hour?</div>
+  <h2 class="h3">In <em>Dubai</em>, your property<br>never clocks out.</h2>
+  <div class="minis">
+    {chip('🪪', 'Golden Visa', 'with AED 2M+ property')}
+    {chip('0%', '0% tax', 'on rent &amp; capital gains')}
+    {chip('📈', '6–8% yields', 'average gross rental')}
+    {chip('✈️', 'Global exposure', 'a dirham asset')}
   </div>
-  <div class="tour" style="background-image:url('img/skyline.jpg')">
-    <div class="tourshade"></div>
-    <div class="tourtx"><span>And now&hellip;</span><b>We're coming to Chennai</b><em>5 &amp; 6 December &middot; ITC Grand Chola</em></div>
+  <div class="bang" style="background-image:url('img/skyline.jpg')">
+    <div class="bangshade"></div>
+    <div class="bangtx">
+      <div class="bk">We're coming to you</div>
+      <div class="free">FREE</div>
+      <div class="bt">Dubai real estate consultation</div>
+      <div class="city">in Chennai</div>
+      <div class="bwhere"><span>📅 5 &amp; 6 December</span><span>📍 ITC Grand Chola</span></div>
+      <div class="bq">Where, why &amp; how to invest in Dubai, answered in person.</div>
+    </div>
   </div>
   {foot()}
 </section>"""
@@ -173,6 +180,21 @@ h2 {{ margin-top: 22px; font-size: 72px; font-weight: 800; line-height: 1.02; le
 .tourtx {{ position: absolute; left: 30px; top: 50%; transform: translateY(-50%); }}
 .tourtx span {{ display: block; font-size: 28px; color: #FFC940; font-weight: 700; }} .tourtx b {{ display: block; font-size: 54px; font-weight: 800; line-height: 1.05; }}
 .tourtx em {{ display: block; margin-top: 6px; font-style: normal; font-size: 30px; color: #DCE8FF; }}
+.h3 {{ font-size: 56px; }}
+.minis {{ margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }}
+.mini {{ display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,0.07); border: 1.5px solid rgba(127,178,255,0.3); }}
+.mini i {{ flex: none; width: 50px; height: 50px; border-radius: 12px; background: rgba(255,201,64,0.15); border: 1.5px solid rgba(255,201,64,0.55); display: grid; place-items: center; font-style: normal; font-size: 24px; font-weight: 800; color: #FFC940; }}
+.mini b {{ display: block; font-size: 27px; font-weight: 800; }} .mini span {{ display: block; font-size: 21px; color: #BFD2FF; }}
+.bang {{ margin-top: 26px; height: 700px; border-radius: 30px; background-size: cover; background-position: center 35%; overflow: hidden; border: 4px solid #FFC940; box-shadow: 0 0 60px rgba(255,201,64,0.4); }}
+.bangshade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,26,0.1) 0%, rgba(5,7,26,0.5) 30%, rgba(5,7,26,0.92) 100%); }}
+.bangtx {{ position: absolute; left: 40px; right: 40px; bottom: 38px; }}
+.bk {{ display: inline-block; background: #FFC940; color: #0B1236; font-size: 30px; font-weight: 800; padding: 8px 20px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.06em; }}
+.free {{ margin-top: 8px; font-size: 190px; font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; background: linear-gradient(180deg, #FFF1B8, #F5B930); -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(255,201,64,0.45)); }}
+.bt {{ font-size: 54px; font-weight: 800; line-height: 1.05; }}
+.city {{ font-size: 118px; font-weight: 800; line-height: 1; color: #fff; letter-spacing: -0.02em; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }}
+.bwhere {{ margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; }}
+.bwhere span {{ background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.4); border-radius: 40px; padding: 10px 22px; font-size: 32px; font-weight: 700; }}
+.bq {{ margin-top: 16px; font-size: 30px; color: #DCE8FF; }}
 .tk {{ margin-top: 40px; background: linear-gradient(180deg, #13205E, #0A1240); border: 4px solid #FFC940; border-radius: 30px; overflow: hidden; box-shadow: 0 0 50px rgba(255,201,64,0.3); }}
 .tkimg {{ height: 280px; background-size: cover; background-position: center; position: relative; }}
 .tkimg span {{ position: absolute; left: 20px; bottom: 16px; background: rgba(5,7,26,0.8); padding: 8px 18px; border-radius: 12px; font-size: 28px; font-weight: 700; }}
