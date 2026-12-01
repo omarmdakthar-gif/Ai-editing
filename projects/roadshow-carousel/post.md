@@ -10,3 +10,7 @@ Edits to Omar's text: "₹3 crore now ... If it just sits, it stays ₹3 crore" 
 
 ## v4 (current build.py)
 Slides 1-2 game-show (unchanged). Slides 3-4 in a calmer flat invitation style: slide 3 = small "Why Dubai" chips, huge "Chennai", ITC Grand Chola + dates, gold FREE consultation band; slide 4 = what you get (where/what/how to buy, exclusive projects incl. "easiest payment plan of 2026", wording from the company poster), dates, venue, big WhatsApp registration. Previous glow version in build_v2_glow.py.
+
+## Two final options
+- Version A, glow (build_glow.py -> out_glow/): slides 1-2 game-show, slide 3 = the FREE/Chennai glow slide Omar approved, slide 4 = what you get + venue + big WhatsApp in the same stage background.
+- Version B, natural (build_nature.py -> out_nature/): real photo backgrounds (Unsplash licence): pastel clouds (hook), sky above the clouds (maths), a South Indian temple at dusk (Chennai slide; not labelled as a specific temple), Burj Khalifa with palms (invite). Frosted white cards, dark text.
