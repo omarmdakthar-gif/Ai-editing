@@ -118,10 +118,10 @@ def g4():
   <div class="pill">🎟 Lyka Realty &times; Sobha Realty &middot; Free entry</div>
   <h2>What you get at the<br><em>free consultation</em></h2>
   <div class="gets2">
-    {li('📍', 'Where to buy', 'the right Dubai area for your budget and goals')}
-    {li('🏠', 'What to buy', 'apartment, villa, off-plan or ready')}
-    {li('🧾', 'How to buy', 'payment plans, the process and the Golden Visa route')}
-    {li('⭐', 'Exclusive projects', 'including the easiest payment plan of 2026')}
+    {li('📍', 'Where to buy', 'The right Dubai area for your budget and goals')}
+    {li('🏠', 'What to buy', 'Apartment, villa, off-plan or ready, and commercial properties')}
+    {li('🧾', 'How to buy', 'Easiest payment plans, the process and the Golden Visa route')}
+    {li('⭐', 'Exclusive projects', 'Top developers of Dubai with the best discounts')}
   </div>
   <div class="tk2">
     <div class="tkimg2" style="background-image:url('img/itc.jpg')"></div>
