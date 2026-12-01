@@ -75,8 +75,7 @@ def t2():
     {locked(4, '₹25,000', 'every day')}
   </div>
   <div class="reveal">The answer is on the<br><em>last slide</em> 👀</div>
-  <div class="tsub">Most people get this wrong. Keep swiping &rarr;</div>
-  {foot()}
+  <div class="tease"><b>But first:</b> want your money working for you, earning amounts like these?<br><em>Read the next 2 slides carefully &rarr;</em></div>
 </section>"""
 
 
@@ -235,13 +234,15 @@ h2 {{ margin-top: 22px; font-size: 72px; font-weight: 800; line-height: 1.02; le
 .reg2 {{ margin-top: 18px; background: linear-gradient(135deg, #FFE38A, #F5B930); color: #0B1236; border-radius: 24px; padding: 20px 30px; box-shadow: 0 0 40px rgba(255,201,64,0.35); }}
 .reg2 span {{ display: block; font-size: 30px; font-weight: 700; }} .reg2 b {{ display: flex; align-items: center; gap: 14px; font-size: 70px; font-weight: 800; line-height: 1.05; }} .reg2 .wa {{ width: 62px; height: 62px; }}
 .tq {{ margin-top: 24px; font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }}
-.locks {{ margin-top: 40px; display: grid; gap: 14px; }}
+.locks {{ margin-top: 36px; display: grid; gap: 14px; }}
 .lk {{ display: flex; align-items: center; gap: 22px; padding: 18px 24px; border-radius: 22px; background: rgba(255,255,255,0.07); border: 2px solid rgba(127,178,255,0.35); }}
 .lk i {{ flex: none; width: 62px; height: 62px; border-radius: 50%; background: #FFC940; color: #0B1236; display: grid; place-items: center; font-style: normal; font-size: 34px; font-weight: 800; }}
 .lkt b {{ display: block; font-size: 44px; font-weight: 800; }} .lkt span {{ font-size: 26px; color: #A9C8FF; }}
 .lkq {{ margin-left: auto; font-size: 46px; font-weight: 800; color: #DCE8FF; filter: blur(7px); opacity: 0.9; }}
 .reveal {{ margin-top: 46px; text-align: center; font-size: 76px; font-weight: 800; line-height: 1.02; }}
 .reveal em {{ font-style: normal; background: linear-gradient(180deg, #FFE38A, #F5B930); -webkit-background-clip: text; color: transparent; }}
+.tease {{ margin-top: 40px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,201,64,0.6); border-radius: 24px; padding: 26px 30px; text-align: center; font-size: 36px; line-height: 1.3; color: #DCE8FF; }}
+.tease b {{ color: #FFC940; font-weight: 800; }} .tease em {{ display: block; margin-top: 10px; font-style: normal; font-weight: 800; font-size: 40px; color: #fff; }}
 .tsub {{ margin-top: 18px; text-align: center; font-size: 34px; color: #DCE8FF; }}
 .foot {{ position: absolute; left: 60px; right: 60px; bottom: 36px; z-index: 3; display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 20px; background: rgba(255,255,255,0.08); border: 2px solid rgba(127,178,255,0.35); backdrop-filter: blur(8px); }}
 .foot img {{ width: 68px; height: 68px; border-radius: 50%; border: 3px solid #FFC940; }}
