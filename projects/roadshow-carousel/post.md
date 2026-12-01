@@ -1,6 +1,6 @@
 # Chennai roadshow carousel: notes (4 slides)
 
-Lyka Realty plum and gold palette to match the company's roadshow poster (src/). Skyline and ITC Grand Chola images cropped from that poster.
+v2 (build.py): own 'game-show night' design: midnight stage, spotlights, glowing answer buttons, gold coin stacks. v1 plum/poster look kept in build_v1_plum.py. Skyline and ITC Grand Chola images cropped from the company poster (src/).
 1. Quiz hook: ₹3 Cr now / ₹1 Cr a year / ₹1,500 an hour / ₹25,000 a day. "Comment your number · Swipe". No footer.
 2. 10-year race bars: ₹3 Cr (if it just sits), ₹10 Cr, ₹13.14 Cr (1,500 × 24 × 365 × 10), ₹9.13 Cr (25,000 × 3,650). Winner: ₹1,500 an hour.
 3. Why Dubai: Golden Visa (AED 2M+ property), 0% tax on rental income and capital gains for individuals, 6-8% average gross rental yields, global exposure. Then "We're coming to Chennai": 5 & 6 December, ITC Grand Chola, free consultation.
