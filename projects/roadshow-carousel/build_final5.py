@@ -92,7 +92,7 @@ def g2():
 <section class="slide night">
   {stage(5)}
   <div class="pill">🔓 The answer</div>
-  <h2>Here's what you'd<br>walk away with&hellip;</h2>
+  <h2>In <em>10 years</em>, here's what<br>you'd walk away with&hellip;</h2>
   <div class="cols">{html}</div>
   <div class="punch"><b>₹1,500 an hour sounds small.</b> It beats them all.<span>Want your money earning every hour? See you in Chennai 👋</span></div>
   <p class="mathline">₹1,500 × 24 hrs × 365 days × 10 yrs = ₹13.14 Cr &nbsp;·&nbsp; ₹25,000 × 3,650 days = ₹9.13 Cr</p>
