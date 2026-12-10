@@ -14,7 +14,8 @@ PUB = ROOT / 'tools/remotion/public/cartoon1'
 PUB.mkdir(parents=True, exist_ok=True)
 FPS = 30
 
-al = json.load(open(P / 'work/vo_align.json'))
+VO = 'vo2_tight'
+al = json.load(open(P / f'work/{VO}_align.json'))
 text = ''.join(al['characters'])
 st, en = al['character_start_times_seconds'], al['character_end_times_seconds']
 words = [(m.group(), st[m.start()], en[m.end() - 1]) for m in re.finditer(r'\S+', text)]
@@ -53,9 +54,9 @@ T = {
     'half': at('ஐம்பது', 2),
     'secret': at('இப்போ', 2),
     'peg': at('Nineteen'),
-    'locked': at('So,'),
+    'locked': at('So'),
     'world': at('No'),
-    'dubai': at('So,', 2),
+    'dubai': at('So', 2),
     'protect': at('நீங்க', 4),
     'depr': at('depreciating'),
     'perks': at('இது'),
@@ -64,7 +65,7 @@ T = {
     'b3': at('zero'),
     'b4': at('golden'),
     'cta': at('"Rupee"'),
-    'free': at('Free-ஆ,'),
+    'free': at('Free-ஆ'),
     'personal': at('நான்'),
     'thanks': at('Thank'),
 }
@@ -73,31 +74,32 @@ T['ten'] = [s for w, s, e in words if w == 'ten'][0]
 
 # English captions (meaning, not word-for-word). (start word key, text, highlight words)
 CAP = [
-    (0.00, 'If you had ₹1 crore…', ['₹1', 'crore…']),
-    (1.95, '₹50 lakh of it has vanished — without you even knowing.', ['₹50', 'lakh', 'vanished']),
-    (5.48, 'In 2010, ₹1,000 was worth $22.', ['$22.']),
-    (9.92, 'Today, the same ₹1,000 gets you only about $10.', ['$10.']),
-    (13.64, 'So if you held ₹1 crore,', ['₹1', 'crore,']),
-    (15.60, 'in dollar terms, it’s worth just ₹50 lakh.', ['₹50', 'lakh.']),
-    (18.96, 'Here’s something most people don’t know…', ['don’t', 'know…']),
-    (21.55, 'Since 1997, the UAE dirham', ['1997,']),
-    (24.40, 'has been pegged to the US dollar.', ['pegged']),
-    (27.12, 'The rate has been locked since 1997.', ['locked']),
-    (31.76, 'No matter what happens around the world,', []),
-    (33.84, 'it doesn’t change.', ['doesn’t', 'change.']),
-    (35.28, 'So when you buy property in Dubai,', ['Dubai,']),
-    (37.80, 'it’s not just a real estate deal.', ['not']),
-    (40.11, 'You’re protecting your hard-earned money', ['protecting']),
-    (42.19, 'from a depreciating currency.', ['depreciating']),
-    (44.84, 'Plus: global exposure,', ['global']),
-    (47.24, 'up to 7% rental yield,', ['7%']),
-    (49.28, 'zero tax,', ['zero']),
-    (50.20, 'and a Golden Visa.', ['Golden', 'Visa.']),
-    (51.95, 'Comment “RUPEE”', ['“RUPEE”']),
-    (53.28, 'for a FREE consultation on buying in Dubai.', ['FREE']),
-    (57.12, 'I’ll talk to you personally, one-on-one.', ['one-on-one.']),
-    (59.80, 'Thank you!', []),
+    (('நீங்க', 1), 'If you had ₹1 crore…', ['₹1', 'crore…']),
+    (('உங்களுக்கே', 1), '₹50 lakh of it has vanished — without you even knowing.', ['₹50', 'lakh', 'vanished']),
+    (('Two', 1), 'In 2010, ₹1,000 was worth $22.', ['$22.']),
+    (('இப்போ', 1), 'Today, the same ₹1,000 gets you only about $10.', ['$10.']),
+    (('இதே', 1), 'So if you held ₹1 crore,', ['₹1', 'crore,']),
+    (('dollar', 1), 'in dollar terms, it’s worth just ₹50 lakh.', ['₹50', 'lakh.']),
+    (('இப்போ', 2), 'Here’s something most people don’t know…', ['don’t', 'know…']),
+    (('Nineteen', 1), 'Since 1997, the UAE dirham', ['1997,']),
+    (('US', 1), 'has been pegged to the US dollar.', ['pegged']),
+    (('So', 1), 'The rate has been locked since 1997.', ['locked']),
+    (('No', 1), 'No matter what happens around the world,', []),
+    (('this', 1), 'it doesn’t change.', ['doesn’t', 'change.']),
+    (('So', 2), 'So when you buy property in Dubai,', ['Dubai,']),
+    (('அது', 1), 'it’s not just a real estate deal.', ['not']),
+    (('நீங்க', 4), 'You’re protecting your hard-earned money', ['protecting']),
+    (('ஒரு', 6), 'from a depreciating currency.', ['depreciating']),
+    (('இது', 1), 'Plus: global exposure,', ['global']),
+    (('seven', 1), 'up to 7% rental yield,', ['7%']),
+    (('zero', 1), 'zero tax,', ['zero']),
+    (('அப்புறம்', 1), 'and a Golden Visa.', ['Golden', 'Visa.']),
+    (('"Rupee"', 1), 'Comment “RUPEE”', ['“RUPEE”']),
+    (('Free-ஆ', 1), 'for a FREE consultation on buying in Dubai.', ['FREE']),
+    (('நான்', 1), 'I’ll talk to you personally, one-on-one.', ['one-on-one.']),
+    (('Thank', 1), 'Thank you!', []),
 ]
+CAP = [((0.0 if i == 0 else at(*k)), t, h) for i, (k, t, h) in enumerate(CAP)]
 captions = []
 for i, (s, t, hl) in enumerate(CAP):
     e = CAP[i + 1][0] - 0.04 if i + 1 < len(CAP) else dur - 0.3
@@ -115,6 +117,18 @@ poses = [
     (T['cta'], 'pointDown'), (T['personal'], 'wave'), (T['thanks'], 'thumbsUp'),
 ]
 poses = [{'t': round(t, 2), 'pose': p} for t, p in poses]
+
+faces = [
+    (0.0, 'happy'), (T['loss'] - 0.05, 'shocked'),
+    (T['y2010'], 'thinking'), (T['ten'] - 0.1, 'sad'),
+    (T['crore2'], 'sad'), (T['half'] - 0.05, 'shocked'), (T['half'] + 1.0, 'sad'),
+    (T['secret'], 'thinking'),
+    (T['peg'], 'happy'), (T['world'], 'excited'),
+    (T['dubai'], 'happy'), (T['protect'], 'excited'),
+    (T['perks'], 'excited'),
+    (T['cta'], 'happy'), (T['thanks'], 'excited'),
+]
+faces = [{'t': round(t, 2), 'face': f} for t, f in faces]
 
 sfx = [
     ('whoosh_soft', 0.05, 0.5), ('pop', 0.35, 0.6), ('impact', T['loss'], 0.75), ('whoosh', T['gone'], 0.45),
@@ -135,7 +149,7 @@ punches = [T['loss'], T['ten'], T['half'], T['peg'], T['cta']]
 
 # Per-frame speech amplitude (drives head bob)
 wav = P / 'work/vo_mono.wav'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / 'work/vo.mp3'), '-ac', '1', '-ar', '16000', str(wav)], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / f'work/{VO}.wav'), '-ac', '1', '-ar', '16000', str(wav)], check=True)
 import soundfile as sf
 x, sr = sf.read(wav)
 hop = sr // FPS
@@ -148,12 +162,16 @@ amp = np.array(amp)
 amp = np.clip(amp / (np.percentile(amp, 95) + 1e-9), 0, 1)
 amp = np.convolve(amp, np.ones(3) / 3, mode='same')
 
-shutil.copy(P / 'work/vo.mp3', PUB / 'vo.mp3')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / f'work/{VO}.wav'), '-b:a', '256k', str(PUB / 'vo2.mp3')], check=True)
+for f in (P / 'work').glob('head_*.png'):
+    shutil.copy(f, PUB / f.name)
 shutil.copy(P / 'work/head.png', PUB / 'head.png')
 
 props = {
     'durationSeconds': dur,
-    'voice': 'cartoon1/vo.mp3',
+    'voice': 'cartoon1/vo2.mp3',
+    'heads': {k: f'cartoon1/head_{k}.png' for k in ['happy', 'sad', 'shocked', 'thinking', 'excited'] if (P / f'work/head_{k}.png').exists()},
+    'faces': faces,
     'head': 'cartoon1/head.png',
     'handle': '@omarakthar.in',
     'title': 'Dubai Property Consultant',

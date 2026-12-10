@@ -12,6 +12,8 @@ export type CartoonReelProps = {
 	durationSeconds: number;
 	voice: string;
 	head: string;
+	heads?: Record<string, string>;
+	faces?: {t: number; face: string}[];
 	handle: string;
 	title: string;
 	T: Record<string, number>;
@@ -116,7 +118,60 @@ const Arm: React.FC<{sx: number; sy: number; a: number; b: number; side: number;
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-const Character: React.FC<{poses: Pose[]; head: string; amp: number[]; punches: number[]}> = ({poses, head, amp, punches}) => {
+const Sparkle: React.FC<{x: number; y: number; r: number; rot: number; color?: string}> = ({x, y, r, rot, color = GOLD}) => (
+	<path transform={`translate(${x} ${y}) rotate(${rot}) scale(${r / 30})`} d="M0 -30 Q 5 -5 30 0 Q 5 5 0 30 Q -5 5 -30 0 Q -5 -5 0 -30 Z" fill={color} stroke={INK} strokeWidth={4} />
+);
+
+// cartoon emotion effects drawn around the head (head box: x 135..465, y -118..387)
+const FaceFx: React.FC<{face: string; k: number; t: number}> = ({face, k, t}) => {
+	const o = Math.min(1, k);
+	if (face === 'shocked') {
+		return (
+			<g opacity={o}>
+				{[[-70, -150, -30], [0, -175, 0], [70, -150, 30]].map(([dx, y, r], i) => (
+					<line key={i} x1={300 + dx} y1={y + 5} x2={300 + dx * 1.35} y2={y - 45 * k} stroke={INK} strokeWidth={10} strokeLinecap="round" transform={`rotate(${r} ${300 + dx} ${y})`} />
+				))}
+				<path transform={`translate(455 ${-10 + Math.sin(t * 6) * 4}) scale(${0.6 + 0.4 * k})`} d="M0 -38 Q 26 4 0 26 Q -26 4 0 -38 Z" fill="#8FD3FF" stroke={INK} strokeWidth={5} />
+			</g>
+		);
+	}
+	if (face === 'sad') {
+		const drift = Math.sin(t * 2) * 8;
+		return (
+			<g opacity={o}>
+				<g transform={`translate(${300 + drift} ${-205 + (1 - k) * 30})`}>
+					{[0, 1, 2, 3].map((i) => {
+						const ph = ((t * 2.2 + i * 0.27) % 1);
+						return <line key={i} x1={-60 + i * 40} y1={30 + ph * 70} x2={-66 + i * 40} y2={52 + ph * 70} stroke="#5AA9E6" strokeWidth={7} strokeLinecap="round" opacity={1 - ph} />;
+					})}
+					<path d="M -95 20 Q -110 -20 -70 -28 Q -60 -70 -10 -60 Q 20 -90 60 -55 Q 110 -60 105 -15 Q 125 15 90 25 Z" fill="#9AA4B2" stroke={INK} strokeWidth={6} />
+				</g>
+				{[0, 1, 2, 3, 4].map((i) => <line key={i} x1={225 + i * 37} y1={-75} x2={225 + i * 37} y2={10} stroke="#6A5ACD" strokeWidth={6} strokeLinecap="round" opacity={0.45} />)}
+			</g>
+		);
+	}
+	if (face === 'thinking') {
+		return (
+			<g opacity={o} fontFamily={SORA} fontWeight={800}>
+				<text x={455} y={-60 + Math.sin(t * 4) * 8} fontSize={92 * k} fill={NAVY} stroke="#fff" strokeWidth={4} paintOrder="stroke">?</text>
+				<text x={505} y={-120 + Math.sin(t * 4 + 1) * 8} fontSize={60 * k} fill={NAVY} stroke="#fff" strokeWidth={4} paintOrder="stroke">?</text>
+			</g>
+		);
+	}
+	if (face === 'excited') {
+		return (
+			<g opacity={o}>
+				<Sparkle x={120} y={-70} r={26 * k} rot={t * 90} />
+				<Sparkle x={490} y={-40} r={32 * k} rot={-t * 90} />
+				<Sparkle x={470} y={-150} r={18 * k} rot={t * 120} color="#fff" />
+				<Sparkle x={150} y={-170} r={16 * k} rot={-t * 120} color="#fff" />
+			</g>
+		);
+	}
+	return null;
+};
+
+const Character: React.FC<{poses: Pose[]; head: string; heads?: Record<string, string>; faces?: {t: number; face: string}[]; amp: number[]; punches: number[]}> = ({poses, head, heads, faces, amp, punches}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
@@ -144,6 +199,12 @@ const Character: React.FC<{poses: Pose[]; head: string; amp: number[]; punches: 
 		if (d >= 0 && d < 0.4) hop = Math.max(hop, Math.sin((d / 0.4) * Math.PI) * 18);
 	}
 	const cx = 300;
+	// current facial expression
+	let face = 'happy', faceT = 0;
+	for (const f of faces ?? []) if (f.t <= t) { face = f.face; faceT = f.t; }
+	const fk = spring({frame: frame - Math.round(faceT * fps), fps, config: {damping: 10, stiffness: 200, mass: 0.5}});
+	const headSrc = heads?.[face] ?? head;
+	const squash = 1 + (1 - fk) * 0.08;
 	return (
 		<svg viewBox="0 0 600 1150" width={600} height={1150} style={{overflow: 'visible'}}>
 			<g transform={`translate(0 ${-hop}) rotate(${P.lean} 300 1080)`}>
@@ -173,8 +234,11 @@ const Character: React.FC<{poses: Pose[]; head: string; amp: number[]; punches: 
 				<Arm sx={cx + 125} sy={420} a={P.ra} b={P.rb} side={1} hand={rh} wiggle={wiggle} />
 				{/* head */}
 				<g transform={`translate(0 ${headLift + breathe * 0.6}) rotate(${headTilt} ${cx} 370)`}>
-					<image href={staticFile(head)} x={cx - 165} y={-118} width={330} height={505}
+					<g transform={`translate(${cx} 370) scale(${2 - squash} ${squash}) translate(${-cx} -370)`}>
+					<image href={staticFile(headSrc)} x={cx - 165} y={-118} width={330} height={505}
 						style={{filter: 'drop-shadow(0 0 0 #fff) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,0.25))'}} />
+					</g>
+					<FaceFx face={face} k={fk} t={t} />
 				</g>
 			</g>
 		</svg>
@@ -381,7 +445,7 @@ export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 
 				{/* character */}
 				<div style={{position: 'absolute', left: 20, top: 430, transform: 'scale(0.78)', transformOrigin: 'top left'}}>
-					<Character poses={p.poses} head={p.head} amp={p.amp} punches={p.punches} />
+					<Character poses={p.poses} head={p.head} heads={p.heads} faces={p.faces} amp={p.amp} punches={p.punches} />
 				</div>
 
 				{/* ---- S1 hook ---- */}
