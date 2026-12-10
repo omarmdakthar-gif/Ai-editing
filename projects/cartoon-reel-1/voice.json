@@ -1,0 +1,10 @@
+{
+  "provider": "ElevenLabs",
+  "voice_name": "Omar (cloned; shows as 'Untitled voice' in ElevenLabs)",
+  "voice_id": "LIpnYM8paQGLlQ3G9khH",
+  "model_id": "eleven_v4",
+  "language_code": "ta",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.85, "style": 0.2, "use_speaker_boost": true },
+  "output_format": "mp3_44100_128",
+  "notes": "Chosen by Omar after the A/B test (v4 sounded better than multilingual v2). Write Tamil words in Tamil script, English words in English. API key lives in the environment's network secrets (api.elevenlabs.io, header xi-api-key); never in the repo."
+}
