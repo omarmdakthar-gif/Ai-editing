@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Build props for the CartoonReel composition from the ElevenLabs voiceover + alignment.
+
+Run from the project root:  python projects/cartoon-reel-1/build_edit.py
+Writes projects/cartoon-reel-1/edit.json and copies media into tools/remotion/public/cartoon1/.
+"""
+import json, re, shutil, subprocess
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+P = Path(__file__).resolve().parent
+PUB = ROOT / 'tools/remotion/public/cartoon1'
+PUB.mkdir(parents=True, exist_ok=True)
+FPS = 30
+
+al = json.load(open(P / 'work/vo_align.json'))
+text = ''.join(al['characters'])
+st, en = al['character_start_times_seconds'], al['character_end_times_seconds']
+words = [(m.group(), st[m.start()], en[m.end() - 1]) for m in re.finditer(r'\S+', text)]
+
+
+def at(n, occurrence=1):
+    """Start time of the n-th occurrence of a word starting with `n`."""
+    k = 0
+    for w, s, e in words:
+        if w.startswith(n):
+            k += 1
+            if k == occurrence:
+                return round(s, 2)
+    raise KeyError(n)
+
+
+def end_of(n, occurrence=1):
+    k = 0
+    for w, s, e in words:
+        if w.startswith(n):
+            k += 1
+            if k == occurrence:
+                return round(e, 2)
+    raise KeyError(n)
+
+
+dur = round(words[-1][2] + 1.4, 2)
+
+T = {
+    'loss': at('ஐம்பது'),           # "50 lakh" in hook
+    'gone': at('காணாம'),
+    'y2010': at('Two'),
+    'now': at('இப்போ'),
+    'ten': at('ten', 2) if False else at('ten'),
+    'crore2': at('இதே'),
+    'half': at('ஐம்பது', 2),
+    'secret': at('இப்போ', 2),
+    'peg': at('Nineteen'),
+    'locked': at('So,'),
+    'world': at('No'),
+    'dubai': at('So,', 2),
+    'protect': at('நீங்க', 4),
+    'depr': at('depreciating'),
+    'perks': at('இது'),
+    'b1': at('global'),
+    'b2': at('seven'),
+    'b3': at('zero'),
+    'b4': at('golden'),
+    'cta': at('"Rupee"'),
+    'free': at('Free-ஆ,'),
+    'personal': at('நான்'),
+    'thanks': at('Thank'),
+}
+# fix: 'ten' should be the 2nd "ten" token ("ten dollars"), first is "ten-ல"
+T['ten'] = [s for w, s, e in words if w == 'ten'][0]
+
+# English captions (meaning, not word-for-word). (start word key, text, highlight words)
+CAP = [
+    (0.00, 'If you had ₹1 crore…', ['₹1', 'crore…']),
+    (1.95, '₹50 lakh of it has vanished — without you even knowing.', ['₹50', 'lakh', 'vanished']),
+    (5.48, 'In 2010, ₹1,000 was worth $22.', ['$22.']),
+    (9.92, 'Today, the same ₹1,000 gets you only about $10.', ['$10.']),
+    (13.64, 'So if you held ₹1 crore,', ['₹1', 'crore,']),
+    (15.60, 'in dollar terms, it’s worth just ₹50 lakh.', ['₹50', 'lakh.']),
+    (18.96, 'Here’s something most people don’t know…', ['don’t', 'know…']),
+    (21.55, 'Since 1997, the UAE dirham', ['1997,']),
+    (24.40, 'has been pegged to the US dollar.', ['pegged']),
+    (27.12, 'The rate has been locked since 1997.', ['locked']),
+    (31.76, 'No matter what happens around the world,', []),
+    (33.84, 'it doesn’t change.', ['doesn’t', 'change.']),
+    (35.28, 'So when you buy property in Dubai,', ['Dubai,']),
+    (37.80, 'it’s not just a real estate deal.', ['not']),
+    (40.11, 'You’re protecting your hard-earned money', ['protecting']),
+    (42.19, 'from a depreciating currency.', ['depreciating']),
+    (44.84, 'Plus: global exposure,', ['global']),
+    (47.24, 'up to 7% rental yield,', ['7%']),
+    (49.28, 'zero tax,', ['zero']),
+    (50.20, 'and a Golden Visa.', ['Golden', 'Visa.']),
+    (51.95, 'Comment “RUPEE”', ['“RUPEE”']),
+    (53.28, 'for a FREE consultation on buying in Dubai.', ['FREE']),
+    (57.12, 'I’ll talk to you personally, one-on-one.', ['one-on-one.']),
+    (59.80, 'Thank you!', []),
+]
+captions = []
+for i, (s, t, hl) in enumerate(CAP):
+    e = CAP[i + 1][0] - 0.04 if i + 1 < len(CAP) else dur - 0.3
+    captions.append({'start': s, 'end': round(e, 2), 'text': t, 'hl': hl})
+
+# Character poses over time
+poses = [
+    (0.0, 'point'), (T['loss'] - 0.1, 'handsUp'),
+    (T['y2010'], 'point'), (T['ten'] - 0.3, 'shrug'),
+    (T['crore2'], 'point'), (T['half'] - 0.1, 'facepalm'),
+    (T['secret'], 'fingerUp'),
+    (T['peg'], 'point'), (T['world'], 'armsOpen'), (at('this') - 0.1, 'point'),
+    (T['dubai'], 'armsOpen'), (T['protect'], 'point'),
+    (T['perks'], 'thumbsUp'),
+    (T['cta'], 'pointDown'), (T['personal'], 'wave'), (T['thanks'], 'thumbsUp'),
+]
+poses = [{'t': round(t, 2), 'pose': p} for t, p in poses]
+
+sfx = [
+    ('whoosh_soft', 0.05, 0.5), ('pop', 0.35, 0.6), ('impact', T['loss'], 0.75), ('whoosh', T['gone'], 0.45),
+    ('whoosh', T['y2010'] - 0.1, 0.5), ('pop', T['y2010'] + 0.2, 0.55), ('pop', T['now'] + 0.1, 0.55),
+    ('impact', T['ten'], 0.6),
+    ('whoosh', T['crore2'] - 0.1, 0.5), ('impact', T['half'], 0.7),
+    ('riser', T['secret'] - 1.2, 0.35), ('shimmer', T['secret'], 0.45),
+    ('whoosh', T['peg'] - 0.1, 0.5), ('pop', T['peg'] + 0.15, 0.55), ('tick', T['locked'] + 0.9, 0.7),
+    ('whoosh_soft', T['world'], 0.5), ('impact', at('change.') , 0.55),
+    ('whoosh', T['dubai'] - 0.1, 0.5), ('shimmer', T['protect'], 0.4),
+    ('whoosh', T['perks'] - 0.1, 0.5),
+    ('pop', T['b1'], 0.55), ('pop', T['b2'], 0.55), ('pop', T['b3'], 0.55), ('pop', T['b4'], 0.55),
+    ('riser', T['cta'] - 1.0, 0.3), ('impact', T['cta'], 0.6), ('tick', T['free'], 0.5), ('shimmer', T['thanks'], 0.45),
+]
+sounds = [{'file': f'sfx/{n}.wav', 'at': round(max(0, t), 2), 'volume': v} for n, t, v in sfx]
+
+punches = [T['loss'], T['ten'], T['half'], T['peg'], T['cta']]
+
+# Per-frame speech amplitude (drives head bob)
+wav = P / 'work/vo_mono.wav'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / 'work/vo.mp3'), '-ac', '1', '-ar', '16000', str(wav)], check=True)
+import soundfile as sf
+x, sr = sf.read(wav)
+hop = sr // FPS
+n = int(dur * FPS)
+amp = []
+for i in range(n):
+    seg = x[i * hop:(i + 1) * hop]
+    amp.append(float(np.sqrt(np.mean(seg ** 2))) if len(seg) else 0.0)
+amp = np.array(amp)
+amp = np.clip(amp / (np.percentile(amp, 95) + 1e-9), 0, 1)
+amp = np.convolve(amp, np.ones(3) / 3, mode='same')
+
+shutil.copy(P / 'work/vo.mp3', PUB / 'vo.mp3')
+shutil.copy(P / 'work/head.png', PUB / 'head.png')
+
+props = {
+    'durationSeconds': dur,
+    'voice': 'cartoon1/vo.mp3',
+    'head': 'cartoon1/head.png',
+    'handle': '@omarakthar.in',
+    'title': 'Dubai Property Consultant',
+    'T': T,
+    'captions': captions,
+    'poses': poses,
+    'sounds': sounds,
+    'punches': [round(p, 2) for p in punches],
+    'amp': [round(float(a), 3) for a in amp],
+}
+json.dump(props, open(P / 'edit.json', 'w'), ensure_ascii=False, indent=1)
+print('duration', dur, 'T', T)

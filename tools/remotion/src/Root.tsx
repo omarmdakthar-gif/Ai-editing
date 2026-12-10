@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {EarthReel, EarthReelProps} from './kit/EarthReel';
 import {ExplainerReel, ExplainerReelProps} from './kit/ExplainerReel';
 import {Cover} from './kit/Cover';
+import {CartoonReel, CartoonReelProps} from './kit/CartoonReel';
 import {MapReel, MapReelProps} from './kit/MapReel';
 import {Reel} from './kit/Reel';
 import {ReelProps} from './kit/styles';
@@ -51,6 +52,16 @@ export const Root: React.FC = () => (
 			durationInFrames={150}
 			defaultProps={{} as unknown as Record<string, unknown>}
 			calculateMetadata={({props}) => ({durationInFrames: Math.round(((props as unknown as ExplainerReelProps).durationSeconds) * FPS)})}
+		/>
+		<Composition
+			id="CartoonReel"
+			component={CartoonReel as unknown as React.FC<Record<string, unknown>>}
+			fps={FPS}
+			width={1080}
+			height={1920}
+			durationInFrames={150}
+			defaultProps={{} as unknown as Record<string, unknown>}
+			calculateMetadata={({props}) => ({durationInFrames: Math.round(((props as unknown as CartoonReelProps).durationSeconds) * FPS)})}
 		/>
 		<Composition
 			id="Cover"
