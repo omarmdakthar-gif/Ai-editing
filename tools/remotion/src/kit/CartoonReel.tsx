@@ -36,10 +36,6 @@ const GREEN = '#1F9D74';
 const GOLD = '#F2B321';
 const NAVY = '#1D3557';
 const SKIN = '#C98A63';
-// kurta colours sampled from the photos (avg rgb 116,89,76)
-const KURTA = '#74594C';
-const KURTA_SHADE = '#5F473C';
-const KURTA_LINE = '#3F2E26';
 const SORA = 'Sora, sans-serif';
 const JAK = '"Plus Jakarta Sans", sans-serif';
 
@@ -115,9 +111,9 @@ const Arm: React.FC<{sx: number; sy: number; a: number; b: number; side: number;
 	return (
 		<g>
 			<polyline points={`${sx},${sy} ${ex},${ey} ${hx},${hy}`} fill="none" stroke={INK} strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
-			<polyline points={`${sx},${sy} ${ex},${ey} ${cuffX},${cuffY}`} fill="none" stroke={KURTA} strokeWidth={54} strokeLinecap="round" strokeLinejoin="round" />
+			<polyline points={`${sx},${sy} ${ex},${ey} ${cuffX},${cuffY}`} fill="none" stroke="#2A2E36" strokeWidth={54} strokeLinecap="round" strokeLinejoin="round" />
 			<line x1={cuffX} y1={cuffY} x2={cuff2X} y2={cuff2Y} stroke={INK} strokeWidth={56} strokeLinecap="butt" />
-			<line x1={cuffX} y1={cuffY} x2={cuff2X} y2={cuff2Y} stroke={KURTA_SHADE} strokeWidth={46} strokeLinecap="butt" />
+			<line x1={cuffX} y1={cuffY} x2={cuff2X} y2={cuff2Y} stroke="#fff" strokeWidth={46} strokeLinecap="butt" />
 			<HandShape x={hx} y={hy} dir={dir} kind={hand} side={side} />
 		</g>
 	);
@@ -216,27 +212,24 @@ const Character: React.FC<{poses: Pose[]; head: string; heads?: Record<string, s
 			<g transform={`translate(0 ${-hop}) rotate(${P.lean} 300 1080)`}>
 				{/* shadow */}
 				<ellipse cx={cx} cy={1112 + hop} rx={170 - hop * 2} ry={20} fill="rgba(20,22,27,0.16)" />
-				{/* legs (trousers) */}
-				<rect x={cx - 88} y={760} width={74} height={305} rx={28} fill={KURTA_SHADE} stroke={INK} strokeWidth={6} />
-				<rect x={cx + 14} y={760} width={74} height={305} rx={28} fill={KURTA_SHADE} stroke={INK} strokeWidth={6} />
-				<ellipse cx={cx - 58} cy={1072} rx={56} ry={24} fill="#3A2A22" stroke={INK} strokeWidth={4} />
-				<ellipse cx={cx + 58} cy={1072} rx={56} ry={24} fill="#3A2A22" stroke={INK} strokeWidth={4} />
-				{/* kurta */}
+				{/* legs */}
+				<rect x={cx - 92} y={735} width={78} height={330} rx={30} fill="#23262D" stroke={INK} strokeWidth={6} />
+				<rect x={cx + 14} y={735} width={78} height={330} rx={30} fill="#23262D" stroke={INK} strokeWidth={6} />
+				<ellipse cx={cx - 62} cy={1072} rx={58} ry={26} fill={INK} />
+				<ellipse cx={cx + 62} cy={1072} rx={58} ry={26} fill={INK} />
+				{/* torso */}
 				<g transform={`translate(0 ${breathe * 0.4})`}>
-					<path d={`M ${cx - 148} 420 Q ${cx - 158} 392 ${cx - 116} 380 L ${cx + 116} 380 Q ${cx + 158} 392 ${cx + 148} 420 L ${cx + 150} 760 L ${cx + 168} 905 Q ${cx} 930 ${cx - 168} 905 L ${cx - 150} 760 Z`} fill={KURTA} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-					{/* soft side shading + side slits */}
-					<path d={`M ${cx + 112} 420 L ${cx + 118} 760 L ${cx + 132} 905 L ${cx + 168} 905 L ${cx + 150} 760 L ${cx + 148} 420 Z`} fill={KURTA_SHADE} opacity={0.7} />
-					<line x1={cx - 150} y1={790} x2={cx - 160} y2={905} stroke={KURTA_LINE} strokeWidth={4} />
-					<line x1={cx + 150} y1={790} x2={cx + 160} y2={905} stroke={KURTA_LINE} strokeWidth={4} />
-					{/* shoulder seams */}
-					<path d={`M ${cx - 140} 404 Q ${cx - 90} 396 ${cx - 52} 398`} stroke={KURTA_LINE} strokeWidth={4} fill="none" opacity={0.7} />
-					<path d={`M ${cx + 140} 404 Q ${cx + 90} 396 ${cx + 52} 398`} stroke={KURTA_LINE} strokeWidth={4} fill="none" opacity={0.7} />
-					{/* band collar */}
-					<path d={`M ${cx - 58} 378 Q ${cx} 362 ${cx + 58} 378 L ${cx + 54} 408 Q ${cx} 394 ${cx - 54} 408 Z`} fill={KURTA_SHADE} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-					{/* placket */}
-					<rect x={cx - 20} y={404} width={40} height={250} rx={6} fill={KURTA} stroke={KURTA_LINE} strokeWidth={4} />
-					<line x1={cx} y1={404} x2={cx} y2={470} stroke={INK} strokeWidth={5} />
-					{[500, 560, 620].map((y) => <circle key={y} cx={cx} cy={y} r={6} fill={KURTA_LINE} />)}
+					<path d={`M ${cx - 150} 420 Q ${cx - 160} 395 ${cx - 120} 382 L ${cx + 120} 382 Q ${cx + 160} 395 ${cx + 150} 420 L ${cx + 138} 770 Q ${cx} 800 ${cx - 138} 770 Z`} fill="#2A2E36" stroke={INK} strokeWidth={7} />
+					{/* shirt */}
+					<path d={`M ${cx - 62} 382 L ${cx + 62} 382 L ${cx + 8} 610 L ${cx - 8} 610 Z`} fill="#FBFBF8" stroke={INK} strokeWidth={5} />
+					{/* collar */}
+					<path d={`M ${cx - 62} 382 L ${cx - 18} 440 L ${cx} 392 L ${cx + 18} 440 L ${cx + 62} 382`} fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+					{/* lapels */}
+					<path d={`M ${cx - 66} 384 L ${cx - 104} 470 L ${cx - 70} 500 L ${cx - 6} 640 L ${cx - 30} 520 Z`} fill="#1E2127" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+					<path d={`M ${cx + 66} 384 L ${cx + 104} 470 L ${cx + 70} 500 L ${cx + 6} 640 L ${cx + 30} 520 Z`} fill="#1E2127" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+					<circle cx={cx + 4} cy={668} r={8} fill={INK} />
+					<circle cx={cx + 4} cy={720} r={8} fill={INK} />
+					<rect x={cx + 70} y={540} width={50} height={8} rx={4} fill={INK} />
 				</g>
 				{/* arms */}
 				<Arm sx={cx - 125} sy={420} a={P.la} b={P.lb} side={-1} hand={lh} wiggle={0} />
