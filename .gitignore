@@ -3,3 +3,5 @@ node_modules/
 tools/venv/
 tools/bin/
 __pycache__/
+# Local secrets written by `elevenlabs onboard`
+/.env
