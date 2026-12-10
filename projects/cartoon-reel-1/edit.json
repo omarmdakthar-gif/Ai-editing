@@ -2,12 +2,12 @@
  "durationSeconds": 56.21,
  "voice": "cartoon1/vo2.mp3",
  "heads": {
-  "happy": "cartoon1/head_happy.png",
   "sad": "cartoon1/head_sad.png",
   "shocked": "cartoon1/head_shocked.png",
   "thinking": "cartoon1/head_thinking.png",
   "excited": "cartoon1/head_excited.png",
-  "ooh": "cartoon1/head_ooh.png"
+  "ooh": "cartoon1/head_ooh.png",
+  "happy": "cartoon1/head_excited.png"
  },
  "faces": [
   {
@@ -79,7 +79,7 @@
    "face": "happy"
   }
  ],
- "head": "cartoon1/head.png",
+ "head": "cartoon1/head_excited.png",
  "handle": "@omarakthar.in",
  "name": "Omar Akthar",
  "dp": "cartoon1/dp.png",

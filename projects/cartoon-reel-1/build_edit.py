@@ -166,14 +166,14 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / f'work/{VO}.wav'), 
 shutil.copy(P / 'work/dp.png', PUB / 'dp.png')
 for f in (P / 'work').glob('head_*.png'):
     shutil.copy(f, PUB / f.name)
-shutil.copy(P / 'work/head.png', PUB / 'head.png')
 
 props = {
     'durationSeconds': dur,
     'voice': 'cartoon1/vo2.mp3',
-    'heads': {k: f'cartoon1/head_{k}.png' for k in ['happy', 'sad', 'shocked', 'thinking', 'excited', 'ooh'] if (P / f'work/head_{k}.png').exists()},
+    # only today's photo set (same hairstyle); "happy" uses the smiling/excited shot
+    'heads': {**{k: f'cartoon1/head_{k}.png' for k in ['sad', 'shocked', 'thinking', 'excited', 'ooh']}, 'happy': 'cartoon1/head_excited.png'},
     'faces': faces,
-    'head': 'cartoon1/head.png',
+    'head': 'cartoon1/head_excited.png',
     'handle': '@omarakthar.in',
     'name': 'Omar Akthar',
     'dp': 'cartoon1/dp.png',

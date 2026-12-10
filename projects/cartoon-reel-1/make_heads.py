@@ -1,39 +1,55 @@
 #!/usr/bin/env python3
-"""Cut the expression heads out of the selfies into 660x1000 transparent PNGs (work/head_<face>.png)."""
-from rembg import remove, new_session
-from PIL import Image, ImageDraw, ImageFilter, ImageChops
-import numpy as np, sys
+"""Cut the expression heads out of the selfies (only today's set, same hairstyle).
+- Outline (hair, ears, cheeks): BiRefNet portrait matte, work/matte/<photo>.png (rembg birefnet-portrait).
+- Beard/kurta boundary: hand-traced jaw curve per photo; in a band just above it only dark beard
+  pixels are kept, so the beard bottom stays natural instead of a hard line.
+Output: work/head_<face>.png (900x1364 RGBA)."""
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage as ndi
+
 P = 'projects/cartoon-reel-1/'
-sess = new_session('u2net_human_seg')
-K = 1932 / 1500  # ellipse numbers were measured on a 1500-wide preview
-# face: (file, centre x, centre y, radius x, radius y, tilt deg)
-F = {'sad': ('frown', 703, 1072, 390, 630, 0), 'thinking': ('thinking', 625, 1045, 385, 560, -12),
-     'excited': ('excited', 718, 970, 385, 630, 0), 'ooh': ('ooh', 757, 1030, 370, 610, 0),
-     'shocked': ('shocked', 767, 945, 365, 590, 0)}
-for key, (f, cx, cy, rx, ry, rot) in F.items():
-    im = Image.open(P + f'src/faces/{f}.jpg').convert('RGB')
-    cx, cy, rx, ry = [v * K for v in (cx, cy, rx, ry)]
-    box = (int(cx - rx * 1.3), int(cy - ry * 1.1), int(cx + rx * 1.3), int(cy + ry * 1.06))
-    cut = remove(im.crop(box), session=sess); W, H = cut.size
-    ecx, ecy = cx - box[0], cy - box[1]
-    top = Image.new('L', (W, H), 0); ImageDraw.Draw(top).ellipse((ecx - rx * 1.2, ecy - ry * 1.05, ecx + rx * 1.2, ecy + ry * 0.9), fill=255)
-    lim = Image.new('L', (W, H), 0); ImageDraw.Draw(lim).rectangle((0, 0, W, ecy + ry * 0.25), fill=255)
-    top = ImageChops.multiply(top, lim)
-    low = Image.new('L', (W, H), 0); ImageDraw.Draw(low).ellipse((ecx - rx * 0.9, ecy - ry, ecx + rx * 0.9, ecy + ry), fill=255)
-    inner = Image.new('L', (W, H), 0); ImageDraw.Draw(inner).ellipse((ecx - rx * 0.62, ecy - ry, ecx + rx * 0.62, ecy + ry * 0.88), fill=255)
-    m = ImageChops.lighter(top, low)
-    if rot:
-        m = m.rotate(-rot, center=(ecx, ecy), resample=Image.BICUBIC); inner = inner.rotate(-rot, center=(ecx, ecy))
-    m = np.array(m.filter(ImageFilter.GaussianBlur(2))).astype(float) / 255
-    inner = np.array(inner) > 0
-    a = np.array(cut).astype(float)
-    rgb = a[..., :3]; lum = rgb.mean(-1); rb = rgb[..., 0] - rgb[..., 2]
-    yy = np.arange(H)[:, None] * np.ones((1, W))
-    kurta = (yy > ecy + ry * 0.55) & (~inner) & (lum > 70) & (lum < 140) & (rb < 45)
-    kurta = np.array(Image.fromarray((kurta * 255).astype('uint8')).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))).astype(float) / 255
-    a[..., 3] = a[..., 3] * m * (1 - kurta)
-    out = Image.fromarray(a.astype('uint8')); out = out.crop(out.getbbox())
-    s = 960 / out.height; out = out.resize((int(out.width * s), 960), Image.LANCZOS)
-    if out.width > 650: out = out.resize((650, int(out.height * 650 / out.width)), Image.LANCZOS)
-    can = Image.new('RGBA', (660, 1000), (0, 0, 0, 0)); can.alpha_composite(out, ((660 - out.width) // 2, 1000 - out.height - 20))
-    can.save(P + f'work/head_{key}.png'); print(key)
+# face key -> (photo, jaw curve left->right in full-res px)
+F = {
+    'sad': ('frown', [(490, 1900), (600, 2060), (700, 2140), (800, 2180), (900, 2190), (1000, 2180), (1100, 2140), (1200, 2060), (1262, 1955), (1272, 1880)]),
+    'thinking': ('thinking', [(500, 1880), (600, 1960), (700, 2010), (800, 2050), (900, 2060), (1000, 2040), (1100, 1960), (1160, 1880), (1190, 1830)]),
+    'excited': ('excited', [(530, 1750), (600, 1860), (700, 1960), (800, 2010), (900, 2040), (1000, 1990), (1100, 1940), (1200, 1880), (1280, 1780), (1300, 1730)]),
+    'ooh': ('ooh', [(600, 1790), (660, 1900), (740, 1980), (840, 2040), (940, 2070), (1040, 2050), (1140, 1980), (1240, 1880), (1290, 1800), (1300, 1780)]),
+    'shocked': ('shocked', [(620, 1650), (680, 1760), (760, 1860), (860, 1930), (940, 1950), (1040, 1900), (1140, 1830), (1220, 1730), (1300, 1640), (1320, 1620)]),
+}
+BAND = 80  # px above the jaw curve where only beard (dark) pixels survive
+
+for key, (f, jaw) in F.items():
+    img = Image.open(P + f'src/faces/{f}.jpg').convert('RGB')
+    rgb = np.array(img).astype(float)
+    A = np.array(Image.open(P + f'work/matte/{f}.png').convert('L')).astype(float) / 255
+    H, W = A.shape
+    poly = [(0, 0), (W, 0), (W, jaw[-1][1] - 10)] + jaw[::-1] + [(0, jaw[0][1] - 10)]
+    # smooth the polyline a bit by drawing at 4x and blurring
+    m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(poly, fill=255)
+    keep = np.array(m.filter(ImageFilter.GaussianBlur(6))) > 127
+    inner = ndi.binary_erosion(keep, iterations=BAND)
+    band = keep & ~inner
+    lum = rgb @ np.array([0.299, 0.587, 0.114])
+    beardish = np.clip((95 - lum) / 30, 0, 1)  # 1 = dark hair, 0 = brown kurta
+    beardish = ndi.gaussian_filter(beardish, 1.0)
+    alpha = A * keep
+    alpha = np.where(band, alpha * beardish, alpha)
+    # drop stray specks, keep the head component
+    lab, n = ndi.label(alpha > 0.4)
+    if n > 1:
+        sizes = ndi.sum(np.ones_like(alpha), lab, range(1, n + 1))
+        big = 1 + int(np.argmax(sizes))
+        alpha = alpha * ndi.binary_dilation(lab == big, iterations=2)
+    out = np.dstack([rgb, np.clip(alpha, 0, 1) * 255]).astype(np.uint8)
+    im = Image.fromarray(out, 'RGBA'); im = im.crop(im.getbbox())
+    r, g, b, a = im.split()
+    sharp = Image.merge('RGB', (r, g, b)).filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
+    im = Image.merge('RGBA', (*sharp.split(), a))
+    s = 1300 / im.height
+    im = im.resize((int(im.width * s), 1300), Image.LANCZOS)
+    if im.width > 890:
+        im = im.resize((890, int(im.height * 890 / im.width)), Image.LANCZOS)
+    can = Image.new('RGBA', (900, 1364), (0, 0, 0, 0))
+    can.alpha_composite(im, ((900 - im.width) // 2, 1364 - im.height - 24))
+    can.save(P + f'work/head_{key}.png'); print(key, im.size)
