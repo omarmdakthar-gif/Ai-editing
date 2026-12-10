@@ -93,13 +93,15 @@ sfx = [
     ('impact', T['hundred'], 0.55), ('tick', T['hundred'] + 0.7, 0.5),
     ('whoosh', T['uae'] - 0.15, 0.5), ('pop', T['uae'] + 0.3, 0.45), ('honk', T['uae'] + 0.8, 0.45), ('honk', T['uae'] + 1.3, 0.45), ('honk', T['uae'] + 1.8, 0.45),
     ('trombone', T['kashtam'], 0.55), ('tada', T['aana'], 0.55), ('shimmer', T['aana'] + 0.3, 0.4),
-    ('whoosh', T['drive1'] - 0.1, 0.5), ('honk', T['drive1'] + 0.5, 0.4), ('whoosh_soft', T['ny'] - 0.2, 0.45), ('pop', T['ny'], 0.5), ('whoosh_soft', T['london'] - 0.2, 0.45), ('pop', T['london'], 0.5), ('whoosh_soft', T['eu'] - 0.2, 0.45), ('pop', T['eu'], 0.5), ('whoosh_soft', T['asia'] - 0.2, 0.45), ('pop', T['asia'], 0.5), ('ching', T['recog'], 0.4),
-    ('whoosh', T['tourist'] - 0.15, 0.5), ('plane', T['tourist'], 0.4), ('pop', T['airport'], 0.45), ('whoosh', T['rent'] - 0.15, 0.45), ('ching', T['rent'] + 0.1, 0.35), ('whoosh', T['drive2'], 0.45), ('honk', T['notension'], 0.35),
+    ('whoosh', T['drive1'] - 0.1, 0.5), ('whoosh_soft', T['ny'] - 0.2, 0.45), ('pop', T['ny'], 0.5), ('whoosh_soft', T['london'] - 0.2, 0.45), ('pop', T['london'], 0.5), ('whoosh_soft', T['eu'] - 0.2, 0.45), ('pop', T['eu'], 0.5), ('whoosh_soft', T['asia'] - 0.2, 0.45), ('pop', T['asia'], 0.5), ('ching', T['recog'], 0.4),
+    ('whoosh', T['tourist'] - 0.15, 0.5), ('plane', T['tourist'], 0.4), ('pop', T['airport'], 0.45), ('whoosh', T['rent'] - 0.15, 0.45), ('ching', T['rent'] + 0.1, 0.35), ('whoosh', T['drive2'], 0.45),
     ('whoosh', T['but'] - 0.15, 0.5), ('impact', T['apply'], 0.5),
     ('riser', T['cta'] - 1.0, 0.3), ('impact', T['cta'], 0.6), ('pop', T['list'], 0.45),
     ('whoosh', T['dubai'] - 0.15, 0.5), ('pop', T['contact'], 0.45), ('shimmer', T['follow'], 0.45),
 ]
-sounds = [{'file': f'sfx/{n}.wav', 'at': round(max(0, t), 2), 'volume': v} for n, t, v in sfx]
+# Omar: buzzer (honk) only on the 4 driving-test points; all SFX at half volume
+SFX_GAIN = 0.5
+sounds = [{'file': f'sfx/{n}.wav', 'at': round(max(0, t), 2), 'volume': round(v * SFX_GAIN, 3)} for n, t, v in sfx]
 punches = [T['hundred'], T['kashtam'], T['aana'], T['cta']]
 
 wav = P / 'work/vo_mono.wav'

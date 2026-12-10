@@ -349,202 +349,192 @@
   {
    "file": "sfx/whoosh_soft.wav",
    "at": 0.34,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/pop.wav",
    "at": 0.79,
-   "volume": 0.6
+   "volume": 0.3
   },
   {
    "file": "sfx/ching.wav",
    "at": 1.31,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 1.76,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/impact.wav",
    "at": 1.83,
-   "volume": 0.55
+   "volume": 0.275
   },
   {
    "file": "sfx/tick.wav",
    "at": 2.53,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 4.19,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/pop.wav",
    "at": 4.64,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/honk.wav",
    "at": 5.14,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/honk.wav",
    "at": 5.64,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/honk.wav",
    "at": 6.14,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/trombone.wav",
    "at": 6.36,
-   "volume": 0.55
+   "volume": 0.275
   },
   {
    "file": "sfx/tada.wav",
    "at": 7.41,
-   "volume": 0.55
+   "volume": 0.275
   },
   {
    "file": "sfx/shimmer.wav",
    "at": 7.71,
-   "volume": 0.4
+   "volume": 0.2
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 8.72,
-   "volume": 0.5
-  },
-  {
-   "file": "sfx/honk.wav",
-   "at": 9.32,
-   "volume": 0.4
+   "volume": 0.25
   },
   {
    "file": "sfx/whoosh_soft.wav",
    "at": 11.31,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/pop.wav",
    "at": 11.51,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/whoosh_soft.wav",
    "at": 12.52,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/pop.wav",
    "at": 12.72,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/whoosh_soft.wav",
    "at": 14.05,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/pop.wav",
    "at": 14.25,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/whoosh_soft.wav",
    "at": 14.87,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/pop.wav",
    "at": 15.07,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/ching.wav",
    "at": 17.51,
-   "volume": 0.4
+   "volume": 0.2
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 18.43,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/plane.wav",
    "at": 18.58,
-   "volume": 0.4
+   "volume": 0.2
   },
   {
    "file": "sfx/pop.wav",
    "at": 20.13,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 21.83,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/ching.wav",
    "at": 22.08,
-   "volume": 0.35
+   "volume": 0.175
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 22.23,
-   "volume": 0.45
-  },
-  {
-   "file": "sfx/honk.wav",
-   "at": 24.05,
-   "volume": 0.35
+   "volume": 0.225
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 25.47,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/impact.wav",
    "at": 29.75,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/riser.wav",
    "at": 29.6,
-   "volume": 0.3
+   "volume": 0.15
   },
   {
    "file": "sfx/impact.wav",
    "at": 30.6,
-   "volume": 0.6
+   "volume": 0.3
   },
   {
    "file": "sfx/pop.wav",
    "at": 35.2,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/whoosh.wav",
    "at": 36.23,
-   "volume": 0.5
+   "volume": 0.25
   },
   {
    "file": "sfx/pop.wav",
    "at": 38.91,
-   "volume": 0.45
+   "volume": 0.225
   },
   {
    "file": "sfx/shimmer.wav",
    "at": 42.12,
-   "volume": 0.45
+   "volume": 0.225
   }
  ],
  "punches": [
