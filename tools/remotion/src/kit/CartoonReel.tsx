@@ -29,20 +29,20 @@ export type CartoonReelProps = {
 };
 
 // ---------- palette ----------
-const INK = '#14161B';
-const CREAM = '#F5EFE6';
-const RED = '#E63946';
-const GREEN = '#1F9D74';
-const GOLD = '#F2B321';
-const NAVY = '#1D3557';
-const SKIN = '#C98A63';
-const SORA = 'Sora, sans-serif';
-const JAK = '"Plus Jakarta Sans", sans-serif';
+export const INK = '#14161B';
+export const CREAM = '#F5EFE6';
+export const RED = '#E63946';
+export const GREEN = '#1F9D74';
+export const GOLD = '#F2B321';
+export const NAVY = '#1D3557';
+export const SKIN = '#C98A63';
+export const SORA = 'Sora, sans-serif';
+export const JAK = '"Plus Jakarta Sans", sans-serif';
 
-const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
+export const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 
 // spring that starts at time t (seconds)
-const useSpringAt = () => {
+export const useSpringAt = () => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	return (t: number, cfg: {damping?: number; stiffness?: number; mass?: number} = {}) =>
@@ -52,7 +52,9 @@ const useSpringAt = () => {
 // ---------- character ----------
 type Hand = 'fist' | 'point' | 'open' | 'thumb';
 type PoseDef = {la: number; lb: number; ra: number; rb: number; lh: Hand; rh: Hand; lean: number};
-const POSES: Record<string, PoseDef> = {
+export const POSES: Record<string, PoseDef> = {
+	pocket: {la: 12, lb: -8, ra: 6, rb: -30, lh: 'fist', rh: 'fist', lean: -1},
+	showWallet: {la: 12, lb: -8, ra: 40, rb: 70, lh: 'fist', rh: 'fist', lean: 2},
 	idle: {la: 12, lb: -8, ra: 12, rb: -8, lh: 'fist', rh: 'fist', lean: 0},
 	point: {la: 38, lb: -105, ra: 118, rb: -8, lh: 'fist', rh: 'point', lean: 2},
 	pointDown: {la: 38, lb: -105, ra: 70, rb: -25, lh: 'fist', rh: 'point', lean: 3},
@@ -98,7 +100,7 @@ const HandShape: React.FC<{x: number; y: number; dir: number; kind: Hand; side: 
 	);
 };
 
-const Arm: React.FC<{sx: number; sy: number; a: number; b: number; side: number; hand: Hand; wiggle: number}> = ({sx, sy, a, b, side, hand, wiggle}) => {
+const Arm: React.FC<{sx: number; sy: number; a: number; b: number; side: number; hand: Hand; wiggle: number; item?: (x: number, y: number) => React.ReactNode}> = ({sx, sy, a, b, side, hand, wiggle, item}) => {
 	// side: -1 = viewer left, +1 = viewer right. angle 0 = straight down, positive = outward/up.
 	const U = 175, F = 150;
 	const ar = (a * Math.PI) / 180;
@@ -114,6 +116,7 @@ const Arm: React.FC<{sx: number; sy: number; a: number; b: number; side: number;
 			<polyline points={`${sx},${sy} ${ex},${ey} ${cuffX},${cuffY}`} fill="none" stroke="#2A2E36" strokeWidth={54} strokeLinecap="round" strokeLinejoin="round" />
 			<line x1={cuffX} y1={cuffY} x2={cuff2X} y2={cuff2Y} stroke={INK} strokeWidth={56} strokeLinecap="butt" />
 			<line x1={cuffX} y1={cuffY} x2={cuff2X} y2={cuff2Y} stroke="#fff" strokeWidth={46} strokeLinecap="butt" />
+			{item ? item(hx, hy) : null}
 			<HandShape x={hx} y={hy} dir={dir} kind={hand} side={side} />
 		</g>
 	);
@@ -121,7 +124,7 @@ const Arm: React.FC<{sx: number; sy: number; a: number; b: number; side: number;
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-const Sparkle: React.FC<{x: number; y: number; r: number; rot: number; color?: string}> = ({x, y, r, rot, color = GOLD}) => (
+export const Sparkle: React.FC<{x: number; y: number; r: number; rot: number; color?: string}> = ({x, y, r, rot, color = GOLD}) => (
 	<path transform={`translate(${x} ${y}) rotate(${rot}) scale(${r / 30})`} d="M0 -30 Q 5 -5 30 0 Q 5 5 0 30 Q -5 5 -30 0 Q -5 -5 0 -30 Z" fill={color} stroke={INK} strokeWidth={4} />
 );
 
@@ -173,7 +176,7 @@ const FaceFx: React.FC<{face: string; k: number; t: number}> = ({face, k, t}) =>
 	return null;
 };
 
-const Character: React.FC<{poses: Pose[]; head: string; heads?: Record<string, string>; faces?: {t: number; face: string}[]; amp: number[]; punches: number[]}> = ({poses, head, heads, faces, amp, punches}) => {
+export const Character: React.FC<{poses: Pose[]; head: string; heads?: Record<string, string>; faces?: {t: number; face: string}[]; amp: number[]; punches: number[]; rightItem?: (x: number, y: number) => React.ReactNode}> = ({poses, head, heads, faces, amp, punches, rightItem}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
@@ -233,7 +236,7 @@ const Character: React.FC<{poses: Pose[]; head: string; heads?: Record<string, s
 				</g>
 				{/* arms */}
 				<Arm sx={cx - 125} sy={420} a={P.la} b={P.lb} side={-1} hand={lh} wiggle={0} />
-				<Arm sx={cx + 125} sy={420} a={P.ra} b={P.rb} side={1} hand={rh} wiggle={wiggle} />
+				<Arm sx={cx + 125} sy={420} a={P.ra} b={P.rb} side={1} hand={rh} wiggle={wiggle} item={rightItem} />
 				{/* head */}
 				<g transform={`translate(0 ${headLift + breathe * 0.6}) rotate(${headTilt} ${cx} 370)`}>
 					<g transform={`translate(${cx} 370) scale(${2 - squash} ${squash}) translate(${-cx} -370)`}>
@@ -248,7 +251,7 @@ const Character: React.FC<{poses: Pose[]; head: string; heads?: Record<string, s
 };
 
 // ---------- building blocks ----------
-const Card: React.FC<{t0: number; t1: number; x: number; y: number; w: number; tilt?: number; tag?: string; tagColor?: string; children: React.ReactNode; pad?: number}> = ({t0, t1, x, y, w, tilt = 0, tag, tagColor = RED, children, pad = 30}) => {
+export const Card: React.FC<{t0: number; t1: number; x: number; y: number; w: number; tilt?: number; tag?: string; tagColor?: string; children: React.ReactNode; pad?: number}> = ({t0, t1, x, y, w, tilt = 0, tag, tagColor = RED, children, pad = 30}) => {
 	const sp = useSpringAt();
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -281,14 +284,14 @@ const BgWord: React.FC<{text: string; t0: number; t1: number; color?: string}> =
 	);
 };
 
-const Big: React.FC<{children: React.ReactNode; size?: number; color?: string; style?: React.CSSProperties}> = ({children, size = 92, color = INK, style}) => (
+export const Big: React.FC<{children: React.ReactNode; size?: number; color?: string; style?: React.CSSProperties}> = ({children, size = 92, color = INK, style}) => (
 	<div style={{fontFamily: SORA, fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: '-0.04em', color, ...style}}>{children}</div>
 );
-const Small: React.FC<{children: React.ReactNode; size?: number; color?: string; style?: React.CSSProperties}> = ({children, size = 30, color = '#4A4F5A', style}) => (
+export const Small: React.FC<{children: React.ReactNode; size?: number; color?: string; style?: React.CSSProperties}> = ({children, size = 30, color = '#4A4F5A', style}) => (
 	<div style={{fontFamily: JAK, fontWeight: 800, fontSize: size, lineHeight: 1.2, color, ...style}}>{children}</div>
 );
 
-const Stamp: React.FC<{t: number; text: string; color?: string; style?: React.CSSProperties}> = ({t, text, color = RED, style}) => {
+export const Stamp: React.FC<{t: number; text: string; color?: string; style?: React.CSSProperties}> = ({t, text, color = RED, style}) => {
 	const sp = useSpringAt();
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -360,7 +363,7 @@ const PegChart: React.FC<{t: number}> = ({t}) => {
 	);
 };
 
-const Chip: React.FC<{t: number; icon: string; text: string; color: string}> = ({t, icon, text, color}) => {
+export const Chip: React.FC<{t: number; icon: string; text: string; color: string}> = ({t, icon, text, color}) => {
 	const sp = useSpringAt();
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -375,7 +378,7 @@ const Chip: React.FC<{t: number; icon: string; text: string; color: string}> = (
 };
 
 // ---------- captions ----------
-const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
+export const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
@@ -407,6 +410,28 @@ const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
 	);
 };
 
+export const NameTag: React.FC<{dp: string; name: string; title: string; handle: string}> = ({dp, name, title, handle}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const handleIn = interpolate(frame, [1.2 * fps, 1.6 * fps], [0, 1], clamp);
+	return (
+			<div style={{position: 'absolute', left: 0, right: 0, top: 1515, display: 'flex', justifyContent: 'center', opacity: handleIn, transform: `translateY(${(1 - handleIn) * 30}px)`}}>
+				<div style={{display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(255,255,255,0.96)', borderRadius: 80, padding: '10px 34px 10px 10px', boxShadow: '0 16px 36px rgba(10,14,30,0.35)'}}>
+					<div style={{width: 84, height: 84, borderRadius: 42, overflow: 'hidden', border: `4px solid ${GOLD}`, flexShrink: 0}}>
+						<Img src={staticFile(dp)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+					</div>
+					<div>
+						<div style={{display: 'flex', alignItems: 'center', gap: 8}}>
+							<span style={{fontFamily: SORA, fontWeight: 800, fontSize: 34, color: INK, lineHeight: 1}}>{name}</span>
+							<svg width={30} height={30} viewBox="0 0 24 24"><path fill="#1D9BF0" d="M22.5 12.5c0-1.58-.88-2.95-2.18-3.65.15-.44.23-.91.23-1.4 0-2.33-1.89-4.22-4.22-4.22-.49 0-.96.08-1.4.23C14.23 2.17 12.86 1.3 11.28 1.3c-1.58 0-2.95.87-3.65 2.16-.44-.15-.91-.23-1.4-.23C3.9 3.23 2 5.12 2 7.45c0 .49.08.96.23 1.4C.94 9.55.06 10.92.06 12.5s.88 2.95 2.17 3.65c-.15.44-.23.91-.23 1.4 0 2.33 1.89 4.22 4.22 4.22.49 0 .96-.08 1.4-.23.7 1.29 2.07 2.16 3.65 2.16 1.58 0 2.95-.87 3.65-2.16.44.15.91.23 1.4.23 2.33 0 4.22-1.89 4.22-4.22 0-.49-.08-.96-.23-1.4 1.3-.7 2.18-2.07 2.18-3.65z"/><path fill="#fff" d="M10.1 16.6 6.6 13.1l1.5-1.5 2 2 5.8-5.8 1.5 1.5z"/></svg>
+						</div>
+						<div style={{fontFamily: JAK, fontWeight: 800, fontSize: 22, color: '#6B6F7A', marginTop: 6}}>{title} · {handle}</div>
+					</div>
+				</div>
+			</div>
+	);
+};
+
 // ---------- main ----------
 export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 	const frame = useCurrentFrame();
@@ -425,7 +450,6 @@ export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 	}
 	const shake = p.punches.some((pt) => t - pt >= 0 && t - pt < 0.18) ? Math.sin(frame * 3.3) * 6 : 0;
 
-	const handleIn = interpolate(frame, [1.2 * fps, 1.6 * fps], [0, 1], clamp);
 	const CX = 520; // card x (right column)
 	const CW = 500;
 
@@ -542,21 +566,7 @@ export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 				<Captions caps={p.captions} />
 			</AbsoluteFill>
 
-			{/* name tag */}
-			<div style={{position: 'absolute', left: 0, right: 0, top: 1515, display: 'flex', justifyContent: 'center', opacity: handleIn, transform: `translateY(${(1 - handleIn) * 30}px)`}}>
-				<div style={{display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(255,255,255,0.96)', borderRadius: 80, padding: '10px 34px 10px 10px', boxShadow: '0 16px 36px rgba(10,14,30,0.35)'}}>
-					<div style={{width: 84, height: 84, borderRadius: 42, overflow: 'hidden', border: `4px solid ${GOLD}`, flexShrink: 0}}>
-						<Img src={staticFile(p.dp ?? p.head)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-					</div>
-					<div>
-						<div style={{display: 'flex', alignItems: 'center', gap: 8}}>
-							<span style={{fontFamily: SORA, fontWeight: 800, fontSize: 34, color: INK, lineHeight: 1}}>{p.name ?? p.handle}</span>
-							<svg width={30} height={30} viewBox="0 0 24 24"><path fill="#1D9BF0" d="M22.5 12.5c0-1.58-.88-2.95-2.18-3.65.15-.44.23-.91.23-1.4 0-2.33-1.89-4.22-4.22-4.22-.49 0-.96.08-1.4.23C14.23 2.17 12.86 1.3 11.28 1.3c-1.58 0-2.95.87-3.65 2.16-.44-.15-.91-.23-1.4-.23C3.9 3.23 2 5.12 2 7.45c0 .49.08.96.23 1.4C.94 9.55.06 10.92.06 12.5s.88 2.95 2.17 3.65c-.15.44-.23.91-.23 1.4 0 2.33 1.89 4.22 4.22 4.22.49 0 .96-.08 1.4-.23.7 1.29 2.07 2.16 3.65 2.16 1.58 0 2.95-.87 3.65-2.16.44.15.91.23 1.4.23 2.33 0 4.22-1.89 4.22-4.22 0-.49-.08-.96-.23-1.4 1.3-.7 2.18-2.07 2.18-3.65z"/><path fill="#fff" d="M10.1 16.6 6.6 13.1l1.5-1.5 2 2 5.8-5.8 1.5 1.5z"/></svg>
-						</div>
-						<div style={{fontFamily: JAK, fontWeight: 800, fontSize: 22, color: '#6B6F7A', marginTop: 6}}>{p.title} · {p.handle}</div>
-					</div>
-				</div>
-			</div>
+			<NameTag dp={p.dp ?? p.head} name={p.name ?? p.handle} title={p.title} handle={p.handle} />
 
 			<Audio src={staticFile(p.voice)} />
 			{p.music ? <Audio src={staticFile(p.music.file)} volume={p.music.volume} /> : null}

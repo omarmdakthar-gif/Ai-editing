@@ -4,6 +4,7 @@ import {EarthReel, EarthReelProps} from './kit/EarthReel';
 import {ExplainerReel, ExplainerReelProps} from './kit/ExplainerReel';
 import {Cover} from './kit/Cover';
 import {CartoonReel, CartoonReelProps} from './kit/CartoonReel';
+import {LicenceReel} from './kit/LicenceReel';
 import {MapReel, MapReelProps} from './kit/MapReel';
 import {Reel} from './kit/Reel';
 import {ReelProps} from './kit/styles';
@@ -56,6 +57,16 @@ export const Root: React.FC = () => (
 		<Composition
 			id="CartoonReel"
 			component={CartoonReel as unknown as React.FC<Record<string, unknown>>}
+			fps={FPS}
+			width={1080}
+			height={1920}
+			durationInFrames={150}
+			defaultProps={{} as unknown as Record<string, unknown>}
+			calculateMetadata={({props}) => ({durationInFrames: Math.round(((props as unknown as CartoonReelProps).durationSeconds) * FPS)})}
+		/>
+		<Composition
+			id="LicenceReel"
+			component={LicenceReel as unknown as React.FC<Record<string, unknown>>}
 			fps={FPS}
 			width={1080}
 			height={1920}

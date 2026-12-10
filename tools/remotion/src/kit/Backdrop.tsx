@@ -11,7 +11,7 @@ const mix = (a: string, b: string, k: number) => {
 const W = 1080;
 const GROUND = 1268;
 
-const Cloud: React.FC<{x: number; y: number; s: number; o?: number}> = ({x, y, s, o = 0.9}) => (
+export const Cloud: React.FC<{x: number; y: number; s: number; o?: number}> = ({x, y, s, o = 0.9}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
 		<ellipse cx={0} cy={0} rx={90} ry={42} fill="#fff" />
 		<ellipse cx={-60} cy={12} rx={60} ry={32} fill="#fff" />
@@ -117,7 +117,7 @@ const Tower: React.FC<{x: number; top: number; w: number; fill: string; lit: num
 	</g>
 );
 
-const DubaiScene: React.FC<{T: Record<string, number>; t: number; D: number}> = ({T, t, D}) => {
+export const DubaiScene: React.FC<{T: Record<string, number>; t: number; D: number}> = ({T, t, D}) => {
 	// day -> sunset (perks) -> night (CTA)
 	const k1 = interpolate(t, [T.perks - 0.6, T.perks + 0.6], [0, 1], clamp);
 	const k2 = interpolate(t, [T.cta - 0.6, T.cta + 0.6], [0, 1], clamp);
@@ -210,7 +210,7 @@ const DubaiScene: React.FC<{T: Record<string, number>; t: number; D: number}> = 
 	);
 };
 
-const Plane: React.FC<{t0: number; t: number}> = ({t0, t}) => {
+export const Plane: React.FC<{t0: number; t: number}> = ({t0, t}) => {
 	const p = interpolate(t, [t0 - 0.5, t0 + 1.1], [0, 1], clamp);
 	if (p <= 0 || p >= 1) return null;
 	const x = -300 + p * 1700, y = 260 - Math.sin(p * Math.PI) * 60;
