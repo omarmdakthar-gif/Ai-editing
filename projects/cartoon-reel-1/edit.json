@@ -2,12 +2,17 @@
  "durationSeconds": 56.21,
  "voice": "cartoon1/vo2.mp3",
  "heads": {
-  "happy": "cartoon1/head_happy.png"
+  "happy": "cartoon1/head_happy.png",
+  "sad": "cartoon1/head_sad.png",
+  "shocked": "cartoon1/head_shocked.png",
+  "thinking": "cartoon1/head_thinking.png",
+  "excited": "cartoon1/head_excited.png",
+  "ooh": "cartoon1/head_ooh.png"
  },
  "faces": [
   {
    "t": 0.0,
-   "face": "happy"
+   "face": "excited"
   },
   {
    "t": 3.39,
@@ -30,12 +35,12 @@
    "face": "shocked"
   },
   {
-   "t": 17.04,
+   "t": 17.14,
    "face": "sad"
   },
   {
    "t": 17.34,
-   "face": "thinking"
+   "face": "ooh"
   },
   {
    "t": 19.65,
@@ -43,7 +48,7 @@
   },
   {
    "t": 28.42,
-   "face": "excited"
+   "face": "happy"
   },
   {
    "t": 31.78,
@@ -58,16 +63,26 @@
    "face": "excited"
   },
   {
+   "t": 45.99,
+   "face": "ooh"
+  },
+  {
    "t": 47.28,
    "face": "happy"
   },
   {
-   "t": 54.29,
+   "t": 51.84,
    "face": "excited"
+  },
+  {
+   "t": 54.29,
+   "face": "happy"
   }
  ],
  "head": "cartoon1/head.png",
  "handle": "@omarakthar.in",
+ "name": "Omar Akthar",
+ "dp": "cartoon1/dp.png",
  "title": "Dubai Property Consultant",
  "T": {
   "loss": 3.44,

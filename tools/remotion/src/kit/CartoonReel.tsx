@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import '@fontsource/sora/800.css';
+import {Backdrop} from './Backdrop';
 import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 
@@ -23,6 +24,8 @@ export type CartoonReelProps = {
 	punches: number[];
 	amp: number[];
 	music?: {file: string; volume: number};
+	dp?: string;
+	name?: string;
 };
 
 // ---------- palette ----------
@@ -146,7 +149,6 @@ const FaceFx: React.FC<{face: string; k: number; t: number}> = ({face, k, t}) =>
 					})}
 					<path d="M -95 20 Q -110 -20 -70 -28 Q -60 -70 -10 -60 Q 20 -90 60 -55 Q 110 -60 105 -15 Q 125 15 90 25 Z" fill="#9AA4B2" stroke={INK} strokeWidth={6} />
 				</g>
-				{[0, 1, 2, 3, 4].map((i) => <line key={i} x1={225 + i * 37} y1={-75} x2={225 + i * 37} y2={10} stroke="#6A5ACD" strokeWidth={6} strokeLinecap="round" opacity={0.45} />)}
 			</g>
 		);
 	}
@@ -246,7 +248,7 @@ const Character: React.FC<{poses: Pose[]; head: string; heads?: Record<string, s
 };
 
 // ---------- building blocks ----------
-const Card: React.FC<{t0: number; t1: number; x: number; y: number; w: number; tilt?: number; tag?: string; tagColor?: string; children: React.ReactNode; pad?: number}> = ({t0, t1, x, y, w, tilt = -2, tag, tagColor = RED, children, pad = 30}) => {
+const Card: React.FC<{t0: number; t1: number; x: number; y: number; w: number; tilt?: number; tag?: string; tagColor?: string; children: React.ReactNode; pad?: number}> = ({t0, t1, x, y, w, tilt = 0, tag, tagColor = RED, children, pad = 30}) => {
 	const sp = useSpringAt();
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -256,11 +258,13 @@ const Card: React.FC<{t0: number; t1: number; x: number; y: number; w: number; t
 	const s = tIn * (1 - out * 0.4);
 	return (
 		<div style={{position: 'absolute', left: x, top: y, width: w, transform: `translateX(${(1 - tIn) * 260 + out * 600}px) scale(${s}) rotate(${tilt * tIn}deg)`, transformOrigin: 'center', opacity: 1 - out}}>
-			<div style={{background: '#fff', border: `6px solid ${INK}`, borderRadius: 30, boxShadow: `12px 12px 0 ${INK}`, padding: pad, position: 'relative'}}>
+			<div style={{background: 'rgba(255,255,255,0.97)', borderRadius: 36, boxShadow: '0 28px 60px rgba(10,14,30,0.35), 0 6px 14px rgba(10,14,30,0.18)', overflow: 'hidden', position: 'relative'}}>
 				{tag ? (
-					<div style={{position: 'absolute', top: -26, left: 26, background: tagColor, color: '#fff', fontFamily: JAK, fontWeight: 800, fontSize: 26, letterSpacing: '0.08em', padding: '8px 18px', borderRadius: 12, border: `5px solid ${INK}`, textTransform: 'uppercase'}}>{tag}</div>
+					<div style={{background: tagColor, color: '#fff', fontFamily: JAK, fontWeight: 800, fontSize: 26, letterSpacing: '0.12em', padding: '14px 30px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 12}}>
+						<span style={{width: 12, height: 12, borderRadius: 6, background: '#fff', opacity: 0.9}} />{tag}
+					</div>
 				) : null}
-				{children}
+				<div style={{padding: pad}}>{children}</div>
 			</div>
 		</div>
 	);
@@ -360,11 +364,11 @@ const Chip: React.FC<{t: number; icon: string; text: string; color: string}> = (
 	const sp = useSpringAt();
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	if (frame < t * fps - 1) return <div style={{height: 128, marginBottom: 22}} />;
+	if (frame < t * fps - 1) return <div style={{height: 124, marginBottom: 22}} />;
 	const k = sp(t, {damping: 10, stiffness: 220});
 	return (
-		<div style={{display: 'flex', alignItems: 'center', gap: 18, background: '#fff', border: `5px solid ${INK}`, borderRadius: 24, padding: '14px 22px', marginBottom: 22, boxShadow: `8px 8px 0 ${INK}`, transform: `scale(${k}) translateX(${(1 - k) * 80}px)`, transformOrigin: 'left center', height: 128, boxSizing: 'border-box'}}>
-			<div style={{width: 80, height: 80, flexShrink: 0, borderRadius: 18, background: color, border: `5px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44}}>{icon}</div>
+		<div style={{display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(255,255,255,0.97)', borderRadius: 64, padding: '14px 30px 14px 14px', marginBottom: 22, boxShadow: '0 18px 40px rgba(10,14,30,0.35)', transform: `scale(${k}) translateX(${(1 - k) * 80}px)`, transformOrigin: 'left center', height: 124, boxSizing: 'border-box'}}>
+			<div style={{width: 96, height: 96, flexShrink: 0, borderRadius: 48, background: color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44}}>{icon}</div>
 			<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 40, letterSpacing: '-0.02em', color: INK, lineHeight: 1.05}}>{text}</div>
 		</div>
 	);
@@ -395,7 +399,7 @@ const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
 					const on = t >= wt;
 					const k = spring({frame: frame - Math.round(wt * fps), fps, config: {damping: 12, stiffness: 260, mass: 0.4}});
 					return (
-						<span key={i} style={{fontFamily: SORA, fontWeight: 800, fontSize: 60, lineHeight: 1.15, letterSpacing: '-0.03em', color: hl ? '#fff' : INK, background: hl ? RED : 'transparent', borderRadius: 12, padding: hl ? '0 12px' : 0, opacity: on ? 1 : 0.0, transform: `translateY(${(1 - k) * 18}px) scale(${hl ? 0.9 + 0.1 * k : 1}) rotate(${hl ? -2 : 0}deg)`, display: 'inline-block', textShadow: hl ? 'none' : '0 3px 0 rgba(255,255,255,0.9), 0 -3px 0 rgba(255,255,255,0.9), 3px 0 0 rgba(255,255,255,0.9), -3px 0 0 rgba(255,255,255,0.9)', boxShadow: hl ? `5px 5px 0 ${INK}` : 'none'}}>{w}</span>
+						<span key={i} style={{fontFamily: SORA, fontWeight: 800, fontSize: hl ? 70 : 60, lineHeight: 1.14, letterSpacing: '0em', color: hl ? '#FFD23F' : '#fff', WebkitTextStroke: `9px ${INK}`, paintOrder: 'stroke fill', opacity: on ? 1 : 0.0, transform: `translateY(${(1 - k) * 18}px) scale(${hl ? 0.85 + 0.15 * k : 1})`, display: 'inline-block', filter: 'drop-shadow(0 6px 0 rgba(10,14,30,0.55))'}}>{w}</span>
 					);
 				})}
 			</div>
@@ -412,9 +416,6 @@ export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 	const D = p.durationSeconds;
 
 	// background tint per section
-	const bgStops: [number, string][] = [[0, '#F8E9E4'], [T.y2010, '#F5EFE6'], [T.secret, '#EDE8F7'], [T.peg, '#E6F3EC'], [T.dubai, '#EAF0F8'], [T.perks, '#FBF1DC'], [T.cta, '#F8E9E4']];
-	let bg = bgStops[0][1];
-	for (const [s, c] of bgStops) if (t >= s) bg = c;
 
 	// camera punch
 	let zoom = 1;
@@ -429,19 +430,10 @@ export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 	const CW = 500;
 
 	return (
-		<AbsoluteFill style={{background: bg}}>
-			{/* dot grid */}
-			<AbsoluteFill style={{backgroundImage: 'radial-gradient(rgba(20,22,27,0.10) 2.5px, transparent 2.5px)', backgroundSize: '44px 44px'}} />
+		<AbsoluteFill style={{background: '#000'}}>
+			<AbsoluteFill style={{transform: `scale(${1 + (zoom - 1) * 0.5})`}}><Backdrop T={T} D={D} /></AbsoluteFill>
 			<AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`}}>
 				{/* background words */}
-				<BgWord text="₹ GONE?" t0={0} t1={T.y2010} color={RED} />
-				<BgWord text="2010→NOW" t0={T.y2010} t1={T.crore2} />
-				<BgWord text="−50%" t0={T.crore2} t1={T.secret} color={RED} />
-				<BgWord text="SECRET" t0={T.secret} t1={T.peg} color={NAVY} />
-				<BgWord text="LOCKED" t0={T.peg} t1={T.dubai} color={GREEN} />
-				<BgWord text="SHIELD" t0={T.dubai} t1={T.perks} color={NAVY} />
-				<BgWord text="BONUS" t0={T.perks} t1={T.cta} color={GOLD} />
-				<BgWord text="RUPEE" t0={T.cta} t1={D} color={RED} />
 
 				{/* character */}
 				<div style={{position: 'absolute', left: 20, top: 430, transform: 'scale(0.78)', transformOrigin: 'top left'}}>
@@ -532,7 +524,7 @@ export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 					<Chip t={T.b2} icon="📈" text="Up to ~7% rental yield*" color="#7CC59A" />
 					<Chip t={T.b3} icon="🧾" text="0% income tax in UAE*" color={GOLD} />
 					<Chip t={T.b4} icon="🏅" text="Golden Visa (AED 2M+)" color="#F4A3A8" />
-					<Small size={21} style={{color: '#6B6B6B', marginTop: 6, opacity: t >= T.b2 ? 1 : 0}}>*Yields vary by area &amp; aren’t guaranteed. Tax may apply in your home country.</Small>
+					<Small size={21} style={{color: '#4A4F5A', marginTop: 6, background: 'rgba(255,255,255,0.92)', borderRadius: 16, padding: '10px 16px', opacity: t >= T.b2 ? 1 : 0}}>*Yields vary by area &amp; aren’t guaranteed. Tax may apply in your home country.</Small>
 				</div>
 
 				{/* ---- S8 CTA ---- */}
@@ -550,15 +542,18 @@ export const CartoonReel: React.FC<CartoonReelProps> = (p) => {
 				<Captions caps={p.captions} />
 			</AbsoluteFill>
 
-			{/* handle pill */}
-			<div style={{position: 'absolute', left: 0, right: 0, top: 1520, display: 'flex', justifyContent: 'center', opacity: handleIn}}>
-				<div style={{display: 'flex', alignItems: 'center', gap: 16, background: '#fff', border: `5px solid ${INK}`, borderRadius: 60, padding: '10px 28px 10px 10px', boxShadow: `6px 6px 0 ${INK}`}}>
-					<div style={{width: 64, height: 64, borderRadius: 32, overflow: 'hidden', border: `4px solid ${INK}`, background: '#E9DCCB'}}>
-						<Img src={staticFile(p.head)} style={{width: 64, height: 98, objectFit: 'cover', marginTop: 2}} />
+			{/* name tag */}
+			<div style={{position: 'absolute', left: 0, right: 0, top: 1515, display: 'flex', justifyContent: 'center', opacity: handleIn, transform: `translateY(${(1 - handleIn) * 30}px)`}}>
+				<div style={{display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(255,255,255,0.96)', borderRadius: 80, padding: '10px 34px 10px 10px', boxShadow: '0 16px 36px rgba(10,14,30,0.35)'}}>
+					<div style={{width: 84, height: 84, borderRadius: 42, overflow: 'hidden', border: `4px solid ${GOLD}`, flexShrink: 0}}>
+						<Img src={staticFile(p.dp ?? p.head)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 					</div>
 					<div>
-						<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 30, color: INK, lineHeight: 1}}>{p.handle}</div>
-						<div style={{fontFamily: JAK, fontWeight: 800, fontSize: 20, color: '#666', marginTop: 4}}>{p.title}</div>
+						<div style={{display: 'flex', alignItems: 'center', gap: 8}}>
+							<span style={{fontFamily: SORA, fontWeight: 800, fontSize: 34, color: INK, lineHeight: 1}}>{p.name ?? p.handle}</span>
+							<svg width={30} height={30} viewBox="0 0 24 24"><path fill="#1D9BF0" d="M22.5 12.5c0-1.58-.88-2.95-2.18-3.65.15-.44.23-.91.23-1.4 0-2.33-1.89-4.22-4.22-4.22-.49 0-.96.08-1.4.23C14.23 2.17 12.86 1.3 11.28 1.3c-1.58 0-2.95.87-3.65 2.16-.44-.15-.91-.23-1.4-.23C3.9 3.23 2 5.12 2 7.45c0 .49.08.96.23 1.4C.94 9.55.06 10.92.06 12.5s.88 2.95 2.17 3.65c-.15.44-.23.91-.23 1.4 0 2.33 1.89 4.22 4.22 4.22.49 0 .96-.08 1.4-.23.7 1.29 2.07 2.16 3.65 2.16 1.58 0 2.95-.87 3.65-2.16.44.15.91.23 1.4.23 2.33 0 4.22-1.89 4.22-4.22 0-.49-.08-.96-.23-1.4 1.3-.7 2.18-2.07 2.18-3.65z"/><path fill="#fff" d="M10.1 16.6 6.6 13.1l1.5-1.5 2 2 5.8-5.8 1.5 1.5z"/></svg>
+						</div>
+						<div style={{fontFamily: JAK, fontWeight: 800, fontSize: 22, color: '#6B6F7A', marginTop: 6}}>{p.title} · {p.handle}</div>
 					</div>
 				</div>
 			</div>

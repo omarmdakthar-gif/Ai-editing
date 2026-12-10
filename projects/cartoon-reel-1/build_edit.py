@@ -119,14 +119,14 @@ poses = [
 poses = [{'t': round(t, 2), 'pose': p} for t, p in poses]
 
 faces = [
-    (0.0, 'happy'), (T['loss'] - 0.05, 'shocked'),
+    (0.0, 'excited'), (T['loss'] - 0.05, 'shocked'),
     (T['y2010'], 'thinking'), (T['ten'] - 0.1, 'sad'),
-    (T['crore2'], 'sad'), (T['half'] - 0.05, 'shocked'), (T['half'] + 1.0, 'sad'),
-    (T['secret'], 'thinking'),
-    (T['peg'], 'happy'), (T['world'], 'excited'),
+    (T['crore2'], 'sad'), (T['half'] - 0.05, 'shocked'), (T['half'] + 1.1, 'sad'),
+    (T['secret'], 'ooh'),
+    (T['peg'], 'happy'), (T['world'], 'happy'),
     (T['dubai'], 'happy'), (T['protect'], 'excited'),
-    (T['perks'], 'excited'),
-    (T['cta'], 'happy'), (T['thanks'], 'excited'),
+    (T['perks'], 'excited'), (T['b4'], 'ooh'),
+    (T['cta'], 'happy'), (T['personal'], 'excited'), (T['thanks'], 'happy'),
 ]
 faces = [{'t': round(t, 2), 'face': f} for t, f in faces]
 
@@ -163,6 +163,7 @@ amp = np.clip(amp / (np.percentile(amp, 95) + 1e-9), 0, 1)
 amp = np.convolve(amp, np.ones(3) / 3, mode='same')
 
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / f'work/{VO}.wav'), '-b:a', '256k', str(PUB / 'vo2.mp3')], check=True)
+shutil.copy(P / 'work/dp.png', PUB / 'dp.png')
 for f in (P / 'work').glob('head_*.png'):
     shutil.copy(f, PUB / f.name)
 shutil.copy(P / 'work/head.png', PUB / 'head.png')
@@ -170,10 +171,12 @@ shutil.copy(P / 'work/head.png', PUB / 'head.png')
 props = {
     'durationSeconds': dur,
     'voice': 'cartoon1/vo2.mp3',
-    'heads': {k: f'cartoon1/head_{k}.png' for k in ['happy', 'sad', 'shocked', 'thinking', 'excited'] if (P / f'work/head_{k}.png').exists()},
+    'heads': {k: f'cartoon1/head_{k}.png' for k in ['happy', 'sad', 'shocked', 'thinking', 'excited', 'ooh'] if (P / f'work/head_{k}.png').exists()},
     'faces': faces,
     'head': 'cartoon1/head.png',
     'handle': '@omarakthar.in',
+    'name': 'Omar Akthar',
+    'dp': 'cartoon1/dp.png',
     'title': 'Dubai Property Consultant',
     'T': T,
     'captions': captions,
