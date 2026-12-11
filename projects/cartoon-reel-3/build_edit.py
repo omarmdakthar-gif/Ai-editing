@@ -31,7 +31,7 @@ def at(n, occ=1):
 
 dur = round(words[-1][2] + 1.3, 2)
 T = {
-    'maaran': at('Doctor'), 'vasool': at('என்'), 'v1': at('golden', 1), 'v2': at('golden', 2), 'v3': at('golden', 3),
+    'maaran': at('Doctor'), 'vasool': at('EVEN'), 'v1': at('golden', 1), 'v2': at('golden', 2), 'v3': at('golden', 3),
     'aama': at('ஆமா'), 'kodi': at('அஞ்சு', 1), 'property1': at('property', 1), 'golden1': at('golden', 4),
     'but1': at('But', 1), 'seven': at('seven'), 'rupee': at('one', 1),
     'c1': at('Number', 1), 'c1q': at('UAE-ஓட'), 'c2': at('Number', 2), 'c2q': at('university'), 'c2r': at('UAE-ல', 1),
@@ -45,7 +45,7 @@ T = {
 CAP = [
     (0.0, 'Scientist Vaseegaran has a Dubai Golden Visa.', ['Golden', 'Visa.']),
     (T['maaran'], 'Doctor Maaran has one too.', ['Maaran']),
-    (T['vasool'], 'And my Vasool Raja has a Golden Visa as well!', ['Vasool', 'Raja']),
+    (T['vasool'], 'EVEN Vasool Raja has a Golden Visa!', ['EVEN', 'Vasool', 'Raja']),
     (T['aama'], 'Yes… everyone thinks', []),
     (T['kodi'], 'you only get a Golden Visa by buying a ₹5 crore property.', ['₹5', 'crore']),
     (T['but1'], 'But if you fall into these 7 categories,', ['7', 'categories,']),
