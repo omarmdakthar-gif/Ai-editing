@@ -10,11 +10,11 @@ import numpy as np
 import soundfile as sf
 
 src, align_in, out_wav, align_out = sys.argv[1:5]
-MAX_GAP = 0.10        # longest pause kept between words (s)
-MAX_GAP_SENT = 0.16   # after a full stop
-GLOBAL = 1.07         # overall tempo
+MAX_GAP = 0.08        # longest pause kept between words (s)
+MAX_GAP_SENT = 0.13
+GLOBAL = 1.2
 SLOW_WORDS = {'UAE-ஓட': 1.3, 'UAE-ல': 1.3, 'UAE': 1.3, 'UAE,': 1.3}
-PAUSE_AFTER = {'ஆமா...': 0.3, 'வெச்சிருக்காரு.': 0.22}
+PAUSE_AFTER = {'என்...': 0.3, 'வெச்சிருக்காரு!': 0.18}
 
 tmp = Path(tempfile.mkdtemp())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-ac', '1', '-ar', '48000', str(tmp / 'in.wav')], check=True)
