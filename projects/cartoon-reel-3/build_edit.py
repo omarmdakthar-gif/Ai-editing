@@ -31,8 +31,8 @@ def at(n, occ=1):
 
 dur = round(words[-1][2] + 1.3, 2)
 T = {
-    'maaran': at('Doctor'), 'vasool': at('EVEN'), 'v1': at('golden', 1), 'v2': at('golden', 2), 'v3': at('golden', 3),
-    'aama': at('ஆமா'), 'kodi': at('அஞ்சு', 1), 'property1': at('property', 1), 'golden1': at('golden', 4),
+    'maaran': at('Doctor'), 'vasool': at('Vasool'), 'allof': at('இவங்க'), 'v1': at('golden', 1), 'v2': round(at('golden', 1) + 0.15, 2), 'v3': round(at('golden', 1) + 0.3, 2),
+    'aama': at('ஆமா'), 'kodi': at('அஞ்சு', 1), 'property1': at('property', 1), 'golden1': at('golden', 2),
     'but1': at('But', 1), 'seven': at('seven'), 'rupee': at('one', 1),
     'c1': at('Number', 1), 'c1q': at('UAE-ஓட'), 'c2': at('Number', 2), 'c2q': at('university'), 'c2r': at('UAE-ல', 1),
     'c3': at('Number', 3), 'c3q': at('work'), 'many': at('இந்த', 2), 'gamers': at('gamers'), 'film': at('film'),
@@ -43,14 +43,13 @@ T = {
 }
 
 CAP = [
-    (0.0, 'Scientist Vaseegaran has a Dubai Golden Visa.', ['Golden', 'Visa.']),
-    (T['maaran'], 'Doctor Maaran has one too.', ['Maaran']),
-    (T['vasool'], 'EVEN Vasool Raja has a Golden Visa!', ['EVEN', 'Vasool', 'Raja']),
+    (0.0, 'Scientist Vaseegaran, Doctor Maaran and Vasool Raja —', ['Vaseegaran,', 'Maaran', 'Vasool', 'Raja']),
+    (T['allof'], 'all of them have a UAE Golden Visa.', ['UAE', 'Golden', 'Visa.']),
     (T['aama'], 'Yes… everyone thinks', []),
     (T['kodi'], 'you only get a Golden Visa by buying a ₹5 crore property.', ['₹5', 'crore']),
     (T['but1'], 'But if you fall into these 7 categories,', ['7', 'categories,']),
     (T['rupee'], 'without investing a single rupee,', ['single', 'rupee,']),
-    (at('golden', 5), 'you get a Golden Visa.', ['Golden', 'Visa.']),
+    (at('golden', 3), 'you get a Golden Visa.', ['Golden', 'Visa.']),
     (T['c1'], 'Number one:', ['one:']),
     (at('நீங்க', 2), 'If you’re a skilled doctor,', ['doctor,']),
     (at('surgeon'), 'surgeon or medical specialist', ['surgeon']),
@@ -60,7 +59,7 @@ CAP = [
     (at('நீங்க', 3), 'If you’re an outstanding student', ['outstanding']),
     (T['c2q'], 'and a university topper,', ['university', 'topper,']),
     (T['c2r'], 'to continue your career in the UAE', ['career']),
-    (at('golden', 7), 'you get a Golden Visa.', ['Golden', 'Visa.']),
+    (at('golden', 5), 'you get a Golden Visa.', ['Golden', 'Visa.']),
     (T['c3'], 'Number three:', ['three:']),
     (at('If'), 'If you’re a scientist or researcher', ['scientist', 'researcher']),
     (at('உங்க', 2), 'and the UAE government', []),
@@ -69,7 +68,7 @@ CAP = [
     (T['many'], 'Likewise, gamers, filmmakers,', ['gamers,', 'filmmakers,']),
     (T['creators'], 'content creators, athletes —', ['creators,', 'athletes']),
     (at('எல்லாரும்', 2), 'anyone extraordinary in their field', ['extraordinary']),
-    (at('golden', 9), 'can apply for a Golden Visa.', ['Golden', 'Visa.']),
+    (at('golden', 7), 'can apply for a Golden Visa.', ['Golden', 'Visa.']),
     (T['routes'], 'So buying property is just one way', ['one', 'way']),
     (at('But', 2), 'The UAE values your', []),
     (T['talent'], 'talent, skill and innovation,', ['talent,', 'skill', 'innovation,']),
@@ -105,8 +104,7 @@ faces = [{'t': round(t, 2), 'face': f} for t, f in faces]
 
 sfx = [
     ('whoosh', 0.05, 0.5), ('pop', 0.15, 0.5), ('tada', T['v1'], 0.45),
-    ('whoosh', T['maaran'] - 0.15, 0.5), ('tada', T['v2'], 0.45),
-    ('whoosh', T['vasool'] - 0.15, 0.5), ('tada', T['v3'], 0.45),
+    ('whoosh', T['maaran'] - 0.15, 0.5), ('whoosh', T['vasool'] - 0.15, 0.5),
     ('whoosh', T['aama'] - 0.15, 0.5), ('pop', T['kodi'], 0.5), ('pop', T['property1'], 0.5), ('shimmer', T['golden1'], 0.4),
     ('whoosh', T['but1'] - 0.1, 0.5), ('impact', T['seven'], 0.55), ('impact', T['rupee'], 0.5), ('ching', T['rupee'] + 0.1, 0.45),
     ('whoosh', T['c1'] - 0.15, 0.5), ('pop', T['c1'] + 0.6, 0.5), ('tick', T['c1q'], 0.5),
