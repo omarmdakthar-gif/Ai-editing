@@ -37,7 +37,7 @@ T = {
     'c1': at('Number', 1), 'c1q': at('UAE-ஓட'), 'c2': at('Number', 2), 'c2q': at('university'), 'c2r': at('UAE-ல', 1),
     'c3': at('Number', 3), 'c3q': at('work'), 'many': at('இந்த', 2), 'gamers': at('gamers'), 'film': at('film'),
     'creators': at('content'), 'athletes': at('athletes'), 'extra': at('extraordinary'),
-    'routes': at('So'), 'talent': at('talent'), 'skill': at('skill,'), 'innovation': at('innovation'), 'toppro': at('உலகத்தோட'),
+    'routes': at('So'), 'castBack': round(at('But', 2) - 0.1, 2), 'talent': at('talent'), 'skill': at('skill,'), 'innovation': at('innovation'), 'toppro': at('உலகத்தோட'),
     'but3': at('But', 3), 'kodi2': at('அஞ்சு', 2), 'downpay': at('downpayment'), 'golden9': at('immediately'),
     'share': at('உங்க', 4), 'shareW': at('share'), 'cta': at('நீங்க', 6), 'number': at('number'), 'free': at('free'),
 }
@@ -94,7 +94,7 @@ poses = [
     (0.0, 'idle'), (T['aama'], 'shrug'), (T['kodi'], 'point'), (T['but1'], 'fingerUp'), (T['rupee'], 'thumbsUp'),
     (T['c1'], 'fingerUp'), (T['c1'] + 0.6, 'showWallet'), (T['c2'], 'fingerUp'), (T['c2'] + 0.6, 'showWallet'),
     (T['c3'], 'fingerUp'), (T['c3'] + 0.6, 'showWallet'),
-    (T['routes'], 'armsOpen'), (T['talent'], 'point'), (T['toppro'], 'armsOpen'),
+    (T['routes'], 'armsOpen'),
     (T['but3'], 'fingerUp'), (T['kodi2'], 'point'), (T['golden9'], 'thumbsUp'),
     (T['share'], 'point'), (T['shareW'], 'pointDown'), (T['cta'], 'armsOpen'), (T['number'], 'point'), (T['free'], 'thumbsUp'),
 ]
@@ -113,7 +113,7 @@ sfx = [
     ('whoosh', T['c2'] - 0.15, 0.5), ('pop', T['c2'] + 0.6, 0.5), ('tick', T['c2q'], 0.5),
     ('whoosh', T['c3'] - 0.15, 0.5), ('pop', T['c3'] + 0.6, 0.5), ('tick', T['c3q'], 0.5),
     ('whoosh', T['many'] - 0.15, 0.5), ('pop', T['gamers'], 0.5), ('pop', T['film'], 0.5), ('pop', T['creators'], 0.5), ('pop', T['athletes'], 0.5), ('shimmer', T['extra'], 0.4),
-    ('whoosh', T['routes'] - 0.15, 0.5), ('pop', T['talent'], 0.45), ('pop', T['skill'], 0.45), ('pop', T['innovation'], 0.45), ('whoosh_soft', T['toppro'], 0.45),
+    ('whoosh', T['routes'] - 0.15, 0.5), ('impact', T['routes'] + 1.6, 0.45), ('whoosh', T['castBack'], 0.5), ('pop', T['castBack'] + 0.2, 0.45), ('pop', T['talent'], 0.5), ('pop', T['skill'], 0.5), ('pop', T['innovation'], 0.5), ('tada', T['toppro'], 0.45),
     ('whoosh', T['but3'] - 0.15, 0.5), ('pop', T['kodi2'], 0.5), ('tick', T['downpay'], 0.5), ('tada', T['golden9'], 0.45),
     ('whoosh', T['share'] - 0.15, 0.5), ('whoosh_soft', T['shareW'] - 0.5, 0.45),
     ('riser', T['cta'] - 1.0, 0.3), ('impact', T['cta'], 0.5), ('pop', T['number'], 0.5), ('shimmer', T['free'], 0.45),

@@ -100,6 +100,7 @@
   "athletes": 45.73,
   "extra": 48.27,
   "routes": 51.19,
+  "castBack": 54.41,
   "talent": 55.52,
   "skill": 56.2,
   "innovation": 56.75,
@@ -507,14 +508,6 @@
    "pose": "armsOpen"
   },
   {
-   "t": 55.52,
-   "pose": "point"
-  },
-  {
-   "t": 58.12,
-   "pose": "armsOpen"
-  },
-  {
    "t": 61.72,
    "pose": "fingerUp"
   },
@@ -704,22 +697,37 @@
    "volume": 0.25
   },
   {
+   "file": "sfx/impact.wav",
+   "at": 52.79,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 54.41,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 54.61,
+   "volume": 0.225
+  },
+  {
    "file": "sfx/pop.wav",
    "at": 55.52,
-   "volume": 0.225
+   "volume": 0.25
   },
   {
    "file": "sfx/pop.wav",
    "at": 56.2,
-   "volume": 0.225
+   "volume": 0.25
   },
   {
    "file": "sfx/pop.wav",
    "at": 56.75,
-   "volume": 0.225
+   "volume": 0.25
   },
   {
-   "file": "sfx/whoosh_soft.wav",
+   "file": "sfx/tada.wav",
    "at": 58.12,
    "volume": 0.225
   },

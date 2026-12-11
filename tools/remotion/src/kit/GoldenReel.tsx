@@ -41,11 +41,14 @@ const Figure: React.FC<{img: string; aspect: number; role: string; t: number}> =
 				<path d="M 136 298 L 112 360 L 176 470 Z M 224 298 L 248 360 L 184 470 Z" fill={coat} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
 				<rect x={210} y={470} width={50} height={40} rx={6} fill="none" stroke={INK} strokeWidth={4} />
 				{role === 'doctor' ? <g>
-					<path d="M 140 300 Q 120 420 170 450 Q 200 470 205 430" fill="none" stroke="#3B3F48" strokeWidth={8} />
-					<circle cx={205} cy={426} r={14} fill="#C9CED6" stroke={INK} strokeWidth={5} />
-					<rect x={96} y={380} width={30} height={30} fill="#fff" stroke={INK} strokeWidth={3} /><path d="M 111 384 L 111 406 M 100 395 L 122 395" stroke={RED} strokeWidth={6} />
+					<path d="M 128 300 Q 150 330 210 300 Q 262 288 270 330 Q 278 380 250 420" fill="none" stroke="#2E86DE" strokeWidth={10} strokeLinecap="round" />
+					<path d="M 128 300 Q 110 360 140 400" fill="none" stroke="#2E86DE" strokeWidth={10} strokeLinecap="round" />
+					<circle cx={250} cy={428} r={16} fill="#C9CED6" stroke={INK} strokeWidth={5} />
+					<rect x={96} y={420} width={30} height={30} fill="#fff" stroke={INK} strokeWidth={3} /><path d="M 111 424 L 111 446 M 100 435 L 122 435" stroke={RED} strokeWidth={6} />
 				</g> : null}
 				{role === 'student' ? <g>
+					<path d="M 140 300 Q 120 400 160 440 Q 180 460 180 430 M 220 300 Q 240 400 200 440 Q 180 460 180 430" fill="none" stroke="#2E86DE" strokeWidth={10} strokeLinecap="round" />
+					<circle cx={180} cy={442} r={16} fill="#C9CED6" stroke={INK} strokeWidth={5} />
 					<rect x={92} y={386} width={44} height={20} rx={4} fill={GOLD} stroke={INK} strokeWidth={3} />
 					<text x={114} y={402} textAnchor="middle" fontFamily={SORA} fontWeight={800} fontSize={13} fill={INK}>MBBS</text>
 				</g> : null}
@@ -60,10 +63,6 @@ const Figure: React.FC<{img: string; aspect: number; role: string; t: number}> =
 					<path d="M -14 -60 L 14 -60 L 14 -20 L 44 40 Q 48 56 30 56 L -30 56 Q -48 56 -44 40 L -14 -20 Z" fill="#DFF6FF" stroke={INK} strokeWidth={5} />
 					<path d="M -36 22 L 36 22 L 44 40 Q 48 56 30 56 L -30 56 Q -48 56 -44 40 Z" fill="#5BE37A" />
 					{[0, 1, 2].map((i) => <circle key={i} cx={-10 + i * 12} cy={10 - (((t * 40 + i * 20) % 60))} r={5} fill="#5BE37A" />)}
-				</g> : null}
-				{role === 'student' ? <g transform="translate(300 470) rotate(-10)">
-					<rect x={-40} y={-30} width={80} height={60} rx={4} fill="#C8323C" stroke={INK} strokeWidth={5} />
-					<rect x={-40} y={-44} width={80} height={16} rx={3} fill="#F6E7CF" stroke={INK} strokeWidth={4} />
 				</g> : null}
 				<circle cx={300} cy={484} r={26} fill={SKIN} stroke={INK} strokeWidth={6} />
 				{/* head */}
@@ -122,6 +121,58 @@ const Tracker: React.FC<{times: number[]; t: number}> = ({times, t}) => {
 	);
 };
 
+
+const Burst: React.FC<{t0: number; x: number; y: number; n?: number; dur?: number}> = ({t0, x, y, n = 40, dur = 1.6}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const d = frame / fps - t0;
+	if (d < 0 || d > dur) return null;
+	const cols = ['#FFD23F', '#F2C14E', '#E63946', '#1F9D74', '#5DB7EC', '#fff'];
+	return (
+		<svg width={1080} height={1920} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+			{Array.from({length: n}).map((_, i) => {
+				const a = (i / n) * Math.PI * 2 + i;
+				const v = 500 + ((i * 53) % 400);
+				const px = x + Math.cos(a) * v * d, py = y + Math.sin(a) * v * d + 900 * d * d;
+				return <rect key={i} x={px} y={py} width={14} height={24} fill={cols[i % cols.length]} transform={`rotate(${d * 600 + i * 30} ${px + 7} ${py + 12})`} opacity={1 - Math.max(0, d - dur + 0.5) / 0.5} />;
+			})}
+		</svg>
+	);
+};
+
+const EmojiPop: React.FC<{t0: number; emoji: string; x: number; y: number}> = ({t0, emoji, x, y}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const d = frame / fps - t0;
+	if (d < 0 || d > 1.4) return null;
+	const k = Math.min(1, d / 0.18);
+	return <div style={{position: 'absolute', left: x - 50, top: y - 50 - d * 120, fontSize: 100 * (0.4 + 0.6 * k) * (d < 0.18 ? 1.2 - 0.2 * k : 1), opacity: 1 - Math.max(0, d - 0.9) / 0.5, transform: `rotate(${Math.sin(d * 10) * 12}deg)`, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,0.35))'}}>{emoji}</div>;
+};
+
+const Rays: React.FC<{t0: number; x: number; y: number}> = ({t0, x, y}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const d = frame / fps - t0;
+	if (d < 0 || d > 0.7) return null;
+	const r0 = 120 + d * 500, r1 = r0 + 90 * (1 - d / 0.7);
+	return (
+		<svg width={1080} height={1920} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+			{Array.from({length: 12}).map((_, i) => {
+				const a = (i / 12) * Math.PI * 2;
+				return <line key={i} x1={x + Math.cos(a) * r0} y1={y + Math.sin(a) * r0} x2={x + Math.cos(a) * r1} y2={y + Math.sin(a) * r1} stroke="#FFD23F" strokeWidth={12} strokeLinecap="round" opacity={1 - d / 0.7} />;
+			})}
+		</svg>
+	);
+};
+
+const Sweep: React.FC<{t0: number}> = ({t0}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const d = frame / fps - t0;
+	if (d < 0 || d > 0.5) return null;
+	return <div style={{position: 'absolute', top: -400, bottom: -400, width: 260, left: -300 + (d / 0.5) * 1700, background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,244,200,0.55), rgba(255,255,255,0))', transform: 'rotate(18deg)', pointerEvents: 'none'}} />;
+};
+
 export const GoldenReel: React.FC<GoldenReelProps> = (p) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -139,7 +190,9 @@ export const GoldenReel: React.FC<GoldenReelProps> = (p) => {
 	const CX = 520, CW = 500;
 
 	// cartoon Omar enters after the hook
-	const standVis = interpolate(t, [T.aama - 0.15, T.aama + 0.25], [0, 1], clamp);
+	const backIn = T.castBack, backOut = T.but3;
+	const backVis = interpolate(t, [backIn - 0.1, backIn + 0.2, backOut - 0.25, backOut], [0, 1, 1, 0], clamp);
+	const standVis = Math.min(interpolate(t, [T.aama - 0.15, T.aama + 0.25], [0, 1], clamp), 1 - backVis);
 	const standPop = sp(T.aama - 0.15, {damping: 10, stiffness: 180});
 
 	// prop in hand during the categories
@@ -150,9 +203,13 @@ export const GoldenReel: React.FC<GoldenReelProps> = (p) => {
 	const rightItem = prop ? (hx: number, hy: number) => <g transform={`translate(${hx} ${hy - 30}) scale(${propK})`}>{PROPS[prop](t)}</g> : undefined;
 
 	// hook cast
-	const castT = [0, T.maaran, T.vasool];
-	const visaT = [T.v1, T.v2, T.v3];
-	const castOut = interpolate(t, [T.aama - 0.2, T.aama + 0.3], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
+	const inBack = t >= backIn - 0.1 && t < backOut + 0.1;
+	const castT = inBack ? [backIn + 0.4, backIn + 0.2, backIn] : [0, T.maaran, T.vasool];
+	const visaT = inBack ? [1e9, 1e9, 1e9] : [T.v1, T.v2, T.v3];
+	const badgeT = [T.innovation, T.skill, T.talent];
+	const badge = ['💡 Innovation', '🛠️ Skill', '🌟 Talent'];
+	const castOut = inBack ? interpolate(t, [backOut - 0.3, backOut + 0.1], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : interpolate(t, [T.aama - 0.2, T.aama + 0.3], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
+	const showCast = inBack || castOut < 1;
 	const catTimes = [T.c1, T.c2, T.c3, T.gamers, T.film, T.creators, T.athletes];
 
 	return (
@@ -160,22 +217,27 @@ export const GoldenReel: React.FC<GoldenReelProps> = (p) => {
 			<AbsoluteFill style={{transform: `scale(${1 + (zoom - 1) * 0.5})`}}><GoldenBackdrop T={T} D={D} /></AbsoluteFill>
 			<AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`}}>
 				{/* ---- HOOK: the three "golden visa holders" ---- */}
-				{castOut < 1 ? (
+				{showCast && castOut < 1 ? (
 					<>
-						<div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', opacity: 1 - castOut}}>
+						<div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', opacity: inBack ? 0 : 1 - castOut}}>
 							<div style={{display: 'inline-block', background: GOLDGRAD, border: `6px solid ${INK}`, borderRadius: 24, padding: '12px 34px', fontFamily: SORA, fontWeight: 800, fontSize: 58, color: INK, boxShadow: `8px 8px 0 ${INK}`, transform: `scale(${sp(0.1, {damping: 10, stiffness: 200})}) rotate(-2deg)`}}>🎬 GOLDEN VISA CLUB</div>
 						</div>
 						{p.cast.map((c, i) => {
 							const k = sp(castT[i], {damping: 11, stiffness: 170});
 							if (t < castT[i] - 0.05) return null;
 							const x = [10, 360, 710][i];
-							const active = i === (t >= T.vasool ? 2 : t >= T.maaran ? 1 : 0);
+							const active = inBack ? t >= badgeT[i] : i === (t >= T.vasool ? 2 : t >= T.maaran ? 1 : 0);
 							return (
-								<div key={i} style={{position: 'absolute', left: x, top: 470, width: 360, opacity: (1 - castOut), transform: `translateY(${(1 - k) * 600 - castOut * 900}px) scale(${active ? 1.04 : 0.94})`, transformOrigin: 'bottom center', filter: active || t >= T.aama - 1 ? 'none' : 'brightness(0.75)'}}>
+								<div key={i} style={{position: 'absolute', left: x, top: 470, width: 360, opacity: (1 - castOut), transform: `translateY(${(1 - k) * 600 - castOut * 900}px) scale(${active ? 1.04 : 0.94})`, transformOrigin: 'bottom center', filter: active || (!inBack && t >= T.aama - 1) ? 'none' : 'brightness(0.8)'}}>
 									<Figure img={c.img} aspect={c.aspect} role={c.role} t={t} />
 									<div style={{position: 'absolute', left: 0, right: 0, top: 640, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
 										<div style={{background: '#fff', borderRadius: 30, padding: '8px 18px', fontFamily: SORA, fontWeight: 800, fontSize: 30, color: INK, border: `4px solid ${INK}`, whiteSpace: 'nowrap'}}>{c.name}</div>
 									</div>
+									{inBack && t >= badgeT[i] ? (
+										<div style={{position: 'absolute', left: 0, right: 0, top: -30, display: 'flex', justifyContent: 'center', transform: `scale(${sp(badgeT[i], {damping: 8, stiffness: 260})})`}}>
+											<div style={{background: GOLDGRAD, border: `5px solid ${INK}`, borderRadius: 26, padding: '8px 20px', fontFamily: SORA, fontWeight: 800, fontSize: 36, color: INK, boxShadow: `5px 5px 0 ${INK}`, whiteSpace: 'nowrap'}}>{badge[i]}</div>
+										</div>
+									) : null}
 									{t >= visaT[i] ? (
 										<div style={{position: 'absolute', left: 80, top: 400, transform: `scale(${sp(visaT[i], {damping: 8, stiffness: 260})}) rotate(-8deg)`}}>
 											<VisaCard w={200} shineAt={visaT[i] + 0.2} />
@@ -185,6 +247,12 @@ export const GoldenReel: React.FC<GoldenReelProps> = (p) => {
 							);
 						})}
 					</>
+				) : null}
+
+				{inBack && t >= T.toppro - 0.1 ? (
+					<div style={{position: 'absolute', left: 0, right: 0, top: 200, display: 'flex', justifyContent: 'center', opacity: 1 - castOut}}>
+						<div style={{background: '#fff', border: `6px solid ${INK}`, borderRadius: 26, padding: '14px 30px', boxShadow: `8px 8px 0 ${INK}`, fontFamily: SORA, fontWeight: 800, fontSize: 48, color: INK, transform: `scale(${sp(T.toppro - 0.1, {damping: 9, stiffness: 220})}) rotate(-2deg)`, whiteSpace: 'nowrap'}}>🌍 World’s top talent → <span style={{color: GREEN}}>Dubai ✈️</span></div>
+					</div>
 				) : null}
 
 				{/* ---- cartoon Omar ---- */}
@@ -256,13 +324,11 @@ export const GoldenReel: React.FC<GoldenReelProps> = (p) => {
 				) : null}
 
 				{/* ---- ROUTES ---- */}
-				<Card t0={T.routes} t1={T.but3 - 0.05} x={CX} y={340} w={CW} tag="Ways to a Golden Visa" tagColor={NAVY}>
-					<Row t={T.routes + 0.3} icon="🏠" text="Property — just one way" />
-					<Row t={T.talent} icon="🌟" text="Talent" />
-					<Row t={T.skill} icon="🛠️" text="Skill" />
-					<Row t={T.innovation} icon="💡" text="Innovation" />
-					<div style={{height: 2, background: '#ddd', margin: '12px 0 4px'}} />
-					<Row t={T.toppro} icon="✈️" text="Top professionals → Dubai" color={GREEN} />
+				<Card t0={T.routes} t1={T.castBack - 0.05} x={CX} y={360} w={CW} tag="Ways to a Golden Visa" tagColor={NAVY}>
+					<Row t={T.routes + 0.2} icon="🏠" text="Buying property" />
+					<div style={{position: 'relative', height: 130}}>
+						<Stamp t={T.routes + 1.6} text="JUST ONE WAY" color={NAVY} style={{left: 30, top: 30, fontSize: 52}} />
+					</div>
 				</Card>
 
 				{/* ---- PROPERTY ROUTE ---- */}
@@ -310,6 +376,20 @@ export const GoldenReel: React.FC<GoldenReelProps> = (p) => {
 						<Big size={40} color={GREEN}>Free consultation</Big>
 					</div>
 				</Card>
+
+				{/* ---- extra effects ---- */}
+				<Burst t0={T.v1} x={190} y={760} n={30} />
+				<Burst t0={T.v2} x={540} y={760} n={30} />
+				<Burst t0={T.v3} x={890} y={760} n={30} />
+				<Burst t0={T.golden1} x={770} y={720} />
+				<Burst t0={T.rupee} x={770} y={600} />
+				<Burst t0={T.extra} x={770} y={600} />
+				<Burst t0={T.toppro} x={540} y={300} n={50} />
+				<Burst t0={T.golden9} x={770} y={760} n={50} />
+				<Burst t0={T.free} x={770} y={800} />
+				{[T.c1, T.c2, T.c3, T.many, T.but1, T.cta].map((x, i) => <Rays key={i} t0={x} x={250} y={620} />)}
+				{([[T.aama, '🤔'], [T.seven, '😲'], [T.rupee, '💸'], [T.c1, '🩺'], [T.c2, '🎓'], [T.c3, '🔬'], [T.many, '🔥'], [T.routes, '🏡'], [T.kodi2, '💰'], [T.golden9, '💯'], [T.shareW, '📲'], [T.number, '📞']] as [number, string][]).map(([x, e], i) => <EmojiPop key={i} t0={x} emoji={e} x={i % 2 ? 420 : 110} y={560} />)}
+				{[T.aama, T.c1, T.routes, T.castBack, T.but3, T.share, T.cta].map((x, i) => <Sweep key={i} t0={x - 0.1} />)}
 
 				<Captions caps={p.captions} />
 			</AbsoluteFill>
