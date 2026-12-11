@@ -44,7 +44,7 @@ T = {
 
 CAP = [
     (0.0, 'Scientist Vaseegaran, Doctor Maaran and Vasool Raja —', ['Vaseegaran,', 'Maaran', 'Vasool', 'Raja']),
-    (T['allof'], 'all of them have a UAE Golden Visa.', ['UAE', 'Golden', 'Visa.']),
+    (T['allof'], 'all of them have a Dubai Golden Visa.', ['Dubai', 'Golden', 'Visa.']),
     (T['aama'], 'Yes… everyone thinks', []),
     (T['kodi'], 'you only get a Golden Visa by buying a ₹5 crore property.', ['₹5', 'crore']),
     (T['but1'], 'But if you fall into these 7 categories,', ['7', 'categories,']),
