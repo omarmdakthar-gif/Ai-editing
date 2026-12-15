@@ -12,9 +12,9 @@ import soundfile as sf
 src, align_in, out_wav, align_out = sys.argv[1:5]
 MAX_GAP = 0.08        # longest pause kept between words (s)
 MAX_GAP_SENT = 0.13
-GLOBAL = 1.32
-SLOW_WORDS = {}
-PAUSE_AFTER = {}
+GLOBAL = 1.42
+SLOW_WORDS = {'So': 0.85, 'habibi!': 0.68, 'Come': 1.12, 'to': 1.12, 'Dubai!': 1.08}
+PAUSE_AFTER = {'habibi!': 0.22}
 
 tmp = Path(tempfile.mkdtemp())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-ac', '1', '-ar', '48000', str(tmp / 'in.wav')], check=True)

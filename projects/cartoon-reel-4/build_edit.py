@@ -11,7 +11,7 @@ R1 = ROOT / 'projects/cartoon-reel-1/work'
 PUB = ROOT / 'tools/remotion/public/cartoon4'
 PUB.mkdir(parents=True, exist_ok=True)
 FPS = 30
-VO = 'vo_tight2'
+VO = 'vo_tight3'
 al = json.load(open(P / f'work/{VO}_align.json'))
 text = ''.join(al['characters'])
 st, en = al['character_start_times_seconds'], al['character_end_times_seconds']
@@ -30,7 +30,7 @@ def at(n, occ=1):
 
 dur = round(words[-1][2] + 1.3, 2)
 T = {
-    'hamdan': at('இதுல'), 'crown': at('Crown'), 'sheikh': at('Sheikh'), 'heli': at('ஒரு', 1), 'follow': at('follow'),
+    'hamdan': at('இதுல'), 'crown': at('க்ரவுன்'), 'sheikh': at('Sheikh'), 'heli': at('ஒரு', 1), 'follow': at('follow'),
     'iconic': at('Human'), 'kids': at('நம்ம'), 'flying': at('flying'), 'today': at('இன்னைக்கு'),
     'test': at('இந்த', 1), 'dxb': at('Dubai', 4), 'car': at('Generally'), 'ten': at('just', 1),
     'soon': at('கூடிய'), 'traffic': at('Traffic'), 'change': at('complete-'), 'next': at('Dubai', 7), 'nextLevel': at('next'),
