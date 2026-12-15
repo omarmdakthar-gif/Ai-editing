@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
-import {INK, RED, GREEN, GOLD, NAVY, SORA, JAK, clamp, useSpringAt, Character, Card, Big, Small, Stamp, Captions, NameTag, CartoonReelProps} from './CartoonReel';
-import {Burst, EmojiPop, Rays, Sweep} from './GoldenReel';
+import {INK, RED, GREEN, GOLD, NAVY, SORA, JAK, clamp, useSpringAt, Character, Card, Big, Small, Stamp, Captions, CartoonReelProps} from './CartoonReel';
+import {Burst, EmojiPop, Sweep} from './GoldenReel';
 
 export type AirTaxiReelProps = CartoonReelProps & {bg: string; pops: [number, string][]};
 
@@ -19,7 +19,7 @@ const Row: React.FC<{t: number; icon: string; text: string; color?: string}> = (
 };
 
 const Note: React.FC<{show: boolean; children: React.ReactNode}> = ({show, children}) => (
-	<div style={{position: 'absolute', left: 40, right: 40, top: 1236, opacity: show ? 1 : 0}}>
+	<div style={{position: 'absolute', left: 480, right: 30, top: 1100, textAlign: 'right', opacity: show ? 1 : 0}}>
 		<div style={{display: 'inline-block', fontFamily: JAK, fontWeight: 800, fontSize: 21, color: '#4A4F5A', background: 'rgba(255,255,255,0.92)', borderRadius: 14, padding: '8px 14px'}}>{children}</div>
 	</div>
 );
@@ -106,51 +106,21 @@ export const AirTaxiReel: React.FC<AirTaxiReelProps> = (p) => {
 			</AbsoluteFill>
 			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,10,25,0) 55%, rgba(5,10,25,0.55) 72%, rgba(5,10,25,0.8) 100%)'}} />
 			<AbsoluteFill style={{transform: `scale(${zoom})`}}>
-				<div style={{position: 'absolute', left: 20, top: 430, transform: 'scale(0.78)', transformOrigin: '230px 900px'}}>
+				{/* small presenter until the route segment, so the air taxis stay visible */}
+				<div style={{position: 'absolute', left: -122, top: 600, transform: `scale(${interpolate(t, [T.dxb - 0.4, T.dxb + 0.2], [0.36, 0.42], clamp)})`, transformOrigin: '230px 1042px'}}>
 					<Character poses={p.poses} head={p.head} heads={p.heads} faces={p.faces} amp={p.amp} punches={p.punches} />
 				</div>
-
-				{/* S1 yesterday */}
-				<Card t0={0.2} t1={T.hamdan - 0.05} x={CX} y={380} w={CW} tag="Yesterday · Dubai" tagColor={NAVY}>
-					<div style={{fontSize: 90, lineHeight: 1.05}}>✈️☁️</div>
-					<Big size={56}>Air taxis in Dubai’s sky!</Big>
-				</Card>
-
-				{/* S2 Crown Prince */}
-				<Card t0={T.hamdan} t1={T.iconic - 0.05} x={CX} y={380} w={CW} tag="Dubai’s Crown Prince" tagColor={GOLD}>
-					<div style={{display: 'flex', alignItems: 'center', gap: 14}}>
-						<div style={{fontSize: 70}}>👑</div>
-						<Big size={40}>Sheikh Hamdan bin Mohammed</Big>
-					</div>
-					<div style={{height: 2, background: '#ddd', margin: '14px 0 4px'}} />
-					<Row t={T.heli} icon="🚁" text="Flying a helicopter himself" />
-					<Row t={T.follow} icon="✈️" text="Following the air taxis" color={GREEN} />
-				</Card>
-
-				{/* S3 iconic */}
-				{t >= T.iconic && t < T.kids - 0.05 ? (
-					<div style={{position: 'absolute', left: CX - 10, top: 480, width: CW + 20, height: 300}}>
-						<Stamp t={T.iconic + 0.3} text="ICONIC MOMENT 📸" color={GOLD} style={{left: 0, top: 40, fontSize: 52}} />
-					</div>
-				) : null}
-
-				{/* S4 flying cars on TV */}
-				<Card t0={T.kids} t1={T.test - 0.05} x={CX} y={380} w={CW} tag="When we were kids…" tagColor={RED}>
-					<div style={{height: 60}} />
-					<RetroTV t={t} nowAt={T.today} />
-					<div style={{height: 40}} />
-				</Card>
 
 				{/* S5 route + time race */}
 				<Card t0={T.test} t1={T.soon - 0.05} x={CX - 10} y={360} w={CW + 20} tag="First test run" tagColor={NAVY}>
 					<RouteMap t={t} t0={T.dxb} />
 					<Bar t={T.car} frac={1} color="#F28B82" icon="🚗" label="Car: 35–45 min" dur={1.6} />
-					<Bar t={T.ten} frac={0.25} color="#7CC59A" icon="🚁" label="" dur={0.5} />
+					<Bar t={T.ten} frac={0.22} color="#7CC59A" icon="🚁" label="" dur={0.5} />
 					<div style={{position: 'relative', height: 30}}>
-						{t >= T.ten ? <Stamp t={T.ten} text="JUST 10 MIN ⚡" color={GREEN} style={{left: 90, top: -64, fontSize: 44}} /> : null}
+						{t >= T.ten ? <Stamp t={T.ten} text="JUST 8–10 MIN ⚡" color={GREEN} style={{left: 90, top: -64, fontSize: 44}} /> : null}
 					</div>
 				</Card>
-				<Note show={t >= T.test && t < T.soon - 0.05}>Test flight by Joby Aviation · DXB ↔ Dubai Marina · ~32 km</Note>
+				<Note show={t >= T.test && t < T.soon - 0.05}>Joby Aviation test flight · ~32 km</Note>
 
 				{/* S6 coming soon */}
 				<Card t0={T.soon} t1={T.next - 0.05} x={CX} y={380} w={CW} tag="Coming soon" tagColor={GREEN}>
@@ -163,7 +133,7 @@ export const AirTaxiReel: React.FC<AirTaxiReelProps> = (p) => {
 				<Note show={t >= T.soon && t < T.next - 0.05}>*Expected launch, subject to approvals.</Note>
 
 				{/* S7 next level */}
-				{t >= T.next ? (
+				{t >= T.next && t < T.begin - 0.05 ? (
 					<div style={{position: 'absolute', left: CX - 30, top: 430, width: CW + 60, display: 'flex', justifyContent: 'center', transform: `scale(${sp(T.nextLevel - 0.2, {damping: 8, stiffness: 200})}) rotate(-4deg)`}}>
 						<div style={{background: 'linear-gradient(135deg,#FFF1B8,#F2C14E 45%,#C8902B)', border: `7px solid ${INK}`, borderRadius: 30, padding: '20px 34px', boxShadow: `10px 10px 0 ${INK}`, textAlign: 'center'}}>
 							<div style={{fontFamily: JAK, fontWeight: 800, fontSize: 30, letterSpacing: '0.14em', color: '#5A3D0A'}}>DUBAI IS ON THE</div>
@@ -172,19 +142,40 @@ export const AirTaxiReel: React.FC<AirTaxiReelProps> = (p) => {
 					</div>
 				) : null}
 
-				{/* effects */}
-				<Burst t0={T.iconic + 0.3} x={770} y={560} />
-				<Burst t0={T.today} x={770} y={760} />
+				{/* S8 just the beginning */}
+				<Card t0={T.begin} t1={T.habibi - 0.05} x={CX} y={380} w={CW} tag="Just the beginning" tagColor={NAVY}>
+					<Row t={T.loop} icon="🚇" text="Dubai Loop" />
+					<Row t={T.creek} icon="🗼" text="Creek Tower" />
+					<Row t={T.square} icon="🛍️" text="Dubai Square mall" />
+					<Row t={T.futur} icon="🔮" text="& more futuristic projects" color={GREEN} />
+				</Card>
+				<Note show={t >= T.begin && t < T.habibi - 0.05}>*Planned projects · timelines not yet confirmed.</Note>
+
+				{/* S9 habibi */}
+				{t >= T.habibi ? (
+					<div style={{position: 'absolute', left: CX - 30, top: 430, width: CW + 60, display: 'flex', justifyContent: 'center', transform: `scale(${sp(T.habibi, {damping: 8, stiffness: 200})}) rotate(3deg)`}}>
+						<div style={{background: '#fff', border: `7px solid ${INK}`, borderRadius: 30, padding: '20px 34px', boxShadow: `10px 10px 0 ${INK}`, textAlign: 'center'}}>
+							<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 64, letterSpacing: '-0.02em', color: INK, lineHeight: 1.05}}>So habibi,</div>
+							<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 64, letterSpacing: '-0.02em', color: RED, lineHeight: 1.05}}>come to Dubai! ✈️</div>
+						</div>
+					</div>
+				) : null}
+
+				{/* effects: kept near the small presenter so the sky stays clear */}
+				<Burst t0={T.iconic + 0.3} x={120} y={1250} />
+				<Burst t0={T.today} x={120} y={1250} />
 				<Burst t0={T.ten} x={770} y={700} />
 				<Burst t0={T.nextLevel - 0.2} x={760} y={540} n={60} />
-				{[T.hamdan, T.kids, T.test, T.soon, T.next].map((x, i) => <Rays key={i} t0={x} x={250} y={620} />)}
-				{p.pops.map(([x, e], i) => <EmojiPop key={i} t0={x} emoji={e} x={i % 2 ? 420 : 110} y={560} />)}
-				{[T.hamdan, T.kids, T.test, T.soon, T.next].map((x, i) => <Sweep key={i} t0={x - 0.1} />)}
+				<Burst t0={T.habibi} x={760} y={540} n={60} />
+				{p.pops.map(([x, e], i) => <EmojiPop key={i} t0={x} emoji={e} x={i % 2 ? 210 : 50} y={1130} />)}
+				{[T.test, T.soon, T.begin].map((x, i) => <Sweep key={i} t0={x - 0.1} />)}
 
-				<Captions caps={p.captions} />
+				{/* captions shifted right of the presenter */}
+				<div style={{position: 'absolute', left: 190, top: 0, width: 890, height: 1920}}>
+					<Captions caps={p.captions} />
+				</div>
 			</AbsoluteFill>
 
-			<NameTag dp={p.dp ?? p.head} name={p.name ?? p.handle} title={p.title} handle={p.handle} />
 
 			<Audio src={staticFile(p.voice)} />
 			{p.sounds.map((s, i) => (
