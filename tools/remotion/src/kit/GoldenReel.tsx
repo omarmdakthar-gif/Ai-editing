@@ -122,7 +122,7 @@ const Tracker: React.FC<{times: number[]; t: number}> = ({times, t}) => {
 };
 
 
-const Burst: React.FC<{t0: number; x: number; y: number; n?: number; dur?: number}> = ({t0, x, y, n = 40, dur = 1.6}) => {
+export const Burst: React.FC<{t0: number; x: number; y: number; n?: number; dur?: number}> = ({t0, x, y, n = 40, dur = 1.6}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const d = frame / fps - t0;
@@ -140,7 +140,7 @@ const Burst: React.FC<{t0: number; x: number; y: number; n?: number; dur?: numbe
 	);
 };
 
-const EmojiPop: React.FC<{t0: number; emoji: string; x: number; y: number}> = ({t0, emoji, x, y}) => {
+export const EmojiPop: React.FC<{t0: number; emoji: string; x: number; y: number}> = ({t0, emoji, x, y}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const d = frame / fps - t0;
@@ -149,7 +149,7 @@ const EmojiPop: React.FC<{t0: number; emoji: string; x: number; y: number}> = ({
 	return <div style={{position: 'absolute', left: x - 50, top: y - 50 - d * 120, fontSize: 100 * (0.4 + 0.6 * k) * (d < 0.18 ? 1.2 - 0.2 * k : 1), opacity: 1 - Math.max(0, d - 0.9) / 0.5, transform: `rotate(${Math.sin(d * 10) * 12}deg)`, filter: 'drop-shadow(0 6px 6px rgba(0,0,0,0.35))'}}>{emoji}</div>;
 };
 
-const Rays: React.FC<{t0: number; x: number; y: number}> = ({t0, x, y}) => {
+export const Rays: React.FC<{t0: number; x: number; y: number}> = ({t0, x, y}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const d = frame / fps - t0;
@@ -165,7 +165,7 @@ const Rays: React.FC<{t0: number; x: number; y: number}> = ({t0, x, y}) => {
 	);
 };
 
-const Sweep: React.FC<{t0: number}> = ({t0}) => {
+export const Sweep: React.FC<{t0: number}> = ({t0}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const d = frame / fps - t0;
