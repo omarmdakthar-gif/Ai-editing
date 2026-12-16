@@ -32,11 +32,34 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
 .sw{font-family:'JetBrains Mono';font-weight:800;font-size:10px;letter-spacing:.14em;color:#9a917f;writing-mode:vertical-rl;transform:rotate(180deg)}
 /* title polish: warm glow + subtle gold base on the original WHO AM I? */
 .tglow{position:absolute;left:0;right:0;top:1085px;height:270px;background:radial-gradient(620px 150px at 50% 60%,rgba(246,210,122,.22),transparent 70%);mix-blend-mode:screen}
+
+.pin{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:30px;background:rgba(255,255,255,.95);font-weight:900;font-size:21px;color:#0B1530;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.pin .dot{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center}
+.pin .dot:after{content:'';width:9px;height:9px;border-radius:50%;background:#fff}
+.stamp{position:absolute;width:190px;height:190px;border-radius:50%;border:5px solid #C8202B;display:flex;align-items:center;justify-content:center;transform:rotate(14deg);background:rgba(255,248,235,.82);box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.stamp:before{content:'';position:absolute;inset:9px;border-radius:50%;border:2px dashed #C8202B}
+.stamp .in{text-align:center;color:#C8202B;font-family:'JetBrains Mono';font-weight:800;line-height:1.1}
+.spark{position:absolute;color:#FFE08A;filter:drop-shadow(0 0 8px rgba(255,210,120,.9))}
 </style></head><body>
 <div class="s">
-  <img class="bg" src="src/cover_graded.png">
-  <div class="leakL"></div><div class="leakR"></div>
-  <div class="tglow"></div>
+  <img class="bg" src="src/chatgpt_cover.png">
+  <!-- flight path over his head: Chennai (right) -> Dubai (left) -->
+  <svg width="1080" height="1350" style="position:absolute;inset:0;pointer-events:none">
+    <defs><filter id="gw"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path d="M 790 250 C 700 110, 300 100, 190 285" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" filter="url(#gw)"/>
+    <circle cx="790" cy="250" r="9" fill="#FF9933" stroke="#fff" stroke-width="3"/>
+    <circle cx="190" cy="285" r="9" fill="#00A651" stroke="#fff" stroke-width="3"/>
+    <g transform="translate(470 142) rotate(-175)" filter="url(#gw)"><path d="M0 0 L-30 -6 L-34 0 L-30 6 Z M-14 -2 L-24 -22 L-17 -22 L-2 -2 Z M-14 2 L-24 22 L-17 22 L-2 2 Z M-30 -2 L-37 -11 L-33 -11 L-26 -2 Z M-30 2 L-37 11 L-33 11 L-26 2 Z" fill="#fff" transform="scale(1.7)"/></g>
+  </svg>
+  <div class="spark" style="left:350px;top:250px;font-size:34px">✦</div>
+  <div class="spark" style="left:700px;top:232px;font-size:24px">✦</div>
+  <div class="spark" style="left:735px;top:300px;font-size:16px">✦</div>
+  <div class="spark" style="left:318px;top:320px;font-size:18px">✦</div>
+  <!-- location pins at the shoulders -->
+  <div class="pin" style="left:110px;top:730px;transform:rotate(-4deg)"><span class="dot" style="background:#00A651"></span>Dubai, UAE</div>
+  <div class="pin" style="left:772px;top:690px;transform:rotate(4deg)"><span class="dot" style="background:#FF9933"></span>Chennai, India</div>
+  <!-- passport stamp by the right shoulder -->
+  <div class="stamp" style="left:858px;top:800px"><div class="in"><div style="font-size:15px;letter-spacing:.14em">✈ ARRIVED</div><div style="font-family:Anton;font-size:44px;letter-spacing:.04em">DUBAI</div><div style="font-size:13px;letter-spacing:.12em">UAE · DXB</div></div></div>
   <div class="tk">
     <div class="tm">
       <div class="bar"><span>BOARDING PASS</span><span>✦</span></div>
@@ -54,6 +77,5 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
       <div class="bc"><i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i></div>
     </div>
   </div>
-  <div class="grain"></div>
 </div>
 </body></html>
