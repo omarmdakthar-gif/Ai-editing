@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@700;800&family=Noto+Sans+Tamil:wght@800&family=Noto+Sans+Arabic:wght@800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#05070d}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;
+  background:
+   radial-gradient(900px 700px at 8% 52%, rgba(255,122,40,.55), rgba(255,122,40,0) 60%),
+   radial-gradient(900px 700px at 94% 50%, rgba(40,140,255,.55), rgba(40,140,255,0) 60%),
+   linear-gradient(90deg,#1c0b05 0%,#0b0a12 50%,#03102a 100%);}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.title{position:absolute;left:0;right:0;top:118px;text-align:center;font-family:Anton;font-size:250px;line-height:1;letter-spacing:2px;
+  background:linear-gradient(180deg,#fff 0%,#fff 55%,#F6D27A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.greet{position:absolute;top:54px;left:0;right:0;display:flex;justify-content:center;gap:18px;align-items:center;font-weight:800;font-size:30px;color:#fff}
+.greet .pill{padding:10px 22px;border-radius:40px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.greet .ta{font-family:'Noto Sans Tamil'}
+.greet .ar{font-family:'Noto Sans Arabic'}
+.me{position:absolute;left:50%;top:292px;width:1000px;transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.rim{position:absolute;left:50%;top:292px;width:1000px;transform:translateX(-50%);filter:blur(28px) brightness(0) invert(1);opacity:.16}
+.fade{position:absolute;left:0;right:0;top:860px;height:490px;background:linear-gradient(180deg,rgba(5,7,13,0),#05070d 52%)}
+.pass{position:absolute;left:54px;right:54px;top:985px;height:300px;display:flex;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.main{flex:1;background:#FFFDF7;border-radius:28px 0 0 28px;position:relative;overflow:hidden}
+.stub{width:230px;background:#FFFDF7;border-radius:0 28px 28px 0;border-left:4px dashed #cfc6b2;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.stub:before,.stub:after{content:'';position:absolute;left:-22px;width:40px;height:40px;border-radius:50%;background:#05070d}
+.stub:before{top:-20px}.stub:after{bottom:-20px}
+.bar{height:62px;background:linear-gradient(90deg,#C8902B,#F2C14E 50%,#C8902B);display:flex;align-items:center;justify-content:space-between;padding:0 30px;
+  font-family:'JetBrains Mono';font-weight:800;font-size:24px;letter-spacing:.18em;color:#2a1c05}
+.route{display:flex;align-items:center;justify-content:space-between;padding:22px 34px 0}
+.city .code{font-family:Anton;font-size:96px;line-height:.95;color:#0B1530}
+.city .nm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.12em;color:#6b6457;margin-top:6px}
+.city.r{text-align:right}.city.r .nm{justify-content:flex-end}
+.plane{flex:1;margin:0 22px;position:relative;height:40px}
+.plane .line{position:absolute;left:0;right:0;top:19px;border-top:4px dotted #C8902B}
+.plane svg{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#FFFDF7;padding:0 10px}
+.fields{display:flex;gap:40px;padding:16px 34px 0}
+.f .k{font-family:'JetBrains Mono';font-weight:700;font-size:16px;letter-spacing:.16em;color:#9a917f}
+.f .v{font-weight:900;font-size:28px;color:#0B1530;margin-top:2px;letter-spacing:.02em}
+.gate{font-family:'JetBrains Mono';font-weight:800;font-size:18px;letter-spacing:.2em;color:#9a917f}
+.swipe{font-family:Anton;font-size:56px;color:#0B1530;line-height:1;display:flex;align-items:center;gap:8px}
+.bc{display:flex;gap:3px;height:58px;align-items:stretch}
+.bc i{display:block;background:#0B1530}
+.handle{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-weight:800;font-size:24px;letter-spacing:.08em;color:rgba(255,255,255,.65)}
+</style></head><body>
+<div class="s">
+  <!-- skylines + flight path behind everything -->
+  <svg width="1080" height="1350" style="position:absolute;inset:0">
+    <defs>
+      <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A4A" stop-opacity=".75"/><stop offset="1" stop-color="#FF9A4A" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB6FF" stop-opacity=".8"/><stop offset="1" stop-color="#6FB6FF" stop-opacity=".05"/></linearGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <!-- Chennai Central: long arcaded block + central clock tower + side turrets -->
+    <g fill="url(#gL)">
+      <rect x="0" y="760" width="400" height="260"/>
+      <rect x="150" y="620" width="74" height="150"/>
+      <polygon points="150,620 187,548 224,620"/>
+      <rect x="182" y="520" width="10" height="30"/>
+      <rect x="20" y="700" width="40" height="70"/><polygon points="20,700 40,668 60,700"/>
+      <rect x="320" y="700" width="40" height="70"/><polygon points="320,700 340,668 360,700"/>
+    </g>
+    <circle cx="187" cy="660" r="20" fill="none" stroke="#FFD2A6" stroke-width="5" opacity=".9" filter="url(#glow)"/>
+    <g fill="#1c0b05" opacity=".55">
+      <rect x="10" y="800" width="20" height="40" rx="10"/><rect x="50" y="800" width="20" height="40" rx="10"/><rect x="90" y="800" width="20" height="40" rx="10"/><rect x="250" y="800" width="20" height="40" rx="10"/><rect x="290" y="800" width="20" height="40" rx="10"/><rect x="330" y="800" width="20" height="40" rx="10"/><rect x="370" y="800" width="20" height="40" rx="10"/>
+    </g>
+    <!-- Dubai: Burj Khalifa + towers + Museum of the Future ring -->
+    <g fill="url(#gR)">
+      <polygon points="904,300 908,380 914,380 918,470 926,470 932,580 942,580 950,690 962,690 972,800 984,800 992,1020 816,1020 824,800 836,800 846,690 858,690 866,580 876,580 882,470 890,470 894,380 900,380"/>
+      <rect x="700" y="600" width="70" height="420"/><rect x="780" y="680" width="50" height="340"/>
+      <rect x="1000" y="560" width="80" height="460"/><polygon points="1000,560 1080,520 1080,560"/>
+    </g>
+    <ellipse cx="740" cy="520" rx="46" ry="62" fill="none" stroke="#9FD0FF" stroke-width="16" opacity=".55" transform="rotate(-8 740 520)"/>
+  </svg>
+
+  <div class="greet"><span class="pill ta">வணக்கம்</span><span style="opacity:.6">·</span><span class="pill">Hello</span><span style="opacity:.6">·</span><span class="pill ar">مرحبا</span></div>
+  <div class="title">WHO AM I?</div>
+  <img class="rim" src="src/omar_cut_trim.png">
+  <img class="me" src="src/omar_cut_trim.png">
+  <div class="fade"></div>
+
+  <div class="pass">
+    <div class="main">
+      <div class="bar"><span>BOARDING PASS</span><span>✦ MY STORY</span></div>
+      <div class="route">
+        <div class="city"><div class="code">MAA</div><div class="nm">
+          <svg width="34" height="22"><rect width="34" height="7.3" fill="#FF9933"/><rect y="7.3" width="34" height="7.3" fill="#fff"/><rect y="14.6" width="34" height="7.4" fill="#138808"/><circle cx="17" cy="11" r="3" fill="none" stroke="#000080" stroke-width="1.2"/><rect width="34" height="22" fill="none" stroke="#ddd"/></svg>CHENNAI</div></div>
+        <div class="plane"><div class="line"></div><svg width="60" height="40" viewBox="-40 -20 50 40"><path d="M0 0 L-30 -6 L-34 0 L-30 6 Z M-14 -2 L-24 -18 L-18 -18 L-2 -2 Z M-14 2 L-24 18 L-18 18 L-2 2 Z" fill="#C8902B"/></svg></div>
+        <div class="city r"><div class="code">DXB</div><div class="nm">DUBAI
+          <svg width="34" height="22"><rect width="34" height="7.3" fill="#00732F"/><rect y="7.3" width="34" height="7.3" fill="#fff"/><rect y="14.6" width="34" height="7.4" fill="#000"/><rect width="10" height="22" fill="#FF0000"/><rect width="34" height="22" fill="none" stroke="#ddd"/></svg></div></div>
+      </div>
+      <div class="fields">
+        <div class="f"><div class="k">PASSENGER</div><div class="v">OMAR AKTHAR</div></div>
+        <div class="f"><div class="k">SEAT</div><div class="v">1A</div></div>
+        <div class="f"><div class="k">CLASS</div><div class="v">DREAMER</div></div>
+      </div>
+    </div>
+    <div class="stub">
+      <div class="gate">GATE</div>
+      <div class="swipe">SWIPE<svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="#0B1530" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="bc">
+        <i style="width:4px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:7px"></i><i style="width:2px"></i><i style="width:4px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:2px"></i><i style="width:4px"></i><i style="width:3px"></i>
+      </div>
+    </div>
+  </div>
+  <div class="grain"></div>
+</div>
+</body></html>
