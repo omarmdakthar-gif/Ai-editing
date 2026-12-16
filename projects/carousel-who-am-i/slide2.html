@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+.bg{position:absolute;inset:0;width:1080px;height:1350px}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,14,.55) 0%,rgba(8,6,14,.25) 35%,rgba(8,6,14,.85) 75%,#08060e 100%)}
+.tag{position:absolute;left:64px;top:64px;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:30px;background:#FFFDF7;color:#0B1530;
+  font-family:'JetBrains Mono';font-weight:800;font-size:20px;letter-spacing:.16em;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.flag{display:inline-block;width:34px;height:22px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #ddd}
+.h{position:absolute;left:60px;top:140px;font-family:Anton;font-size:150px;line-height:.98;letter-spacing:1px;text-transform:uppercase;text-shadow:0 10px 30px rgba(0,0,0,.5)}
+.h .y{color:#FF9933}
+.age{position:absolute;right:56px;top:96px;width:250px;height:250px;border-radius:50%;background:linear-gradient(135deg,#FFF1B8,#F2C14E 45%,#C8902B);border:6px solid #fff;
+  box-shadow:0 18px 36px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);color:#2a1c05}
+.age .k{font-family:'JetBrains Mono';font-weight:800;font-size:17px;letter-spacing:.16em}
+.age .n{font-family:Anton;font-size:120px;line-height:.95;color:#0B1530}
+.age .t{font-weight:900;font-size:19px;text-align:center;line-height:1.15}
+.me{position:absolute;right:-150px;bottom:-10px;width:760px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.list{position:absolute;left:60px;top:680px;width:600px;display:flex;flex-direction:column;gap:22px}
+.it{display:flex;gap:18px;align-items:flex-start;background:rgba(255,253,247,.96);color:#0B1530;border-radius:22px;padding:20px 22px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.it .ic{flex:0 0 64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.it .tx{font-weight:800;font-size:30px;line-height:1.2;letter-spacing:-.01em}
+.it .tx b{color:#C8202B}
+.it .tx small{display:block;font-weight:700;font-size:20px;color:#6b6457;margin-top:4px}
+.swipe{position:absolute;right:56px;bottom:52px;display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:30px;background:#0B1530;border:1.5px solid rgba(255,255,255,.35);box-shadow:0 8px 18px rgba(0,0,0,.4);
+  font-family:'JetBrains Mono';font-weight:800;font-size:20px;letter-spacing:.16em}
+.dots{position:absolute;left:64px;bottom:66px;display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots i.on{background:#fff;width:34px;border-radius:6px}
+</style></head><body>
+<div class="s">
+  <img class="bg" src="src/bg_chennai.png">
+  <div class="shade"></div>
+  <img class="me" src="src/omar_cut_trim.png">
+
+  <div class="tag"><span class="flag"><svg width="34" height="22"><rect width="34" height="7.3" fill="#FF9933"/><rect y="7.3" width="34" height="7.3" fill="#fff"/><rect y="14.6" width="34" height="7.4" fill="#138808"/><circle cx="17" cy="11" r="3" fill="none" stroke="#000080" stroke-width="1.2"/></svg></span>STOP 01 · CHENNAI</div>
+  <div class="h">Born &amp;<br>raised in<br><span class="y">Chennai</span></div>
+
+  <div class="age"><div class="k">STARTED AT</div><div class="n">21</div><div class="t">Founded<br>Route 66 Cars</div></div>
+
+  <div class="list">
+    <div class="it"><div class="ic" style="background:#E3ECFF">🎓</div><div class="tx">Dropped out of college to start <b>Route 66 Cars</b> at 21</div></div>
+    <div class="it"><div class="ic" style="background:#E2F5E8">🏆</div><div class="tx">Alhamdulillah, now one of the <b>top used car dealerships</b> in Chennai</div></div>
+  </div>
+
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="swipe">SWIPE <svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+</body></html>
