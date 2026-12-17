@@ -13,7 +13,7 @@ src, align_in, out_wav, align_out = sys.argv[1:5]
 MAX_GAP = 0.08        # longest pause kept between words (s)
 MAX_GAP_SENT = 0.13
 GLOBAL = float(__import__('os').environ.get('GLOBAL', 1.15))
-SLOW_WORDS = {}
+SLOW_WORDS = json.loads(__import__('os').environ.get('SLOW_WORDS', '{}'))
 PAUSE_AFTER = {'explain.': 0.25, 'speed?': 0.3}
 
 tmp = Path(tempfile.mkdtemp())

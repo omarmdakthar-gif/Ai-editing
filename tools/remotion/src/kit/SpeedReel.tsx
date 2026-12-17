@@ -2,30 +2,43 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {INK, RED, GREEN, GOLD, NAVY, SORA, JAK, clamp, useSpringAt, Character, Card, Big, Small, Stamp, Captions, CartoonReelProps} from './CartoonReel';
 import {Burst, EmojiPop, Sweep} from './GoldenReel';
+import {Cloud} from './Backdrop';
 
-export type SpeedReelProps = CartoonReelProps & {pops: [number, string][]};
+export type SpeedReelProps = CartoonReelProps & {pops: [number, string][]; day?: boolean};
 
 // ---------- background: Dubai at night with a highway ----------
-const Backdrop: React.FC<{t: number}> = ({t}) => {
+const Backdrop: React.FC<{t: number; day?: boolean}> = ({t, day}) => {
+	const C = day
+		? {sky: 'linear-gradient(180deg,#4FA8E8 0%,#8CCBF2 45%,#CDE9F8 75%,#F6E7CC 100%)', spire: '#5C82B0', t1: '#6F93C0', t2: '#87A9D1', win: '#EAF5FF', road: '#6A6F7D'}
+		: {sky: 'linear-gradient(180deg,#0B1530 0%,#1B2550 45%,#3A2C5E 72%,#5B3A62 100%)', spire: '#141B38', t1: '#141B38', t2: '#1A2244', win: '#FFD98A', road: '#1E2130'};
 	const towers = [[0, 980, 90], [95, 900, 70], [170, 1010, 110], [290, 860, 80], [380, 940, 95], [560, 600, 46], [620, 920, 100], [730, 880, 80], [820, 990, 120], [950, 900, 130]];
 	return (
 		<AbsoluteFill>
-			<AbsoluteFill style={{background: 'linear-gradient(180deg,#0B1530 0%,#1B2550 45%,#3A2C5E 72%,#5B3A62 100%)'}} />
-			{Array.from({length: 40}).map((_, i) => (
+			<AbsoluteFill style={{background: C.sky}} />
+			{day ? (
+				<>
+					<div style={{position: 'absolute', left: 840, top: 470, width: 170, height: 170, borderRadius: 85, background: '#FFE27A', boxShadow: '0 0 90px 40px rgba(255,226,122,0.55)'}} />
+					<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+						<Cloud x={((t * 18) % 1400) - 200} y={560} s={1.1} />
+						<Cloud x={((t * 12 + 700) % 1400) - 200} y={760} s={0.8} />
+					</svg>
+				</>
+			) : null}
+			{!day && Array.from({length: 40}).map((_, i) => (
 				<div key={i} style={{position: 'absolute', left: (i * 263) % 1080, top: (i * 137) % 700, width: 4, height: 4, borderRadius: 2, background: '#fff', opacity: 0.25 + 0.35 * Math.abs(Math.sin(t * 1.3 + i))}} />
 			))}
 			<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
 				{/* Burj-style spire */}
-				<path d="M 583 1270 L 583 700 L 590 520 L 594 340 L 598 520 L 605 700 L 605 1270 Z" fill="#141B38" />
+				<path d="M 583 1270 L 583 700 L 590 520 L 594 340 L 598 520 L 605 700 L 605 1270 Z" fill={C.spire} />
 				{towers.map(([x, top, w], i) => (
 					<g key={i}>
-						<rect x={x} y={top} width={w} height={1300 - top} fill={i % 2 ? '#141B38' : '#1A2244'} />
+						<rect x={x} y={top} width={w} height={1300 - top} fill={i % 2 ? C.t1 : C.t2} />
 						{Array.from({length: Math.floor((1260 - top) / 46)}).map((_, r) => (
-							<rect key={r} x={x + 12} y={top + 18 + r * 46} width={w - 24} height={8} fill="#FFD98A" opacity={((i * 7 + r * 3) % 5 === 0) ? 0.55 : 0.12} />
+							<rect key={r} x={x + 12} y={top + 18 + r * 46} width={w - 24} height={8} fill={C.win} opacity={day ? (((i * 7 + r * 3) % 3 === 0) ? 0.45 : 0.18) : (((i * 7 + r * 3) % 5 === 0) ? 0.55 : 0.12)} />
 						))}
 					</g>
 				))}
-				<rect x={0} y={1268} width={1080} height={652} fill="#1E2130" />
+				<rect x={0} y={1268} width={1080} height={652} fill={C.road} />
 				<rect x={0} y={1268} width={1080} height={10} fill="#F2B321" opacity={0.8} />
 				{Array.from({length: 9}).map((_, i) => {
 					const x = ((i * 160 - t * 520) % 1440 + 1440) % 1440 - 180;
@@ -33,11 +46,11 @@ const Backdrop: React.FC<{t: number}> = ({t}) => {
 				})}
 			</svg>
 			{/* light streaks */}
-			{[0, 1, 2].map((i) => {
+			{!day && [0, 1, 2].map((i) => {
 				const x = ((t * 900 + i * 520) % 1800) - 400;
 				return <div key={i} style={{position: 'absolute', top: 1560 + i * 60, left: x, width: 260, height: 6, borderRadius: 3, background: i === 1 ? 'linear-gradient(90deg,rgba(230,57,70,0),#E63946)' : 'linear-gradient(90deg,rgba(255,240,200,0),#FFF2C8)', opacity: 0.7}} />;
 			})}
-			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 30%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 100%)'}} />
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 30%, rgba(0,0,0,0) 40%, rgba(0,0,0,' + (day ? 0.12 : 0.35) + ') 100%)'}} />
 		</AbsoluteFill>
 	);
 };
@@ -246,7 +259,7 @@ export const SpeedReel: React.FC<SpeedReelProps> = (p) => {
 
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
-			<AbsoluteFill style={{transform: `scale(${1 + (zoom - 1) * 0.5})`}}><Backdrop t={t} /></AbsoluteFill>
+			<AbsoluteFill style={{transform: `scale(${1 + (zoom - 1) * 0.5})`}}><Backdrop t={t} day={p.day} /></AbsoluteFill>
 			<AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`}}>
 				<div style={{position: 'absolute', left: 20, top: 430, transform: 'scale(0.78)', transformOrigin: 'top left'}}>
 					<Character poses={p.poses} head={p.head} heads={p.heads} faces={p.faces} amp={p.amp} punches={p.punches} />
