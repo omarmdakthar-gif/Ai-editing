@@ -7,6 +7,7 @@ import {CartoonReel, CartoonReelProps} from './kit/CartoonReel';
 import {LicenceReel} from './kit/LicenceReel';
 import {GoldenReel} from './kit/GoldenReel';
 import {AirTaxiReel} from './kit/AirTaxiReel';
+import {SpeedReel} from './kit/SpeedReel';
 import {MapReel, MapReelProps} from './kit/MapReel';
 import {Reel} from './kit/Reel';
 import {ReelProps} from './kit/styles';
@@ -89,6 +90,16 @@ export const Root: React.FC = () => (
 		<Composition
 			id="AirTaxiReel"
 			component={AirTaxiReel as unknown as React.FC<Record<string, unknown>>}
+			fps={FPS}
+			width={1080}
+			height={1920}
+			durationInFrames={150}
+			defaultProps={{} as unknown as Record<string, unknown>}
+			calculateMetadata={({props}) => ({durationInFrames: Math.round(((props as unknown as CartoonReelProps).durationSeconds) * FPS)})}
+		/>
+		<Composition
+			id="SpeedReel"
+			component={SpeedReel as unknown as React.FC<Record<string, unknown>>}
 			fps={FPS}
 			width={1080}
 			height={1920}

@@ -1,0 +1,21 @@
+[confident] By now, you would have come across the news that Dubai is removing its twenty kilometre per hour speed buffer from March first, twenty twenty-seven.
+
+[intrigued] But what if I told you that Dubai Police has been testing a technology that could catch you speeding... without a single camera actually watching you speed?
+
+[energetic] Let me explain.
+
+[energetic] Currently, some motorists slow down whenever they approach a speed camera, and accelerate again once they cross it. They know where the cameras are, and manage to avoid getting fined.
+
+[excited] But Dubai Police has been testing a technology called the Average Speed Enforcement System.
+
+[energetic] Imagine there are two speed cameras, A and B, placed ten kilometres apart. And the speed limit on that road is one hundred kilometres per hour.
+
+[energetic] If you're following the speed limit, it should take you at least six minutes to travel from Camera A to Camera B.
+
+[emphatic] But if you reach Camera B in just five minutes, the system automatically calculates that your average speed was one hundred and twenty kilometres per hour!
+
+[serious] Even if you were driving within the speed limit when you crossed both cameras, the system could still detect the violation, and issue a fine.
+
+[thoughtful] Although its implementation hasn't been officially confirmed, with Dubai set to remove its speed buffer from March twenty twenty-seven... [intrigued] could this be the next big change in Dubai's traffic enforcement?
+
+[energetic] Let me know what you think!
