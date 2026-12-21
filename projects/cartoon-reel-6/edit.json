@@ -1,0 +1,620 @@
+{
+ "durationSeconds": 81.9,
+ "talk": "plates/talk.mp4",
+ "sunny": "plates/sunny.mp4",
+ "sold": "plates/p7_sold.jpg",
+ "bugatti": "plates/p7_bugatti.jpg",
+ "T": {
+  "but": 3.4,
+  "dubai": 6.0,
+  "how": 9.5,
+  "gen": 11.7,
+  "d5": 11.7,
+  "d4": 15.1,
+  "d3": 15.5,
+  "d2": 15.9,
+  "d1": 16.3,
+  "rare": 18.6,
+  "royal": 20.8,
+  "p7": 24.1,
+  "mill": 27.6,
+  "bugatti": 29.7,
+  "guinness": 34.1,
+  "letters": 36.3,
+  "aa": 38.7,
+  "single": 40.6,
+  "x": 45.4,
+  "digitsQ": 47.9,
+  "ex": 51.1,
+  "lakhs": 54.0,
+  "a1703": 55.7,
+  "fancy": 60.6,
+  "k20": 62.6,
+  "check": 65.8,
+  "slow": 69.6,
+  "ifPlate": 71.7,
+  "property": 74.1,
+  "cta": 77.3
+ },
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.66,
+   "text": "The Nissan Sunny you see on screen",
+   "hl": [
+    "Nissan",
+    "Sunny"
+   ]
+  },
+  {
+   "start": 1.7,
+   "end": 3.36,
+   "text": "is worth 5–6 lakh rupees at most.",
+   "hl": [
+    "5–6",
+    "lakh"
+   ]
+  },
+  {
+   "start": 3.4,
+   "end": 4.46,
+   "text": "But this number plate alone",
+   "hl": [
+    "number",
+    "plate"
+   ]
+  },
+  {
+   "start": 4.5,
+   "end": 5.96,
+   "text": "is worth 2 crore rupees!",
+   "hl": [
+    "2",
+    "crore"
+   ]
+  },
+  {
+   "start": 6.0,
+   "end": 7.66,
+   "text": "In Dubai, a number plate can be worth",
+   "hl": []
+  },
+  {
+   "start": 7.7,
+   "end": 9.46,
+   "text": "many times more than the car.",
+   "hl": [
+    "many",
+    "times"
+   ]
+  },
+  {
+   "start": 9.5,
+   "end": 11.66,
+   "text": "Today I’ll tell you how to invest in number plates.",
+   "hl": [
+    "invest"
+   ]
+  },
+  {
+   "start": 11.7,
+   "end": 14.26,
+   "text": "Generally in Dubai, we see 5-digit plates like this.",
+   "hl": [
+    "5-digit"
+   ]
+  },
+  {
+   "start": 14.3,
+   "end": 16.36,
+   "text": "But as the digits go from 5 to 4, 3, 2, 1,",
+   "hl": [
+    "4,",
+    "3,",
+    "2,",
+    "1,"
+   ]
+  },
+  {
+   "start": 16.4,
+   "end": 18.56,
+   "text": "the price and value go up.",
+   "hl": [
+    "price",
+    "value"
+   ]
+  },
+  {
+   "start": 18.6,
+   "end": 19.36,
+   "text": "These plates are very rare.",
+   "hl": [
+    "rare."
+   ]
+  },
+  {
+   "start": 19.4,
+   "end": 20.76,
+   "text": "And single-digit plates",
+   "hl": [
+    "single-digit"
+   ]
+  },
+  {
+   "start": 20.8,
+   "end": 21.96,
+   "text": "are mostly used by royal families",
+   "hl": [
+    "royal",
+    "families"
+   ]
+  },
+  {
+   "start": 22.0,
+   "end": 24.06,
+   "text": "and ultra-high-net-worth individuals.",
+   "hl": [
+    "ultra-high-net-worth"
+   ]
+  },
+  {
+   "start": 24.1,
+   "end": 27.16,
+   "text": "In 2023, P7, a single-digit Dubai plate,",
+   "hl": [
+    "P7,"
+   ]
+  },
+  {
+   "start": 27.2,
+   "end": 29.66,
+   "text": "sold at auction for 55 million dirhams!",
+   "hl": [
+    "55",
+    "million"
+   ]
+  },
+  {
+   "start": 29.7,
+   "end": 31.76,
+   "text": "That’s about 140 crore Indian rupees.",
+   "hl": [
+    "140",
+    "crore"
+   ]
+  },
+  {
+   "start": 31.8,
+   "end": 33.66,
+   "text": "It set a Guinness World Record",
+   "hl": [
+    "Guinness",
+    "World",
+    "Record"
+   ]
+  },
+  {
+   "start": 33.7,
+   "end": 36.26,
+   "text": "as the most expensive number plate ever sold.",
+   "hl": [
+    "most",
+    "expensive"
+   ]
+  },
+  {
+   "start": 36.3,
+   "end": 37.16,
+   "text": "It’s not just the numbers.",
+   "hl": []
+  },
+  {
+   "start": 37.2,
+   "end": 38.66,
+   "text": "The letter in front matters a lot too.",
+   "hl": [
+    "letter"
+   ]
+  },
+  {
+   "start": 38.7,
+   "end": 40.56,
+   "text": "Compared to a double letter like AA,",
+   "hl": [
+    "AA,"
+   ]
+  },
+  {
+   "start": 40.6,
+   "end": 42.76,
+   "text": "a single letter like A is worth more.",
+   "hl": [
+    "A",
+    "more."
+   ]
+  },
+  {
+   "start": 42.8,
+   "end": 44.36,
+   "text": "Double letters are worth less than single letters.",
+   "hl": [
+    "less"
+   ]
+  },
+  {
+   "start": 44.4,
+   "end": 45.96,
+   "text": "Unique letters like X also",
+   "hl": [
+    "X"
+   ]
+  },
+  {
+   "start": 46.0,
+   "end": 47.86,
+   "text": "carry a little extra value.",
+   "hl": [
+    "extra",
+    "value."
+   ]
+  },
+  {
+   "start": 47.9,
+   "end": 49.46,
+   "text": "Don’t just count the digits,",
+   "hl": [
+    "digits,"
+   ]
+  },
+  {
+   "start": 49.5,
+   "end": 51.06,
+   "text": "look at what the number is.",
+   "hl": [
+    "number"
+   ]
+  },
+  {
+   "start": 51.1,
+   "end": 53.96,
+   "text": "For example, A12345 is a 5-digit plate,",
+   "hl": [
+    "A12345"
+   ]
+  },
+  {
+   "start": 54.0,
+   "end": 55.66,
+   "text": "but it’s worth lakhs of dirhams.",
+   "hl": [
+    "lakhs"
+   ]
+  },
+  {
+   "start": 55.7,
+   "end": 58.46,
+   "text": "A1703 is a random 4-digit plate.",
+   "hl": [
+    "A1703"
+   ]
+  },
+  {
+   "start": 58.5,
+   "end": 59.86,
+   "text": "It has fewer digits,",
+   "hl": [
+    "fewer"
+   ]
+  },
+  {
+   "start": 59.9,
+   "end": 62.36,
+   "text": "but the fancy one has more value.",
+   "hl": [
+    "fancy"
+   ]
+  },
+  {
+   "start": 62.4,
+   "end": 64.26,
+   "text": "A1703 is hardly 20,000 dirhams,",
+   "hl": [
+    "20,000"
+   ]
+  },
+  {
+   "start": 64.3,
+   "end": 65.76,
+   "text": "A12345 trades in lakhs.",
+   "hl": [
+    "lakhs."
+   ]
+  },
+  {
+   "start": 65.8,
+   "end": 68.06,
+   "text": "Check the number, the digits and the letters,",
+   "hl": [
+    "number,",
+    "digits",
+    "letters,"
+   ]
+  },
+  {
+   "start": 68.1,
+   "end": 69.56,
+   "text": "and buy a good number plate.",
+   "hl": []
+  },
+  {
+   "start": 69.6,
+   "end": 70.56,
+   "text": "Its value grows slow and steady,",
+   "hl": [
+    "slow",
+    "steady,"
+   ]
+  },
+  {
+   "start": 70.6,
+   "end": 71.66,
+   "text": "like a good investment.",
+   "hl": [
+    "investment."
+   ]
+  },
+  {
+   "start": 71.7,
+   "end": 72.66,
+   "text": "If a number plate has this much",
+   "hl": []
+  },
+  {
+   "start": 72.7,
+   "end": 74.06,
+   "text": "demand and appreciation,",
+   "hl": [
+    "demand",
+    "appreciation,"
+   ]
+  },
+  {
+   "start": 74.1,
+   "end": 75.76,
+   "text": "imagine the returns from a property",
+   "hl": [
+    "property"
+   ]
+  },
+  {
+   "start": 75.8,
+   "end": 77.26,
+   "text": "in a city like Dubai.",
+   "hl": [
+    "Dubai."
+   ]
+  },
+  {
+   "start": 77.3,
+   "end": 78.96,
+   "text": "Thinking of buying property in Dubai?",
+   "hl": [
+    "property"
+   ]
+  },
+  {
+   "start": 79.0,
+   "end": 79.86,
+   "text": "Contact me on this number",
+   "hl": []
+  },
+  {
+   "start": 79.9,
+   "end": 81.7,
+   "text": "for a free consultation.",
+   "hl": [
+    "free",
+    "consultation."
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "at": 0,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 0.6,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/impact.wav",
+   "at": 3.4,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/ching.wav",
+   "at": 4.6,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 5.9,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 9.5,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 11.6,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/tick.wav",
+   "at": 15.1,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/tick.wav",
+   "at": 15.5,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/tick.wav",
+   "at": 15.9,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/impact.wav",
+   "at": 16.3,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/shimmer.wav",
+   "at": 18.6,
+   "volume": 0.2
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 20.8,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 24.0,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/riser.wav",
+   "at": 26.6,
+   "volume": 0.15
+  },
+  {
+   "file": "sfx/impact.wav",
+   "at": 27.6,
+   "volume": 0.275
+  },
+  {
+   "file": "sfx/ching.wav",
+   "at": 27.7,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 29.6,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/tada.wav",
+   "at": 34.1,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 36.2,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 38.7,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 40.6,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/impact.wav",
+   "at": 41.0,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/shimmer.wav",
+   "at": 45.4,
+   "volume": 0.2
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 47.8,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 51.5,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/ching.wav",
+   "at": 54.0,
+   "volume": 0.2
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 55.7,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/shimmer.wav",
+   "at": 60.6,
+   "volume": 0.2
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 62.6,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 65.7,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/tick.wav",
+   "at": 65.8,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/tick.wav",
+   "at": 66.4,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/tick.wav",
+   "at": 67.2,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 69.6,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/whoosh.wav",
+   "at": 71.6,
+   "volume": 0.25
+  },
+  {
+   "file": "sfx/pop.wav",
+   "at": 74.1,
+   "volume": 0.225
+  },
+  {
+   "file": "sfx/tada.wav",
+   "at": 77.3,
+   "volume": 0.25
+  }
+ ],
+ "punches": [
+  3.4,
+  27.6,
+  41.0,
+  77.3
+ ],
+ "phone": "+971 56 837 6676"
+}

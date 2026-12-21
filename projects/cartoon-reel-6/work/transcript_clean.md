@@ -4,7 +4,7 @@ Whisper large-v3-turbo (faster-whisper, CPU), chunked, then cleaned by hand. Tim
 
 | Time | Spoken (cleaned Tanglish) | English subtitle |
 |---|---|---|
-| 0.0 | நீங்க screen-ல பாக்குற Nissan Sunny-யோட value மிஞ்சி மிஞ்சி போனா ஒரு 6–7 lakh rupees இருக்கும். | The Nissan Sunny you see on screen is worth 6–7 lakh rupees at most. |
+| 0.0 | நீங்க screen-ல பாக்குற Nissan Sunny-யோட value மிஞ்சி மிஞ்சி போனா ஒரு 5–6 lakh rupees இருக்கும். | The Nissan Sunny you see on screen is worth 5–6 lakh rupees at most. |
 | 3.4 | ஆனா இந்த number plate-ஓட value மட்டும் ரெண்டு கோடி ரூபா. | But this number plate alone is worth 2 crore rupees. |
 | 6.0 | Dubai-ல கார் ஓட value-அ விட number plate-ஓட value பல மடங்கு அதிகமா இருக்கலாம். | In Dubai, a number plate can be worth many times more than the car. |
 | 9.5 | இந்த number plate-ல எப்படி invest பண்றதுன்னு நான் இன்னைக்கு சொல்றேன். | Today I'll tell you how to invest in number plates. |
