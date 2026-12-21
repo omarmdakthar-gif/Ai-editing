@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {INK, RED, GREEN, GOLD, NAVY, SORA, JAK, clamp, useSpringAt, Character, Card, Big, Small, Stamp, Captions, CartoonReelProps} from './CartoonReel';
 import {Burst, EmojiPop, Sweep} from './GoldenReel';
 import {Backdrop} from './SpeedReel';
@@ -40,6 +40,34 @@ const Tower: React.FC<{p: number; crane?: boolean; w?: number; h?: number; lit?:
 		</svg>
 	);
 };
+
+// real photo of the tower, revealed from the base up (p 0..1) with a ghosted outline of the rest
+const BURJ = 'burj/burj_khalifa.jpg';
+const PhotoTower: React.FC<{p: number; h?: number; crane?: boolean}> = ({p, h = 600, crane = true}) => {
+	const w = Math.round(h * 1280 / 2241);
+	const top = 0.93 - p * 0.9; // fraction of image height where the built part starts
+	return (
+		<div style={{position: 'relative', width: w, height: h, margin: '0 auto', borderRadius: 16, overflow: 'hidden', border: `4px solid ${INK}`}}>
+			<Img src={staticFile(BURJ)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', filter: 'grayscale(1) brightness(1.25)', opacity: 0.35}} />
+			<Img src={staticFile(BURJ)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', clipPath: `inset(${top * 100}% 0 0 0)`}} />
+			{crane && p < 0.999 ? (
+				<svg width={w} height={h} style={{position: 'absolute', inset: 0}}>
+					<g transform={`translate(${w / 2} ${top * h})`}>
+						<rect x={-3} y={-70} width={6} height={70} fill={GOLD} stroke={INK} strokeWidth={2} />
+						<rect x={-55} y={-76} width={120} height={8} fill={GOLD} stroke={INK} strokeWidth={2} />
+						<line x1={50} y1={-68} x2={50} y2={-30} stroke={INK} strokeWidth={2} />
+						<rect x={44} y={-32} width={12} height={9} fill={INK} />
+					</g>
+					<line x1={0} y1={top * h} x2={w} y2={top * h} stroke={GOLD} strokeWidth={3} strokeDasharray="10 6" />
+				</svg>
+			) : null}
+		</div>
+	);
+};
+const Credit: React.FC<{text: string}> = ({text}) => (
+	<div style={{fontFamily: JAK, fontSize: 15, color: '#6B7080', textAlign: 'center', marginTop: 8}}>{text}</div>
+);
+const BURJ_CREDIT = 'Photo: Donaldytong / Wikimedia, CC BY-SA 3.0';
 
 const NameSign: React.FC<{t: number; flipAt: number; showAt: number}> = ({t, flipAt, showAt}) => {
 	const sp = useSpringAt();
@@ -147,7 +175,8 @@ export const BurjReel: React.FC<BurjReelProps> = (p) => {
 				{/* S1 hook: half built */}
 				<Card t0={0.15} t1={T.name - 0.05} x={CX} y={300} w={CW} tag="Burj Khalifa" tagColor={NAVY} pad={20}>
 					<div style={{position: 'relative'}}>
-						<Tower p={build1} h={600} />
+						<PhotoTower p={build1} h={580} />
+						<Credit text={BURJ_CREDIT} />
 						{t >= T.noMoney ? <Stamp t={T.noMoney} text="NO MONEY 💸" style={{left: 40, top: 150, fontSize: 52}} /> : null}
 					</div>
 				</Card>
@@ -177,10 +206,16 @@ export const BurjReel: React.FC<BurjReelProps> = (p) => {
 
 				{/* S5 Abu Dhabi help */}
 				<Card t0={T.situation} t1={T.lifeline - 0.05} x={CX - 20} y={330} w={CW + 40} tag="The rescue" tagColor={GREEN}>
-					<div style={{opacity: t >= T.sheikh ? 1 : 0.15, textAlign: 'center'}}>
-						<Big size={40}>Sheikh Khalifa bin Zayed Al Nahyan</Big>
-						<Small size={24} style={{marginTop: 8}}>Ruler of Abu Dhabi · UAE President</Small>
+					<div style={{display: 'flex', gap: 18, alignItems: 'center', opacity: t >= T.sheikh ? 1 : 0.15, transform: `scale(${t >= T.sheikh ? 0.9 + 0.1 * sp(T.sheikh, {damping: 10, stiffness: 200}) : 0.9})`}}>
+						<div style={{flex: 'none', width: 170, height: 210, borderRadius: 18, overflow: 'hidden', border: `5px solid ${INK}`, boxShadow: `6px 6px 0 ${INK}`}}>
+							<Img src={staticFile('burj/khalifa_2010.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%'}} />
+						</div>
+						<div>
+							<Big size={36}>Sheikh Khalifa bin Zayed Al Nahyan</Big>
+							<Small size={22} style={{marginTop: 8}}>Ruler of Abu Dhabi · UAE President</Small>
+						</div>
 					</div>
+					<Credit text="Photo (2010): President’s Secretariat, India (GODL-India)" />
 					<div style={{height: 2, background: '#ddd', margin: '16px 0 4px'}} />
 					<Transfer t={t} t0={T.money} />
 					<div style={{opacity: t >= T.money ? 1 : 0}}><Counter t={t} t0={T.money} to={25} color={GREEN} size={92} /></div>
@@ -189,7 +224,8 @@ export const BurjReel: React.FC<BurjReelProps> = (p) => {
 				{/* S6 lifeline: tower completes */}
 				<Card t0={T.lifeline} t1={T.opening - 0.05} x={CX} y={300} w={CW} tag="Lifeline" tagColor={GREEN} pad={20}>
 					<div style={{position: 'relative'}}>
-						<Tower p={build2} h={600} />
+						<PhotoTower p={build2} h={580} />
+						<Credit text={BURJ_CREDIT} />
 						{t >= T.complete ? <Stamp t={T.complete} text="COMPLETED ✅" color={GREEN} style={{left: 60, top: 260, fontSize: 48}} /> : null}
 					</div>
 				</Card>
@@ -197,10 +233,10 @@ export const BurjReel: React.FC<BurjReelProps> = (p) => {
 				{/* S7 opening + rename */}
 				<Card t0={T.opening} t1={T.thats - 0.05} x={CX - 10} y={330} w={CW + 20} tag="Opening ceremony · 2010" tagColor={NAVY} pad={22}>
 					<div style={{position: 'relative', background: '#0E1A3A', borderRadius: 22, height: 270, overflow: 'hidden'}}>
-						<Fireworks t={t} t0={T.opening + 0.2} />
 						<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', justifyContent: 'center'}}>
-							<Tower p={1} crane={false} w={180} h={250} lit />
+							<Img src={staticFile(BURJ)} style={{height: 270, filter: 'brightness(0.85) contrast(1.1)', maskImage: 'linear-gradient(to bottom, #000 80%, transparent)'}} />
 						</div>
+						<Fireworks t={t} t0={T.opening + 0.2} />
 					</div>
 					<div style={{marginTop: 18}}>
 						<NameSign t={t} flipAt={T.khalifa} showAt={T.burjDubai} />
