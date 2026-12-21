@@ -4,7 +4,7 @@ import {INK, GOLD, SORA, JAK, clamp, useSpringAt, Character, Captions, CartoonRe
 import {Burst, EmojiPop} from './GoldenReel';
 
 // A band of floors on the photo (photo pixel coords, 1450x2576)
-export type Band = {t0: number; t1: number; y1: number; y2: number; x1: number; x2: number; label: string; color?: string; icon?: string; title?: string; head?: string; line?: boolean};
+export type Band = {t0: number; t1: number; y1: number; y2: number; x1: number; x2: number; label: string; color?: string; icon?: string; title?: string; head?: string; note?: string; line?: boolean};
 export type Cam = {t: number; z: number; f: number}; // zoom, photo y to keep at screen y 820
 export type TowerReelProps = CartoonReelProps & {photo: string; bands: Band[]; cams: Cam[]; ruler: {t0: number; t1: number}; pops: [number, string][]};
 
@@ -65,6 +65,7 @@ const BandTitle: React.FC<{b: Band; t: number}> = ({b, t}) => {
 				<div>
 					<div style={{fontFamily: JAK, fontWeight: 800, fontSize: 26, letterSpacing: '0.1em', color: '#6B7080'}}>{b.head ?? `FLOORS ${b.label}`}</div>
 					<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 54, letterSpacing: '-0.02em', color: INK, lineHeight: 1.05}}>{b.title}</div>
+					{b.note ? <div style={{fontFamily: JAK, fontWeight: 700, fontSize: 22, color: '#6B7080', marginTop: 6}}>{b.note}</div> : null}
 				</div>
 			</div>
 		</div>
@@ -125,12 +126,14 @@ export const TowerReel: React.FC<TowerReelProps> = (p) => {
 			) : null}
 			{p.bands.map((b, i) => <BandTitle key={i} b={b} t={t} />)}
 
-			{/* follow */}
-			{t >= T.follow ? (
-				<div style={{position: 'absolute', left: 0, right: 0, top: 230, display: 'flex', justifyContent: 'center', transform: `scale(${sp(T.follow, {damping: 8, stiffness: 200})}) rotate(2deg)`}}>
+			{/* comment CTA */}
+			{t >= T.cta ? (
+				<div style={{position: 'absolute', left: 0, right: 0, top: 230, display: 'flex', justifyContent: 'center', transform: `scale(${sp(T.cta, {damping: 8, stiffness: 200})}) rotate(2deg)`}}>
 					<div style={{background: '#fff', border: `7px solid ${INK}`, borderRadius: 30, padding: '20px 30px', boxShadow: `10px 10px 0 ${INK}`, textAlign: 'center'}}>
-						<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 44, color: INK}}>More Dubai facts?</div>
-						<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 52, color: '#E63946', marginTop: 6}}>Follow {p.handle} 👆</div>
+						<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 40, color: INK}}>Want a Burj Khalifa home? 🏙️</div>
+						<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 34, color: '#6B7080', marginTop: 10}}>Comment 💬</div>
+						<div style={{display: 'inline-block', marginTop: 8, background: YEL, border: `5px solid ${INK}`, borderRadius: 16, padding: '6px 22px', fontFamily: SORA, fontWeight: 800, fontSize: 56, color: INK, transform: `scale(${t >= T.cmt ? 1 + 0.12 * Math.sin(Math.min(1, (t - T.cmt) / 0.3) * Math.PI) : 1})`}}>BURJ KHALIFA</div>
+						<div style={{fontFamily: SORA, fontWeight: 800, fontSize: 32, color: '#E63946', marginTop: 12, opacity: t >= T.contact ? 1 : 0}}>I’ll contact you! 📲 {p.handle}</div>
 					</div>
 				</div>
 			) : null}
@@ -140,7 +143,7 @@ export const TowerReel: React.FC<TowerReelProps> = (p) => {
 			</div>
 			{p.pops.map(([x, e], i) => <EmojiPop key={i} t0={x} emoji={e} x={i % 2 ? 860 : 120} y={560} />)}
 			<Burst t0={T.total + 0.9} x={540} y={500} />
-			<Burst t0={T.follow} x={540} y={330} />
+			<Burst t0={T.cta} x={540} y={330} />
 			<div style={{position: 'absolute', inset: 0, transform: 'translateY(-90px)'}}>
 				<Captions caps={p.captions} />
 			</div>
