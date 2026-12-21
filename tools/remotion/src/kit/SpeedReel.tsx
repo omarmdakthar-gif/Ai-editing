@@ -7,7 +7,7 @@ import {Cloud} from './Backdrop';
 export type SpeedReelProps = CartoonReelProps & {pops: [number, string][]; day?: boolean};
 
 // ---------- background: Dubai at night with a highway ----------
-const Backdrop: React.FC<{t: number; day?: boolean}> = ({t, day}) => {
+export const Backdrop: React.FC<{t: number; day?: boolean}> = ({t, day}) => {
 	const C = day
 		? {sky: 'linear-gradient(180deg,#4FA8E8 0%,#8CCBF2 45%,#CDE9F8 75%,#F6E7CC 100%)', spire: '#5C82B0', t1: '#6F93C0', t2: '#87A9D1', win: '#EAF5FF', road: '#6A6F7D'}
 		: {sky: 'linear-gradient(180deg,#0B1530 0%,#1B2550 45%,#3A2C5E 72%,#5B3A62 100%)', spire: '#141B38', t1: '#141B38', t2: '#1A2244', win: '#FFD98A', road: '#1E2130'};
