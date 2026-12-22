@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=block" rel="stylesheet">
+<style>
+:root{--navy:#0A1633;--navy2:#13244F;--sand:#F5EBDA;--gold:#F2B33D;--gold2:#FFD873;--coral:#FF6A4D;--teal:#2EC4A6;--ink:#0A1633;--mute:#8A97B8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:8640px;height:1350px;overflow:hidden;background:var(--navy)}
+.pan{position:relative;width:8640px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;color:var(--sand);
+ background:radial-gradient(1400px 900px at 540px 300px,#1B3270 0%,rgba(27,50,112,0) 70%),radial-gradient(1200px 900px at 4320px 200px,#1A2F66 0%,rgba(26,47,102,0) 70%),radial-gradient(1400px 900px at 8100px 400px,#22356F 0%,rgba(34,53,111,0) 70%),linear-gradient(180deg,#0B1838,#081128)}
+.sl{position:absolute;top:0;width:1080px;height:1350px}
+.num{position:absolute;right:44px;top:40px;font-family:'JetBrains Mono';font-weight:800;font-size:24px;color:var(--mute);letter-spacing:.1em}
+.brand{position:absolute;left:62px;top:40px;font-weight:800;font-size:24px;letter-spacing:.14em;color:var(--mute)}
+.d{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.92}
+.tag{display:inline-flex;align-items:center;gap:12px;font-family:'JetBrains Mono';font-weight:800;font-size:26px;letter-spacing:.12em;color:var(--navy);background:var(--gold);padding:10px 20px;border-radius:12px}
+.gold{color:var(--gold)} .coral{color:var(--coral)} .teal{color:var(--teal)}
+.b{font-weight:600;font-size:40px;line-height:1.3;letter-spacing:-.01em}
+.paper{background:var(--sand);color:var(--ink);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.ticket{position:absolute;width:440px;background:var(--sand);color:var(--ink);border-radius:22px;padding:26px 28px;box-shadow:0 24px 44px rgba(0,0,0,.45)}
+.ticket .big{font-family:'Bricolage Grotesque';font-weight:800;font-size:84px;letter-spacing:-.04em;line-height:1;color:#D9531F}
+.ticket .t{font-weight:900;font-size:34px;margin-top:10px;line-height:1.1}
+.ticket .s{font-weight:600;font-size:25px;color:#5D6680;margin-top:6px;line-height:1.25}
+.ticket:before{content:"";position:absolute;left:50%;top:-46px;width:3px;height:46px;background:rgba(255,216,115,.6)}
+.ticket .hole{position:absolute;left:calc(50% - 12px);top:-12px;width:24px;height:24px;border-radius:50%;background:var(--gold);border:5px solid #0B1838}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border-radius:999px;background:rgba(245,235,218,.08);border:2px solid rgba(245,235,218,.22);font-weight:700;font-size:34px}
+.note{position:absolute;left:62px;right:62px;bottom:34px;font-weight:600;font-size:19px;color:rgba(138,151,184,.85)}
+.ok{display:inline-flex;align-items:center;gap:16px;padding:20px 30px;border-radius:22px;background:var(--teal);color:#05261F;font-weight:800;font-size:34px}
+.chip{display:inline-flex;align-items:center;gap:18px;padding:16px 34px 16px 16px;border-radius:50px;background:var(--sand);color:var(--ink);font-weight:800;font-size:42px;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.chip .ci{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chip small{display:block;font-weight:700;font-size:22px;color:#6b6457;letter-spacing:.06em}
+</style></head><body><div class="pan">
+
+<!-- ======= continuous money river across all slides ======= -->
+<svg width="8640" height="1350" style="position:absolute;left:0;top:0" id="river">
+  <defs>
+    <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#C98A1E"/><stop offset=".5" stop-color="#FFD873"/><stop offset="1" stop-color="#F2B33D"/></linearGradient>
+    <radialGradient id="coin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".45" stop-color="#F7C24A"/><stop offset="1" stop-color="#B9791A"/></radialGradient>
+    <pattern id="stars" width="180" height="180" patternUnits="userSpaceOnUse"><circle cx="20" cy="30" r="1.6" fill="#fff" opacity=".35"/><circle cx="120" cy="90" r="1.2" fill="#fff" opacity=".25"/><circle cx="70" cy="150" r="1" fill="#fff" opacity=".3"/></pattern>
+  </defs>
+  <rect width="8640" height="700" fill="url(#stars)"/>
+  <path id="rp" d="M -40 1235 C 300 1235, 600 1180, 1080 1200 S 1800 1260, 2160 1225 S 2900 1170, 3240 1205 S 3950 1265, 4320 1225 S 5050 1170, 5400 1205 S 6100 1260, 6480 1220 S 7150 1175, 7560 1200 S 8150 1200, 8450 1110" fill="none" stroke="url(#rg)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M -40 1235 C 300 1235, 600 1180, 1080 1200 S 1800 1260, 2160 1225 S 2900 1170, 3240 1205 S 3950 1265, 4320 1225 S 5050 1170, 5400 1205 S 6100 1260, 6480 1220 S 7150 1175, 7560 1200 S 8150 1200, 8450 1110" fill="none" stroke="#FFF3C4" stroke-width="5" stroke-dasharray="2 38" stroke-linecap="round" opacity=".9"/>
+  <g id="coins"></g>
+</svg>
+
+<!-- ============ SLIDE 1 : HOOK ============ -->
+<div class="sl" style="left:0">
+  <div class="brand">DUBAI, EXPLAINED</div><div class="num">01 / 08</div>
+  <div class="b" style="position:absolute;left:62px;right:62px;top:120px;font-size:46px;color:#C9D2EA">They can’t catch <span style="color:#fff">thieves, murderers, rapists</span> or <span style="color:#fff">terrorists</span>…</div>
+  <div class="d" style="position:absolute;left:62px;right:62px;top:268px;font-size:74px;line-height:1">But miss your income tax?<br><span class="gold">They’ll find you.</span> 🫣</div>
+  <div class="d" style="position:absolute;left:30px;top:470px;font-size:520px;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:6px var(--gold)">0%</div>
+  <div style="position:absolute;left:600px;top:560px;transform:rotate(-10deg);border:7px solid var(--coral);color:var(--coral);border-radius:18px;padding:6px 22px;font-family:'Bricolage Grotesque';font-weight:800;font-size:76px;letter-spacing:.02em;background:rgba(10,22,51,.6)">TAX</div>
+  <div style="position:absolute;left:62px;right:62px;top:900px">
+    <div class="b" style="font-size:38px;color:#C9D2EA">So when the world is <span style="color:#fff">this strict</span> about income tax…</div>
+    <div class="d" style="font-size:88px;margin-top:14px">how does Dubai run<br>with <span class="gold">0% tax?</span></div>
+  </div>
+  <div style="position:absolute;right:56px;top:1230px;transform:translateY(-50%);display:flex;align-items:center;gap:12px;font-weight:900;font-size:28px;color:var(--navy);background:var(--gold2);padding:14px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.4)">Follow the money →</div>
+</div>
+
+<!-- ============ SLIDE 2 : 0% REALLY ============ -->
+<div class="sl" style="left:1080px">
+  <div class="num">02 / 08</div>
+  <div class="d" style="position:absolute;left:62px;top:110px;font-size:110px">0% income tax.<br><span class="gold">Really.</span></div>
+  <div class="paper" style="position:absolute;left:90px;right:90px;top:400px;padding:34px 40px 30px;transform:rotate(-2deg);font-family:'JetBrains Mono'">
+    <div style="font-size:24px;color:#6E7690;letter-spacing:.1em">SALARY SLIP · DUBAI · EXAMPLE</div>
+    <div style="height:3px;background:repeating-linear-gradient(90deg,#C8BFAE 0 14px,transparent 14px 24px);margin:20px 0"></div>
+    <div style="display:flex;justify-content:space-between;font-size:46px;font-weight:800"><span>Salary</span><span>AED 20,000</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:46px;font-weight:800;margin-top:12px"><span>Income tax</span><span style="color:#11906A">AED 0</span></div>
+    <div style="position:absolute;right:-30px;top:-58px;transform:rotate(12deg);border:7px solid #11906A;color:#11906A;border-radius:16px;padding:2px 18px;font-family:'Bricolage Grotesque';font-weight:800;font-size:70px;background:var(--sand)">0%</div>
+  </div>
+  <div class="b" style="position:absolute;left:62px;top:745px;font-size:36px;color:#C9D2EA">Yet Dubai has…</div>
+  <div style="position:absolute;left:62px;right:62px;top:800px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:30px">
+    <div class="pill"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 2 L22 14 L25 14 L26 26 L30 26 L31 38 L9 38 L10 26 L14 26 L15 14 L18 14 Z" fill="#F2B33D"/></svg>World’s tallest tower</div>
+    <div class="pill"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M15 38 L18 2 M25 38 L22 2" stroke="#F2B33D" stroke-width="4"/><path d="M20 6v5M20 17v5M20 28v5" stroke="#FFF" stroke-width="2.5"/></svg>Spotless highways</div>
+    <div class="pill"><svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#F2B33D" stroke-width="4" stroke-linecap="round" fill="none"><path d="M20 36 V18"/><path d="M20 18 C14 10, 8 14, 6 18"/><path d="M20 18 C26 10, 32 14, 34 18"/><path d="M20 18 C18 8, 12 6, 10 8"/><path d="M20 18 C22 8, 28 6, 30 8"/></g></svg>Man-made islands</div>
+    <div class="pill"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 22 L36 12 L38 16 L22 24 L18 36 L14 36 L15 26 L8 28 L6 24 Z" fill="#F2B33D"/></svg>19.5M+ visitors a year</div>
+  </div>
+  <div class="d" style="position:absolute;left:62px;right:62px;top:1010px;font-size:76px">So where does the<br>money <span class="gold">come from?</span></div>
+  <div class="note" style="bottom:20px">Visitors: Dubai Dept. of Economy &amp; Tourism · 19.59M international overnight visitors, 2025</div>
+</div>
+
+<!-- ============ SLIDE 3 : NOT OIL ============ -->
+<div class="sl" style="left:2160px">
+  <div class="num">03 / 08</div>
+  <div class="d" style="position:absolute;left:62px;top:110px;font-size:150px">It’s <span class="coral" style="text-decoration:line-through;text-decoration-thickness:12px">not</span> oil.</div>
+  <svg width="380" height="520" viewBox="0 0 380 520" style="position:absolute;left:60px;top:330px">
+    <ellipse cx="190" cy="470" rx="170" ry="34" fill="#000" opacity=".3"/>
+    <rect x="40" y="70" width="300" height="400" rx="34" fill="#1D2F63" stroke="#2A4183" stroke-width="6"/>
+    <ellipse cx="190" cy="70" rx="150" ry="36" fill="#2A4183"/>
+    <ellipse cx="190" cy="70" rx="118" ry="24" fill="#13244F"/>
+    <rect x="40" y="170" width="300" height="16" fill="#2A4183"/><rect x="40" y="360" width="300" height="16" fill="#2A4183"/>
+    <rect x="44" y="452" width="292" height="14" rx="7" fill="#F2B33D"/>
+    <text x="190" y="300" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="120" fill="#F2B33D" letter-spacing="-6">~1%</text>
+    <text x="190" y="440" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#C9D2EA">filled</text>
+  </svg>
+  <div style="position:absolute;left:480px;right:62px;top:360px">
+    <div class="b" style="font-size:44px">Oil is only about <span class="gold" style="font-weight:800">1%</span> of Dubai’s economy.</div>
+    <div class="b" style="font-size:36px;color:#C9D2EA;margin-top:26px">Most of the UAE’s oil is in <span style="color:#fff">Abu Dhabi</span>.</div>
+  </div>
+  <div style="position:absolute;left:62px;right:62px;top:900px">
+    <div class="b" style="font-size:36px;color:#C9D2EA;margin-bottom:18px">Dubai earns from…</div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px"><span class="pill">✈️ Tourism</span><span class="pill">🚢 Trade</span><span class="pill">🏙️ Real estate</span><span class="pill">🏦 Finance</span></div>
+  </div>
+  <div class="note">Oil share: official Dubai statements and IMF estimates (2009–2017)</div>
+</div>
+
+<!-- ============ SLIDE 4 : SOURCE 01 FEES ============ -->
+<div class="sl" style="left:3240px">
+  <div class="num">04 / 08</div>
+  <div style="position:absolute;left:62px;top:96px"><span class="tag">SOURCE 01</span>
+    <div class="d" style="font-size:104px;margin-top:20px">Small government<br><span class="gold">fees</span></div></div>
+  <div style="position:absolute;left:0;right:0;top:395px;height:3px;background:linear-gradient(90deg,transparent,rgba(255,216,115,.7) 10%,rgba(255,216,115,.7) 90%,transparent)"></div>
+  <div class="ticket" style="left:62px;top:440px;transform:rotate(-3deg)"><span class="hole"></span><div class="big">4%</div><div class="t">Buying a property</div><div class="s">Dubai Land Department fee, paid once</div></div>
+  <div class="ticket" style="left:578px;top:460px;transform:rotate(2.5deg)"><span class="hole"></span><div class="big">5%</div><div class="t">Housing fee</div><div class="s">of annual rent, via your DEWA bill</div></div>
+  <div class="ticket" style="left:62px;top:770px;transform:rotate(2deg)"><span class="hole"></span><div class="big" style="font-size:72px">AED 4–6</div><div class="t">Salik road toll</div><div class="s">per gate · free late at night</div></div>
+  <div class="ticket" style="left:578px;top:790px;transform:rotate(-2.5deg)"><span class="hole"></span><div class="big" style="font-size:72px">Licence</div><div class="t">Setting up a business</div><div class="s">trade licence &amp; visa fees</div></div>
+  <div class="ok" style="position:absolute;left:62px;right:62px;top:1090px;justify-content:center">✅ You pay for what you use. No cut from your salary.</div>
+  <div class="note" style="bottom:16px">Dubai Land Department · Dubai Municipality · Salik (variable pricing since Jan 2025)</div>
+</div>
+
+<!-- ============ SLIDE 5 : SOURCE 02 TAXES ============ -->
+<div class="sl" style="left:4320px">
+  <div class="num">05 / 08</div>
+  <div style="position:absolute;left:62px;top:96px"><span class="tag">SOURCE 02</span>
+    <div class="d" style="font-size:96px;margin-top:20px">Taxes exist…<br><span class="gold">just not on your salary</span></div></div>
+  <svg width="1080" height="620" style="position:absolute;left:0;top:440px" id="stacks"></svg>
+  <div class="ok" style="position:absolute;left:62px;right:62px;top:1100px;justify-content:center;font-size:32px">💼 Paid on spending &amp; business profits, not your payslip.</div>
+  <div class="note" style="bottom:16px">VAT 5% (2018) · Corporate tax 9% on profit above AED 375,000 (2023) · 15% minimum for large multinationals (2025)</div>
+</div>
+
+<!-- ============ SLIDE 6 : SOURCE 03 TOURISM ============ -->
+<div class="sl" style="left:5400px">
+  <div class="num">06 / 08</div>
+  <div style="position:absolute;left:62px;top:96px"><span class="tag">SOURCE 03</span>
+    <div class="d" style="font-size:120px;margin-top:20px">Tourism</div></div>
+  <svg width="430" height="220" viewBox="0 0 430 220" style="position:absolute;right:40px;top:120px">
+    <path d="M30 150 Q 200 40 410 30" stroke="#F2B33D" stroke-width="4" stroke-dasharray="10 12" fill="none" opacity=".7"/>
+    <g transform="translate(330 40) rotate(-14)"><path d="M-70 0 L60 -8 Q80 -8 80 0 Q80 8 60 8 L-70 0 Z" fill="#F5EBDA"/><path d="M0 -4 L-30 -52 L-14 -52 L30 -4 Z M0 4 L-30 52 L-14 52 L30 4 Z" fill="#F5EBDA"/><path d="M-62 -2 L-78 -26 L-68 -26 L-50 -2 Z" fill="#F5EBDA"/></g>
+  </svg>
+  <div style="position:absolute;left:62px;top:360px">
+    <div class="d gold" style="font-size:250px;letter-spacing:-.06em">19.5M+</div>
+    <div class="b" style="font-size:42px;margin-top:6px">international visitors in 2025</div>
+  </div>
+  <div class="paper" style="position:absolute;left:90px;right:90px;top:740px;padding:28px 38px;transform:rotate(1.5deg)">
+    <div style="font-family:'JetBrains Mono';font-weight:800;font-size:24px;letter-spacing:.1em;color:#6E7690">🏨 HOTEL BILL</div>
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:36px;margin-top:16px"><span>Room</span><span>✓</span></div>
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:32px;margin-top:10px;color:#D9531F"><span>+ Municipality fee</span><span>✓</span></div>
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:32px;margin-top:8px;color:#D9531F"><span>+ Tourism Dirham (AED 7–20 / night)</span><span>✓</span></div>
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:32px;margin-top:8px;color:#D9531F"><span>+ VAT</span><span>✓</span></div>
+  </div>
+  <div class="ok" style="position:absolute;left:62px;right:62px;top:1100px;justify-content:center">🧳 Mostly paid by visitors, not residents.</div>
+  <div class="note" style="bottom:16px">Dubai Dept. of Economy &amp; Tourism · 19.59M international overnight visitors, 2025</div>
+</div>
+
+<!-- ============ SLIDE 7 : SOURCE 04 OWNS BUSINESSES ============ -->
+<div class="sl" style="left:6480px">
+  <div class="num">07 / 08</div>
+  <div style="position:absolute;left:62px;top:96px"><span class="tag">SOURCE 04</span>
+    <div class="d" style="font-size:104px;margin-top:20px">Dubai <span class="gold">owns</span><br>businesses</div></div>
+  <svg width="1080" height="760" style="position:absolute;left:0;top:420px">
+    <g fill="none" stroke="#F2B33D" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round" opacity=".85">
+      <path d="M200 300 C 200 520, 420 600, 520 790"/><path d="M540 300 L 540 790"/><path d="M880 300 C 880 520, 660 600, 560 790"/>
+    </g>
+  </svg>
+  <div style="position:absolute;left:62px;right:62px;top:440px;display:flex;gap:26px">
+    <div class="paper" style="flex:1;padding:30px 10px;text-align:center"><svg width="110" height="110" viewBox="0 0 40 40"><path d="M4 22 L36 12 L38 16 L22 24 L18 36 L14 36 L15 26 L8 28 L6 24 Z" fill="#0A1633"/></svg><div style="font-weight:900;font-size:40px;margin-top:8px">Emirates</div><div style="font-weight:600;font-size:26px;color:#5D6680">airline</div></div>
+    <div class="paper" style="flex:1;padding:30px 10px;text-align:center"><svg width="110" height="110" viewBox="0 0 40 40"><path d="M4 26 L36 26 L32 34 L8 34 Z" fill="#0A1633"/><rect x="9" y="18" width="7" height="7" fill="#F2B33D"/><rect x="17" y="18" width="7" height="7" fill="#FF6A4D"/><rect x="25" y="18" width="7" height="7" fill="#2EC4A6"/><rect x="13" y="11" width="7" height="6" fill="#2EC4A6"/><rect x="21" y="11" width="7" height="6" fill="#F2B33D"/></svg><div style="font-weight:900;font-size:40px;margin-top:8px">DP World</div><div style="font-weight:600;font-size:26px;color:#5D6680">ports</div></div>
+    <div class="paper" style="flex:1;padding:30px 10px;text-align:center"><svg width="110" height="110" viewBox="0 0 40 40"><path d="M23 2 L8 23 L18 23 L15 38 L32 15 L21 15 Z" fill="#0A1633"/></svg><div style="font-weight:900;font-size:40px;margin-top:8px">DEWA</div><div style="font-weight:600;font-size:26px;color:#5D6680">power &amp; water</div></div>
+  </div>
+  <div class="b" style="position:absolute;left:140px;right:140px;top:790px;text-align:center;font-size:50px;font-weight:800;background:#0E1C42;border:3px solid rgba(242,179,61,.5);border-radius:28px;padding:24px">Their profits flow back<br>to <span class="gold">the city</span> 💰</div>
+</div>
+
+<!-- ============ SLIDE 8 : RESULT + CTA ============ -->
+<div class="sl" style="left:7560px">
+  <div class="num">08 / 08</div>
+  <div style="position:absolute;left:62px;top:96px"><span class="tag">THE RESULT</span>
+    <div class="b" style="font-size:38px;color:#C9D2EA;margin-top:26px">Dubai’s 2026 budget</div>
+    <div class="d gold" style="font-size:170px;letter-spacing:-.05em;margin-top:6px">AED 107.7B</div>
+    <div class="b" style="font-size:40px">in revenue, <span class="teal" style="font-weight:800">with a surplus</span> 📈</div>
+  </div>
+  <div class="d" style="position:absolute;left:62px;right:62px;top:560px;font-size:76px;line-height:1">Dubai is a city that earns from <span class="gold">growth</span>,<br>not from your <span style="text-decoration:line-through;text-decoration-color:#FF6A4D;text-decoration-thickness:8px">payslip</span>.</div>
+  <div style="position:absolute;left:62px;right:62px;top:830px">
+    <div class="b" style="font-size:38px">Thinking of <span class="gold">moving</span> or <span class="gold">investing</span> in Dubai? Contact me 👇</div>
+    <div style="margin-top:20px"><span class="chip"><span class="ci" style="background:#25D366"><svg width="38" height="38" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span><span><small>WHATSAPP</small>+971 56 837 6676</span></span></div>
+    <div style="margin-top:16px"><span class="chip" style="font-size:38px"><span class="ci" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg></span>@omarakthar.in</span></div>
+  </div>
+  <!-- treasury the river flows into -->
+  <svg width="300" height="300" viewBox="0 0 300 300" style="position:absolute;left:770px;top:860px;width:260px;height:260px">
+    <path d="M150 30 L270 90 L30 90 Z" fill="#F2B33D"/>
+    <rect x="40" y="96" width="220" height="16" fill="#F2B33D"/>
+    <g fill="#F5EBDA"><rect x="58" y="120" width="26" height="110"/><rect x="104" y="120" width="26" height="110"/><rect x="170" y="120" width="26" height="110"/><rect x="216" y="120" width="26" height="110"/></g>
+    <rect x="30" y="236" width="240" height="22" fill="#F2B33D"/>
+    <text x="150" y="80" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#0A1633">DUBAI</text>
+  </svg>
+  <div class="note" style="bottom:16px">Budget: Dubai Law No. 15 of 2025 (2026 revenue AED 107.68bn, expenditure AED 99.51bn)</div>
+</div>
+
+</div>
+<script>
+// coins along the river
+const path = document.getElementById('rp'), L = path.getTotalLength(), g = document.getElementById('coins'), NS = 'http://www.w3.org/2000/svg';
+for (let d = 260; d < L - 300; d += 230) {
+  const p = path.getPointAtLength(d), s = 1 + 0.25 * Math.sin(d / 300);
+  const c = document.createElementNS(NS, 'g'); c.setAttribute('transform', `translate(${p.x} ${p.y - 4}) scale(${s})`);
+  c.innerHTML = '<ellipse cx="0" cy="6" rx="26" ry="8" fill="#000" opacity=".25"/><circle r="26" fill="url(#coin)" stroke="#8C5A10" stroke-width="2.5"/><circle r="18" fill="none" stroke="#B9791A" stroke-width="2"/><text y="8" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#7A4B0A">AED</text>';
+  if (!(p.x > 3240 && p.x < 4320 && p.y < 1150)) g.appendChild(c);
+}
+// coin stacks for slide 5
+const st = document.getElementById('stacks');
+const data = [['0%', 'Salary', 'income tax', 0, '#2EC4A6'], ['5%', 'VAT', 'since 2018', 5, '#7FB4FF'], ['9%', 'Corporate tax', 'since 2023', 9, '#F2B33D'], ['15%', 'Big multinationals', 'since 2025', 15, '#FF6A4D']];
+data.forEach(([v, l, s, n, col], i) => {
+  const cx = 150 + i * 260, base = 470;
+  let h = '';
+  const k = Math.max(n * 1.15, 0);
+  for (let j = 0; j < Math.round(k); j++) h += `<g transform="translate(${cx} ${base - j * 17})"><ellipse rx="78" ry="20" cy="10" fill="#8C5A10"/><rect x="-78" y="-4" width="156" height="14" fill="#C98A1E"/><ellipse rx="78" ry="20" fill="url(#coin)" stroke="#8C5A10" stroke-width="2"/></g>`;
+  if (!n) h += `<g transform="translate(${cx} ${base})"><ellipse rx="78" ry="20" fill="none" stroke="#2EC4A6" stroke-width="4" stroke-dasharray="8 8"/></g>`;
+  const top = base - Math.round(k) * 17 - 40;
+  h += `<text x="${cx}" y="${top}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="78" fill="${col}" letter-spacing="-3">${v}</text>`;
+  h += `<text x="${cx}" y="${base + 80}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#F5EBDA">${l}</text>`;
+  h += `<text x="${cx}" y="${base + 116}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" fill="#8A97B8">${s}</text>`;
+  st.insertAdjacentHTML('beforeend', h);
+});
+</script>
+</body></html>
